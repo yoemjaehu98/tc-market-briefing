@@ -4,8 +4,8 @@ TC 마켓 브리핑 - LIVE 데이터 수집 로봇
 하는 일
   1) 한국은행 ECOS에서 원/달러 환율(매매기준율)을 받아옵니다.
   2) 최근 12주의 '주간 종가'(각 주 마지막 영업일 값)를 계산합니다.
-  3) data/live.json 과 data/live.js 의 환율 부분만 고쳐 씁니다.
-     (원두 시세·뉴스 등 다른 부분은 건드리지 않습니다)
+  3) data/live.json 과 data/live.js 의 환율 부분을 고쳐 쓰고,
+     담당자가 입력한 원두 시세(data/coffee.csv)의 원화 환산을 새 환율로 다시 계산합니다.
 
 인증키는 코드에 쓰지 않습니다. 환경변수 ECOS_API_KEY 로만 받습니다.
 (GitHub에서는 Settings > Secrets 에 저장한 값이 자동으로 들어옵니다)
@@ -17,6 +17,8 @@ import json
 import os
 import sys
 import urllib.request
+
+import coffee  # 같은 폴더의 coffee.py (원두 시세 입력 처리, 파일 저장)
 
 KST = dt.timezone(dt.timedelta(hours=9))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -78,12 +80,12 @@ def main():
     first = weeks[0][0]
     kept = [(d, v) for d, v in daily if d >= first]
 
-    with open(JSON_PATH, encoding="utf-8") as f:
-        data = json.load(f)
+    data = coffee.load()
 
     data["updatedAt"] = now.isoformat(timespec="minutes")
     data["weeks"] = [d.isoformat() for d, _ in weeks]
     data["fx"] = {
+        "dates": [d.isoformat() for d, _ in weeks],
         "weekly": [v for _, v in weeks],
         "daily": [{"d": d.isoformat(), "v": v} for d, v in kept],
         "latest": {"d": kept[-1][0].isoformat(), "v": kept[-1][1]},
@@ -91,12 +93,13 @@ def main():
     }
     data["warnings"] = check(kept)
 
-    text = json.dumps(data, ensure_ascii=False, indent=2)
-    with open(JSON_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(text + "\n")
-    with open(JS_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write("// 자동 생성 파일입니다. 직접 고치지 말고 data/live.json 과 scripts/update_live.py 를 고치세요.\n")
-        f.write("window.LIVE_DATA = " + text + ";\n")
+    # 원두 시세(담당자 입력)의 원화 환산과 입력 상태도 함께 다시 계산
+    try:
+        coffee.build(data, coffee.read_rows())
+    except coffee.InputError as e:
+        data["warnings"].append(f"원두 시세 장부 오류로 이전 값을 유지: {e}")
+
+    coffee.save(data)
 
     w = data["fx"]["weekly"]
     print(f"환율 갱신 완료: 주간 종가 {weeks[-1][0]} {w[-1]:,.1f}원 (전주 대비 {(w[-1] / w[-2] - 1) * 100:+.2f}%)")

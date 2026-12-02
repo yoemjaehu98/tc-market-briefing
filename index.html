@@ -89,6 +89,9 @@ main{padding-bottom:120px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
 .chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
 .chip.g i{background:var(--g)} .chip.y i{background:var(--y)} .chip.r i{background:var(--r)}
+.chip.n i{background:#B3A595} .chip.n{color:var(--sub)}
+.cad{display:inline-block;font-size:11px;font-weight:600;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px;line-height:1.6}
+.warn{font-size:13px;line-height:1.5;color:var(--ink);background:var(--accent-soft);border-radius:4px;padding:7px 9px;margin-top:8px;font-weight:600}
 .chip.g{color:#0B7A46} .chip.y{color:#946500} .chip.r{color:#B3271E}
 .sig .price{font-size:clamp(30px,8vw,36px);font-weight:800;letter-spacing:-.04em;margin-top:8px;line-height:1.15}
 .sig .chg{font-size:14px;font-weight:700;margin-top:2px}
@@ -283,7 +286,7 @@ nav.tabs a.on{color:var(--accent)}
     <div class="block full">
       <div class="sh"><h2>원가 신호등</h2><span class="badge live" id="liveStamp"></span></div>
       <div class="signals" id="signals"></div>
-      <div class="updated">금요일 종가 기준 · <button class="term" data-tip="가장 가까운 만기의 선물 가격입니다. 시세 기사에서 말하는 '국제 원두 가격'은 대개 이 값입니다.">근월물</button> · 카드를 누르면 4주 차트와 변동 이유가 열립니다</div>
+      <div class="updated">금요일 종가 기준 · <button class="term" data-tip="가장 가까운 만기의 선물 가격입니다. 시세 기사에서 말하는 '국제 원두 가격'은 대개 이 값입니다.">근월물</button> · 카드를 누르면 차트와 변동 이유가 열립니다</div>
     </div>
 
     <div class="block">
@@ -594,15 +597,12 @@ document.addEventListener("click", e => {
 addEventListener("scroll", () => tip.style.display = "none", {passive:true});
 
 /* ========================================================= LIVE 영역 */
-const okLive = LIVE && Array.isArray(LIVE.weeks) && LIVE.weeks.length >= 5 && LIVE.fx && LIVE.kc && LIVE.rc;
+const okLive = LIVE && ["fx","kc","rc"].every(k => LIVE[k] && Array.isArray(LIVE[k].weekly) && LIVE[k].weekly.length >= 5);
 if (!okLive) {
   const msg = `<div class="card note" style="margin:0">시세 데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</div>`;
   $("#signals").innerHTML = msg; $("#mkList").innerHTML = msg;
   $$("[data-owner]").forEach(b => b.style.display = "none");
 } else {
-
-const weeks = LIVE.weeks;                       // 주간 종가 날짜 (마지막이 지난주 금요일)
-const baseDates = (LIVE.fx.daily || []).map(p => p.d);
 
 /* 갱신 시각 표시 (한국 시간) */
 function stamp(iso){
@@ -611,60 +611,55 @@ function stamp(iso){
   const same = k.toISOString().slice(0,10) === now.toISOString().slice(0,10);
   return (same ? "오늘 " : (k.getUTCMonth()+1) + "/" + k.getUTCDate() + " ") + k.toISOString().slice(11,16) + " 갱신";
 }
-const hasSample = ["kc","rc"].some(id => LIVE[id].sample);
+const cs = LIVE.coffeeStatus || {};
+const coffeeSample = !!(LIVE.kc.sample || LIVE.rc.sample);
 $("#liveStamp").textContent = stamp(LIVE.updatedAt);
 $("#liveStamp2").textContent = stamp(LIVE.updatedAt);
-if (hasSample) $$(".sample").forEach(el => el.textContent = "환율은 한국은행 실데이터입니다. 원두 시세와 기사는 아직 디자인 확인용 샘플입니다.");
+$$(".sample").forEach(el => el.textContent = coffeeSample
+  ? `환율은 한국은행 실데이터입니다. 원두 시세는 첫 입력 전이라 샘플입니다 (${cs.rows || 0}/${cs.needed || 5}주 입력). 기사와 주간 콘텐츠도 샘플입니다.`
+  : "환율은 한국은행 실데이터, 원두 시세는 담당자가 입력한 금요일 종가입니다. 기사와 주간 콘텐츠는 샘플입니다.");
 
-/* 샘플 지표용 일별 곡선: 주간 종가 사이를 실제 영업일 날짜로 채움 */
-function synth(w){
-  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280 - .5;
-  return baseDates.map(iso => {
-    const i = weeks.findIndex(x => x >= iso);
-    let v;
-    if (i === -1) v = w[w.length - 1];
-    else if (i === 0 || iso === weeks[i]) v = w[i];
-    else {
-      const t = (Date.parse(iso) - Date.parse(weeks[i-1])) / (Date.parse(weeks[i]) - Date.parse(weeks[i-1]));
-      v = w[i-1] + (w[i] - w[i-1]) * t + rnd() * w[i] * .012;
-    }
-    return { iso, v, d: md(iso) };
-  });
-}
-
-/* 원화 환산 */
-const fxW = LIVE.fx.weekly;
-const kcKrw = LIVE.kc.weekly.map((v,i) => v / 100 * 2.2046 * fxW[i]);
-const rcKrw = LIVE.rc.weekly.map((v,i) => v / 1000 * fxW[i]);
-
+const monthText = m => m ? `${String(m).slice(2,4)}년 ${Number(String(m).slice(5,7))}월물` : "";
 const IND = [
-  { id:"kc", name:"아라비카", full:"아라비카 선물 (ICE KC)", unit:"¢/lb", d:2, krw:kcKrw,
-    src:"ICE KC 근월물 · 금요일 종가", tip:"뉴욕 ICE 거래소의 아라비카 커피 선물입니다. 단위는 파운드당 센트(¢/lb)입니다." },
-  { id:"rc", name:"로부스타", full:"로부스타 선물 (ICE RC)", unit:"$/톤", d:0, krw:rcKrw,
-    src:"ICE RC 근월물 · 금요일 종가", tip:"런던 ICE 거래소의 로부스타 커피 선물입니다. 단위는 톤당 달러입니다." },
-  { id:"fx", name:"원/달러 환율", full:"원/달러 환율", unit:"원", d:1, krw:null,
-    src:"한국은행 ECOS 매매기준율 · 주간 마지막 영업일", tip:"달러 1개를 사는 데 드는 원화입니다. 오르면 수입 원두가 비싸집니다." }
+  { id:"kc", name:"아라비카", full:"아라비카 선물 (ICE KC)", unit:"¢/lb", d:2,
+    tip:"뉴욕 ICE 거래소의 아라비카 커피 선물입니다. 단위는 파운드당 센트(¢/lb)입니다." },
+  { id:"rc", name:"로부스타", full:"로부스타 선물 (ICE RC)", unit:"$/톤", d:0,
+    tip:"런던 ICE 거래소의 로부스타 커피 선물입니다. 단위는 톤당 달러입니다." },
+  { id:"fx", name:"원/달러 환율", full:"원/달러 환율", unit:"원", d:1,
+    tip:"달러 1개를 사는 데 드는 원화입니다. 오르면 수입 원두가 비싸집니다." }
 ].map(x => {
   const o = LIVE[x.id];
-  return { ...x, w:o.weekly, sample:!!o.sample, latest:o.latest || null,
-    series: o.daily ? o.daily.map(p => ({ iso:p.d, v:p.v, d:md(p.d) })) : synth(o.weekly) };
+  const dates = o.dates || LIVE.weeks;
+  const daily = o.daily ? o.daily.map(p => ({ iso:p.d, v:p.v, d:md(p.d) })) : null;
+  return { ...x, w:o.weekly, dates, krw:o.krw || null, months:o.months || null, roll:!!o.roll, sample:!!o.sample,
+    latest:o.latest || null, weeklyOnly:!daily, stale: x.id !== "fx" && !o.sample && !!cs.stale,
+    src: x.id === "fx" ? "한국은행 ECOS 매매기준율 · 매일 자동 수집" : (o.source || "") + (o.sample ? " (샘플)" : ""),
+    series: daily || dates.map((iso, i) => ({ iso, v:o.weekly[i], d:md(iso) })) };
 });
-const srcText = x => x.src + (x.sample ? " (샘플)" : "");
-const slice = (x, n) => { const from = weeks[Math.max(0, weeks.length - 1 - n)]; return x.series.filter(p => p.iso >= from); };
+const slice = (x, n) => { const from = x.dates[Math.max(0, x.dates.length - 1 - n)]; return x.series.filter(p => p.iso >= from); };
+const cardWeeks = x => x.weeklyOnly ? 12 : 4;
+const cadence = x => x.weeklyOnly ? "주간 입력" : "매일 자동";
 
-/* 신호 판정: ±3% 안정 / ±3~7% 주의 / ±7% 초과 또는 3주 연속 같은 방향 경계 */
-function judge(w){
-  const n = w.length, p = pct(w[n-2], w[n-1]);
+/* 신호 판정: ±3% 안정 / ±3~7% 주의 / ±7% 초과 또는 3주 연속 같은 방향 경계. 월물 교체 주는 판정 보류 */
+function judge(x){
+  const w = x.w, n = w.length, p = pct(w[n-2], w[n-1]);
+  if (x.roll) return { c:"n", label:"판정 보류", why:"월물 교체 주", p };
   const diffs = [w[n-3]-w[n-4], w[n-2]-w[n-3], w[n-1]-w[n-2]];
-  const streak = diffs.every(x => x > 0) || diffs.every(x => x < 0);
+  const streak = diffs.every(v => v > 0) || diffs.every(v => v < 0);
   const dir = diffs[2] > 0 ? "상승" : "하락";
   if (Math.abs(p) > 7) return { c:"r", label:"경계", why:"주간 변동 7% 초과", p };
   if (streak) return { c:"r", label:"경계", why:"3주 연속 " + dir, p };
   if (Math.abs(p) > 3) return { c:"y", label:"주의", why:"주간 변동 3~7%", p };
   return { c:"g", label:"안정", why:"주간 변동 ±3% 이내", p };
 }
+function notes(x){
+  const n = x.w.length; let h = "";
+  if (x.stale) h += `<div class="warn">${esc(md(cs.expected))} 종가가 아직 입력되지 않아 ${esc(md(x.dates[n-1]))} 값을 보여주고 있습니다.</div>`;
+  if (x.roll && x.months) h += `<div class="warn">근월물이 ${esc(monthText(x.months[n-2]))}에서 ${esc(monthText(x.months[n-1]))}로 바뀐 주라 전주 대비 변동률은 참고용입니다.</div>`;
+  return h;
+}
 
-/* 차트: 실제 픽셀 크기로 그림 */
+/* 차트: 실제 픽셀 크기로 그림. 주간 데이터는 점도 표시 */
 const charts = new Map();
 function drawChart(fig){
   const o = charts.get(fig); if (!o || o.pts.length < 2) return;
@@ -672,7 +667,7 @@ function drawChart(fig){
   if (!W || !H) return;
   const pts = o.pts, vals = pts.map(p => p.v);
   let mn = Math.min(...vals), mx = Math.max(...vals); const pad = (mx - mn) * .08 || 1; mn -= pad; mx += pad;
-  const L = 4, R = W < 520 ? 52 : 64, T = 10, B = 22, iw = W - L - R, ih = H - T - B;
+  const L = 6, R = W < 520 ? 52 : 64, T = 10, B = 22, iw = W - L - R, ih = H - T - B;
   const X = i => L + i * iw / (pts.length - 1), Y = v => T + (1 - (v - mn) / (mx - mn)) * ih;
   const line = pts.map((p,i) => X(i).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ");
   const grid = [0, .5, 1].map(f => {
@@ -682,55 +677,59 @@ function drawChart(fig){
   }).join("");
   const xi = W < 520 ? [0, pts.length - 1] : [0, Math.round((pts.length - 1) / 2), pts.length - 1];
   const xl = xi.map((i,k) => `<text x="${X(i)}" y="${H-4}" font-size="11" fill="var(--sub)" text-anchor="${k===0?"start":k===xi.length-1?"end":"middle"}">${esc(pts[i].d)}</text>`).join("");
+  const dots = pts.length <= 30 ? pts.map((p,i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.6" fill="${o.color}"/>`).join("") : "";
   const lx = X(pts.length - 1), ly = Y(vals[vals.length - 1]);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = `${grid}
     <polygon points="${L},${T+ih} ${line} ${L+iw},${T+ih}" fill="${o.color}" opacity=".1"/>
     <polyline points="${line}" fill="none" stroke="${o.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-    <circle cx="${lx}" cy="${ly}" r="4" fill="${o.color}" stroke="#fff" stroke-width="2"/>${xl}`;
+    ${dots}<circle cx="${lx}" cy="${ly}" r="4" fill="${o.color}" stroke="#fff" stroke-width="2"/>${xl}`;
 }
 const ro = new ResizeObserver(es => es.forEach(e => drawChart(e.target)));
 function chart(fig, pts, d, color){ charts.set(fig, {pts, d, color: color || "var(--accent)"}); ro.observe(fig); drawChart(fig); }
 
 /* 신호등 카드 */
 $("#signals").innerHTML = IND.map(x => {
-  const j = judge(x.w), n = x.w.length;
+  const j = judge(x), n = x.w.length;
   const sub = x.krw
-    ? `원화 환산 <b class="num">${fmt(x.krw[n-1],0)}원/kg</b> · 전주 대비 <span class="num">${sgn(pct(x.krw[n-2], x.krw[n-1]))}</span>`
-    : (x.latest ? `최근 영업일 ${esc(md(x.latest.d))} <b class="num">${fmt(x.latest.v, x.d)}원</b>` : `원두 수입 단가에 그대로 반영됩니다`);
+    ? (x.krw[n-1] != null ? `원화 환산 <b class="num">${fmt(x.krw[n-1],0)}원/kg</b>` + (x.krw[n-2] != null ? ` · 전주 대비 <span class="num">${sgn(pct(x.krw[n-2], x.krw[n-1]))}</span>` : "") : "원화 환산 계산 전")
+    : (x.latest ? `최근 영업일 ${esc(md(x.latest.d))} <b class="num">${fmt(x.latest.v, x.d)}원</b>` : "원두 수입 단가에 그대로 반영됩니다");
   return `<button class="card sig" data-id="${x.id}" aria-expanded="false">
-    <div class="top"><span class="name">${esc(x.name)}<span class="unit">${esc(x.unit)}</span></span>
+    <div class="top"><span class="name">${esc(x.name)}<span class="unit">${esc(x.unit)}</span><span class="cad">${cadence(x)}</span></span>
       <span class="chip ${j.c}"><i></i>${j.label} · ${esc(j.why)}</span></div>
     <div class="price num">${fmt(x.w[n-1], x.d)}</div>
-    <div class="chg num">${esc(md(weeks[weeks.length-1]))} 종가 · 전주 대비 ${sgn(j.p)}</div>
+    <div class="chg num">${esc(md(x.dates[n-1]))} 종가 · 전주 대비 ${sgn(j.p)}</div>
+    ${notes(x)}
     <div class="krw">${sub}</div>
-    <div class="open-hint">4주 차트 열기</div>
+    <div class="open-hint">${cardWeeks(x)}주 차트 열기</div>
     <div class="more"><div class="fig"><svg></svg></div>
       <div class="why"><b>왜 움직였나</b> ${esc(ISSUE.why[x.id])}</div>
-      <div class="note">${esc(srcText(x))}</div></div>
+      <div class="note">${esc(x.src)}${x.months ? " · " + esc(monthText(x.months[n-1])) : ""}</div></div>
   </button>`;
 }).join("");
 $$(".sig").forEach(el => {
   const x = IND.find(i => i.id === el.dataset.id);
-  chart(el.querySelector(".fig"), slice(x, 4), x.d);
+  chart(el.querySelector(".fig"), slice(x, cardWeeks(x)), x.d);
   el.addEventListener("click", () => { el.classList.toggle("open"); el.setAttribute("aria-expanded", el.classList.contains("open")); });
 });
 
 /* 시세 탭 */
 $("#mkList").innerHTML = IND.map(x => {
-  const j = judge(x.w), n = x.w.length;
+  const j = judge(x), n = x.w.length;
   return `<div class="card mk" data-id="${x.id}">
-    <div class="hd"><div><div style="font-weight:800"><button class="term" data-tip="${esc(x.tip)}">${esc(x.full)}</button></div>
+    <div class="hd"><div><div style="font-weight:800"><button class="term" data-tip="${esc(x.tip)}">${esc(x.full)}</button><span class="cad">${cadence(x)}</span></div>
       <div class="px num">${fmt(x.w[n-1], x.d)} <span style="font-size:14px;color:var(--sub);font-weight:600">${esc(x.unit)}</span></div></div>
       <span class="chip ${j.c}"><i></i>${j.label} · ${esc(j.why)}</span></div>
+    ${notes(x)}
     <table style="margin-top:10px"><tbody>
       <tr><td>전주 대비</td><td class="r num">${sgn(j.p)}</td><td>4주 전 대비</td><td class="r num">${sgn(pct(x.w[n-5], x.w[n-1]))}</td></tr>
-      <tr><td>12주 범위</td><td class="r num" colspan="3">${fmt(Math.min(...x.w), x.d)} ~ ${fmt(Math.max(...x.w), x.d)}</td></tr>
+      <tr><td>${n}주 범위</td><td class="r num" colspan="3">${fmt(Math.min(...x.w), x.d)} ~ ${fmt(Math.max(...x.w), x.d)}</td></tr>
+      ${x.months ? `<tr><td>기준 월물</td><td class="r" colspan="3">${esc(monthText(x.months[n-1]))}</td></tr>` : ""}
       ${x.latest ? `<tr><td>최근 영업일</td><td class="r num" colspan="3">${esc(md(x.latest.d))} · ${fmt(x.latest.v, x.d)}${esc(x.unit)}</td></tr>` : ""}
     </tbody></table>
     <div class="fig big"><svg></svg></div>
     <div class="why" style="font-size:14px;margin-top:8px"><b style="color:var(--accent)">왜 움직였나</b> ${esc(ISSUE.why[x.id])}</div>
-    <div class="note">출처 ${esc(srcText(x))}</div>
+    <div class="note">출처 ${esc(x.src)}</div>
   </div>`;
 }).join("");
 let mkPeriod = 4;
@@ -739,11 +738,10 @@ $$("#mkSeg button").forEach(b => b.addEventListener("click", () => {
   mkPeriod = +b.dataset.p; $$("#mkSeg button").forEach(x => x.classList.toggle("on", x === b)); drawMarket();
 }));
 drawMarket();
-{
-  const n = fxW.length;
-  const rows = [["아라비카", kcKrw], ["로부스타", rcKrw]];
-  $("#krwTable tbody").innerHTML = rows.map(([k, a]) => `<tr><td>${k} (원/kg)${hasSample ? " · 샘플" : ""}</td><td class="r num"><b>${fmt(a[n-1],0)}</b></td><td class="r num">${fmt(a[n-2],0)}</td><td class="r num">${sgn(pct(a[n-2], a[n-1]))}</td></tr>`).join("");
-}
+$("#krwTable tbody").innerHTML = IND.filter(x => x.krw).map(x => {
+  const n = x.krw.length, a = x.krw[n-1], b = x.krw[n-2];
+  return `<tr><td>${esc(x.name)} (원/kg)${x.sample ? " · 샘플" : ""}</td><td class="r num"><b>${a != null ? fmt(a,0) : "–"}</b></td><td class="r num">${b != null ? fmt(b,0) : "–"}</td><td class="r num">${a != null && b != null ? sgn(pct(b, a)) : "–"}</td></tr>`;
+}).join("");
 $("#news").innerHTML = (LIVE.news || []).map(a => `<li><a href="#market">${esc(a.t)}</a><div class="m">${esc(a.s)} · ${esc(a.time)} 수집</div></li>`).join("");
 
 /* 점주용 화면 */
@@ -753,7 +751,7 @@ function drawOwner(){
   const x = IND.find(i => i.id === oId), n = x.w.length, p = pct(x.w[n-2], x.w[n-1]);
   $("#oVal").innerHTML = `${fmt(x.w[n-1], x.d)} <span style="font-size:20px;color:#666">${esc(x.unit)}</span>`;
   $("#oChg").textContent = `지난주보다 ${sgn(p)} · ${oPer}주 전보다 ${sgn(pct(x.w[Math.max(0, n-1-oPer)], x.w[n-1]))}`;
-  $("#oSrc").textContent = `출처: ${srcText(x)} · ${md(weeks[weeks.length-1])} 기준`;
+  $("#oSrc").textContent = `출처: ${x.src.replace(" (담당자 입력)", "").replace(" · 매일 자동 수집", "")} · ${md(x.dates[n-1])} 기준`;
   chart($("#oFig"), slice(x, oPer), x.d, "#3b2417");
 }
 $$("#oInd button").forEach(b => b.addEventListener("click", () => { oId = b.dataset.id; $$("#oInd button").forEach(x => x.classList.toggle("on", x === b)); drawOwner(); }));

@@ -36,5 +36,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/
-          git diff --cached --quiet || git commit -m "시세 데이터 자동 갱신 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git diff --cached --quiet && exit 0
+          git commit -m "시세 데이터 자동 갱신 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase origin main
           git push
+
+      # 월요일 아침에 지난주 원두 시세가 없으면 이 단계가 실패하고, GitHub이 알림 메일을 보냅니다
+      - name: 원두 시세 입력 확인
+        run: python scripts/coffee.py remind

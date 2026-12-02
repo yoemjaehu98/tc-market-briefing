@@ -1,0 +1,78 @@
+# 원두 시세 주간 입력 양식
+# 사용법: 저장소 > Actions > "원두 시세 입력" > Run workflow 버튼 > 칸 채우고 실행
+# - 값을 검사한 뒤 data/coffee.csv 에 한 줄 추가하고 페이지 숫자를 갱신합니다.
+# - 같은 주를 다시 입력하면 그 주 값을 고쳐 씁니다.
+# - data/coffee.csv 를 GitHub 웹에서 직접 고쳐도 자동으로 검사·반영됩니다.
+name: 원두 시세 입력
+
+on:
+  workflow_dispatch:
+    inputs:
+      kc:
+        description: "아라비카 금요일 종가 (¢/lb, 예: 385.20)"
+        required: true
+      kc_month:
+        description: "아라비카 근월물 (예: 2027-03 → 2027년 3월물)"
+        required: true
+      rc:
+        description: "로부스타 금요일 종가 ($/톤, 예: 4850)"
+        required: true
+      rc_month:
+        description: "로부스타 근월물 (예: 2027-01 → 2027년 1월물)"
+        required: true
+      date:
+        description: "종가 날짜 (비워두면 지난 금요일. 금요일 휴장이면 마지막 거래일, 예: 2026-11-27)"
+        required: false
+        default: ""
+      confirm:
+        description: "전주보다 10% 넘게 변했지만 오타가 아님을 확인했음"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["data/coffee.csv"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-live
+  cancel-in-progress: false
+
+jobs:
+  input:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 입력값 검사·저장
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          IN_KC: ${{ inputs.kc }}
+          IN_KC_MONTH: ${{ inputs.kc_month }}
+          IN_RC: ${{ inputs.rc }}
+          IN_RC_MONTH: ${{ inputs.rc_month }}
+          IN_DATE: ${{ inputs.date }}
+          IN_CONFIRM: ${{ inputs.confirm }}
+        run: |
+          args=(add --kc "$IN_KC" --kc-month "$IN_KC_MONTH" --rc "$IN_RC" --rc-month "$IN_RC_MONTH" --date "$IN_DATE")
+          if [ "$IN_CONFIRM" = "true" ]; then args+=(--confirm); fi
+          python scripts/coffee.py "${args[@]}"
+
+      - name: 장부 검사·반영 (파일을 직접 고친 경우)
+        if: github.event_name == 'push'
+        run: python scripts/coffee.py build
+
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet && exit 0
+          git commit -m "원두 시세 입력 반영 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git pull --rebase origin main
+          git push
