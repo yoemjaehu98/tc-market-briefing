@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TC 마켓 브리핑</title>
+<style>
+/* VOICE  사내 전문지. 차분하고 단정하게, 결론과 숫자 먼저
+   IDEA   대상다이브스 TC사업부가 매주 발행하는 업계 주간지 1면
+   PICTURE 원가 판단 + 원가 신호등 카드와 시세 차트
+   COLOUR 종이색 바탕, 에스프레소 갈색 제호 띠, 신호 3색은 원가 신호에만
+   TYPE   프리텐다드 단일 서체 / LAYOUT 모바일 한 단, PC(900px 이상) 두 단 */
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+:root{
+  color-scheme:light;
+  --bg:#F4EDE2; --paper:#FFFCF7; --ink:#241812; --sub:#6E5D4F; --line:#DCCCB7; --rule:#241812;
+  --accent:#6B3E26; --accent-soft:#EFE3D3; --deep:#2E1D14; --on-deep:#F7EBDC;
+  --g:#12A15E; --y:#E09B00; --r:#D9362B;
+  --radius:6px;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{font:16px/1.6 var(--font);background:var(--bg);color:var(--ink);overflow-x:clip;letter-spacing:-.01em;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* ---------- 제호 ---------- */
+.strip{background:var(--deep);color:var(--on-deep);font-size:13px}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:12px}
+.strip b{font-weight:700;letter-spacing:0}
+.strip span{opacity:.75}
+.mast{background:var(--paper);border-bottom:1px solid var(--line)}
+.mast .wrap{padding-top:18px;padding-bottom:14px}
+.mast-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.mast h1{font-size:clamp(30px,7vw,46px);font-weight:850;letter-spacing:-.045em;line-height:1.05}
+.mast .tagline{font-size:13px;color:var(--sub);margin-top:6px}
+.issue-line{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px;padding:8px 0;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);font-size:13px;font-weight:600}
+.issue-line .sep{color:var(--line)}
+.topnav{display:none;gap:4px}
+.topnav a{text-decoration:none;font-size:15px;font-weight:700;color:var(--sub);padding:10px 14px;border-radius:var(--radius)}
+.topnav a.on{color:var(--ink);background:var(--accent-soft)}
+.owner-top{display:none}
+
+.filter{display:flex;gap:6px;margin-top:12px}
+.filter button{flex:1;max-width:120px;min-height:40px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:14px;font-weight:700;border-radius:var(--radius)}
+.filter button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sample{font-size:13px;color:var(--sub);margin:12px 0 0}
+
+/* ---------- 공통 블록 ---------- */
+main{padding-bottom:120px}
+.view{display:none}
+.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
+.block{padding-top:26px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--rule);padding-bottom:7px;margin-bottom:14px}
+.sh h2{font-size:19px;font-weight:800;letter-spacing:-.03em}
+.badge{font-size:12px;font-weight:700;color:var(--sub);white-space:nowrap}
+.badge.live{color:var(--accent)}
+.badge.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.note{font-size:13px;color:var(--sub);margin-top:8px}
+
+/* ---------- 원가 판단 + 핵심 3줄 ---------- */
+.lead{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-top:20px}
+.verdict{background:var(--deep);color:var(--on-deep);border-radius:var(--radius);padding:20px}
+.verdict .k{font-size:13px;font-weight:600;opacity:.75}
+.verdict .v{font-size:clamp(34px,9vw,48px);font-weight:850;letter-spacing:-.045em;line-height:1.1;margin-top:4px}
+.gauge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:14px}
+.gauge div{font-size:13px;font-weight:700;text-align:center;padding:7px 0;border-radius:4px;background:rgba(247,235,220,.1);color:rgba(247,235,220,.55)}
+.gauge div.on{background:var(--on-deep);color:var(--deep)}
+.verdict p{font-size:15px;margin-top:14px;line-height:1.6;opacity:.92}
+.headline{font-size:clamp(21px,5.2vw,28px);font-weight:800;letter-spacing:-.035em;line-height:1.3;text-wrap:balance}
+.three{list-style:none;margin-top:12px;border-top:1px solid var(--line)}
+.three li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;line-height:1.45}
+.three li span{font-size:13px;font-weight:700;color:var(--accent);padding-top:2px}
+
+/* ---------- 원가 신호등 ---------- */
+.signals{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.signals::-webkit-scrollbar{display:none}
+.sig{flex:0 0 84%;scroll-snap-align:start;text-align:left;display:block;width:100%}
+.sig .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sig .name{font-size:15px;font-weight:800}
+.sig .unit{font-size:12px;color:var(--sub);font-weight:500;margin-left:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.chip i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.chip.g i{background:var(--g)} .chip.y i{background:var(--y)} .chip.r i{background:var(--r)}
+.chip.g{color:#0B7A46} .chip.y{color:#946500} .chip.r{color:#B3271E}
+.sig .price{font-size:clamp(30px,8vw,36px);font-weight:800;letter-spacing:-.04em;margin-top:8px;line-height:1.15}
+.sig .chg{font-size:14px;font-weight:700;margin-top:2px}
+.sig .krw{font-size:13px;color:var(--sub);margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.sig .more{display:none;margin-top:12px}
+.sig.open .more{display:block}
+.sig .why{font-size:14px;margin-top:8px;line-height:1.55}
+.sig .why b{color:var(--accent)}
+.sig .open-hint{font-size:13px;color:var(--accent);font-weight:700;margin-top:10px}
+.sig.open .open-hint{display:none}
+.updated{font-size:13px;color:var(--sub);margin-top:8px}
+.fig{position:relative;height:150px}
+.fig.big{height:260px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* 용어 풀이 */
+.term{border:0;background:none;border-bottom:1px dotted currentColor;padding:0;font-weight:inherit}
+#tip{position:fixed;z-index:60;max-width:240px;background:var(--ink);color:#fff;font-size:13px;line-height:1.5;padding:8px 10px;border-radius:6px;display:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+
+/* ---------- 영업 토크 ---------- */
+.talk{background:var(--accent-soft);border-color:transparent;border-left:0}
+.talk + .talk{margin-top:10px}
+.talk .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.talk .type{font-size:14px;font-weight:800;color:var(--accent)}
+.copy{min-height:36px;border:1px solid var(--accent);background:var(--paper);color:var(--accent);font-size:13px;font-weight:700;padding:0 14px;border-radius:999px}
+.copy.done{background:var(--accent);color:#fff}
+.talk .situ{font-size:14px;color:var(--sub);margin-top:8px}
+.talk .say{font-size:17px;font-weight:700;line-height:1.6;margin-top:6px}
+.talk dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 8px;margin-top:12px;font-size:13px;padding-top:10px;border-top:1px solid rgba(107,62,38,.18)}
+.talk dt{color:var(--sub);font-weight:600}
+.talk dd{font-weight:600}
+
+/* ---------- 브리핑 ---------- */
+.team-h{font-size:14px;font-weight:800;color:var(--accent);margin:4px 0 8px}
+.brief{padding:14px 0;border-bottom:1px solid var(--line)}
+.brief:first-of-type{padding-top:4px}
+.brief .tg{font-size:13px;font-weight:700;color:var(--sub)}
+.brief h3{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.4;margin-top:4px}
+.brief p{font-size:15px;color:var(--sub);margin-top:6px;line-height:1.6}
+.brief .mean{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:10px;font-size:15px;font-weight:700;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+.brief .mean span{color:var(--accent);white-space:nowrap}
+.brief .src{font-size:13px;color:var(--sub);margin-top:8px}
+.team-block + .team-block{margin-top:18px}
+
+/* ---------- 숫자 하나 / 시즌 픽 ---------- */
+.bignum{text-align:center;padding:24px 16px}
+.bignum .n{font-size:clamp(56px,16vw,76px);font-weight:850;line-height:1;color:var(--accent);letter-spacing:-.05em}
+.bignum .c{font-size:16px;font-weight:700;margin-top:12px}
+.bignum .d{font-size:14px;color:var(--sub);margin-top:4px}
+.pick h3{font-size:22px;font-weight:850;letter-spacing:-.035em}
+.pick dl{margin-top:10px}
+.pick dt{font-size:13px;font-weight:800;color:var(--accent);margin-top:10px}
+.pick dd{font-size:15px;line-height:1.6}
+
+/* ---------- 표 ---------- */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:13px;color:var(--sub);font-weight:700;text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right}
+.verdict-cell{font-weight:700;color:var(--accent);white-space:nowrap}
+.sched{list-style:none}
+.sched li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sched b{font-weight:800;white-space:nowrap}
+@media(max-width:600px){
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0 3px 6.5em;text-align:left}
+  .stack td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--sub);font-size:13px;font-weight:700}
+}
+
+/* ---------- 현장의 소리 / 제보 ---------- */
+.voice blockquote{font-size:16px;font-weight:600;line-height:1.6;padding-left:12px;border-left:3px solid var(--accent)}
+.voice cite{display:block;font-style:normal;font-size:13px;color:var(--sub);margin-top:6px}
+.ask{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ask .q{font-size:17px;font-weight:800;line-height:1.45;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;margin-top:14px;border:0;border-radius:var(--radius);background:var(--accent);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+
+/* ---------- 시세 탭 ---------- */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.seg button{border:0;background:none;min-height:34px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--sub)}
+.seg button.on{background:var(--ink);color:#fff}
+.mk + .mk{margin-top:14px}
+.mk .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.mk .px{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.2;margin-top:2px}
+.news li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.news a{font-size:16px;font-weight:700;text-decoration:none;line-height:1.45}
+.news .m{font-size:13px;color:var(--sub);margin-top:4px}
+.formula{font-size:14px;line-height:1.7;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+
+/* ---------- 지난 호 ---------- */
+.search{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink)}
+.issue{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
+.issue .v{font-size:13px;font-weight:700;color:var(--accent)}
+.issue h3{font-size:17px;font-weight:800;line-height:1.4;margin-top:2px}
+.issue .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.issue .kw span{font-size:13px;padding:2px 8px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.empty{padding:28px 0;text-align:center;color:var(--sub)}
+
+/* ---------- 바닥글 ---------- */
+footer{margin-top:36px;border-top:2px solid var(--rule);padding:16px 0 8px;font-size:13px;color:var(--sub);line-height:1.7}
+footer b{color:var(--ink)}
+
+/* ---------- 하단 탭 / 점주용 버튼 ---------- */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{display:flex;max-width:600px;margin:0 auto}
+nav.tabs a{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--sub);font-size:12px;font-weight:700}
+nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{color:var(--accent)}
+.owner-fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:41;border:0;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 16px rgba(36,24,18,.25)}
+
+/* ---------- 점주용 화면 ---------- */
+#owner{position:fixed;inset:0;z-index:70;background:#fff;color:#1d1d1d;display:none;overflow-y:auto}
+#owner.on{display:block}
+#owner .wrap{max-width:900px;padding-top:20px;padding-bottom:40px}
+#owner .oh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#owner h2{font-size:clamp(24px,6vw,34px);font-weight:850;letter-spacing:-.04em}
+#owner .close{min-height:44px;padding:0 16px;border:1px solid #ccc;background:#fff;border-radius:999px;font-weight:700}
+#owner .ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#owner .ov{font-size:clamp(40px,11vw,60px);font-weight:850;letter-spacing:-.05em;margin-top:18px;line-height:1.1}
+#owner .oc{font-size:18px;font-weight:700;color:#555}
+#owner .fig{height:min(52vh,420px);margin-top:16px}
+#owner .src{font-size:14px;color:#666;margin-top:14px}
+
+/* ---------- PC ---------- */
+@media(min-width:900px){
+  .wrap{padding:0 32px}
+  .topnav,.owner-top{display:flex}
+  .owner-top{align-items:center;min-height:40px;border:1px solid var(--ink);background:var(--paper);border-radius:999px;padding:0 16px;font-size:14px;font-weight:700}
+  nav.tabs,.owner-fab{display:none}
+  main{padding-bottom:40px}
+  .lead{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .full{grid-column:1/-1}
+  .signals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;overflow:visible}
+  .mkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .mkgrid .mk + .mk{margin-top:0}
+  .mkgrid .mk:first-child{grid-column:1/-1}
+  .narrow{max-width:720px}
+}
+@media(prefers-reduced-motion:no-preference){.sig .more{animation:fade .25s ease}}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap"><b>대상다이브스 TC사업부</b><span>사내 열람용 · 외부 공유 금지</span></div></div>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top">
+      <div>
+        <h1>TC 마켓 브리핑</h1>
+        <div class="tagline">커피 원가와 업계 동향 주간 리포트</div>
+      </div>
+      <nav class="topnav" aria-label="주 메뉴">
+        <a href="#home" data-v="home">이번 주</a>
+        <a href="#market" data-v="market">시세</a>
+        <a href="#archive" data-v="archive">지난 호</a>
+        <a href="#report" data-v="report">제보</a>
+      </nav>
+      <button class="owner-top" data-owner>점주용 화면</button>
+    </div>
+    <div class="issue-line" id="issueLine"></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<!-- ================= 이번 주 ================= -->
+<section class="view" id="v-home">
+  <div class="filter" id="filter" role="group" aria-label="팀 선택">
+    <button data-team="all">전체</button><button data-team="fc">FC</button><button data-team="cnt">CNT</button>
+  </div>
+  <p class="sample">이 화면의 숫자와 기사는 디자인 확인용 샘플입니다.</p>
+
+  <div class="lead">
+    <div class="verdict">
+      <div class="k">이번 주 원가 판단</div>
+      <div class="v" id="vWord"></div>
+      <div class="gauge" id="gauge"></div>
+      <p id="vReason"></p>
+    </div>
+    <div>
+      <h2 class="headline" id="headline"></h2>
+      <ul class="three" id="three"></ul>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="block full">
+      <div class="sh"><h2>원가 신호등</h2><span class="badge live" id="liveStamp"></span></div>
+      <div class="signals" id="signals"></div>
+      <div class="updated">금요일 종가 기준 · <button class="term" data-tip="가장 가까운 만기의 선물 가격입니다. 시세 기사에서 말하는 '국제 원두 가격'은 대개 이 값입니다.">근월물</button> · 카드를 누르면 4주 차트와 변동 이유가 열립니다</div>
+    </div>
+
+    <div class="block">
+      <div class="sh"><h2>이번 주 영업 토크</h2><span class="badge">WEEKLY</span></div>
+      <div id="talks"></div>
+    </div>
+
+    <div class="block">
+      <div class="sh"><h2>팀 브리핑</h2><span class="badge">WEEKLY</span></div>
+      <div id="briefs"></div>
+    </div>
+
+    <div class="block">
+      <div class="sh"><h2>숫자 하나</h2><span class="badge">WEEKLY</span></div>
+      <div class="card bignum" id="bignum"></div>
+    </div>
+
+    <div class="block">
+      <div class="sh"><h2>시즌 픽</h2><span class="badge">WEEKLY</span></div>
+      <div class="card pick" id="pick"></div>
+    </div>
+
+    <div class="block">
+      <div class="sh"><h2>지난주 체크</h2><span class="badge">자동</span></div>
+      <table class="stack" id="check"><thead><tr><th>지난주 예고</th><th>실제 결과</th><th>판정</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <div class="block">
+      <div class="sh"><h2>다음 주 일정</h2><span class="badge">WEEKLY</span></div>
+      <ul class="sched" id="sched"></ul>
+    </div>
+
+    <div class="block full">
+      <div class="sh"><h2>현장의 소리</h2><span class="badge">WEEKLY</span></div>
+      <div class="card voice narrow" id="voice"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 시세 ================= -->
+<section class="view" id="v-market">
+  <div class="block">
+    <div class="sh"><h2>원가 신호등 상세</h2><span class="badge live" id="liveStamp2"></span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <span class="note" style="margin:0">주간 변동률 기준 · 안정 ±3% 이내 · 주의 ±3~7% · 경계 ±7% 초과 또는 3주 연속 같은 방향</span>
+      <div class="seg" id="mkSeg"><button data-p="4" class="on">4주</button><button data-p="12">12주</button></div>
+    </div>
+    <div class="mkgrid" id="mkList"></div>
+  </div>
+  <div class="grid">
+    <div class="block">
+      <div class="sh"><h2>원화 환산 원가</h2><span class="badge">계산값</span></div>
+      <table id="krwTable"><thead><tr><th>구분</th><th class="r">이번 주</th><th class="r">전주</th><th class="r">변동</th></tr></thead><tbody></tbody></table>
+      <div class="formula" style="margin-top:12px">
+        아라비카(원/kg) = KC(¢/lb) ÷ 100 × 2.2046 × 원/달러<br>
+        로부스타(원/kg) = RC($/톤) ÷ 1,000 × 원/달러
+      </div>
+    </div>
+    <div class="block">
+      <div class="sh"><h2>최신 뉴스 후보</h2><span class="badge live">매일 수집</span></div>
+      <ul class="news" id="news"></ul>
+      <p class="note">자동 수집 후보입니다. 담당자 검토 후 주간 브리핑에 반영됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 지난 호 ================= -->
+<section class="view" id="v-archive">
+  <div class="block narrow">
+    <div class="sh"><h2>지난 호</h2><span class="badge" id="archCount"></span></div>
+    <input class="search" id="q" type="search" placeholder="키워드 검색 (예: 환율, 출점)" aria-label="지난 호 검색">
+    <div id="archive"></div>
+  </div>
+</section>
+
+<!-- ================= 제보 ================= -->
+<section class="view" id="v-report">
+  <div class="block narrow">
+    <div class="sh"><h2>현장의 소리 제보</h2><span class="badge">FC · CNT</span></div>
+    <div class="card voice">
+      <div class="note" style="margin:0">이번 주 질문</div>
+      <div class="ask" style="margin:4px 0 0;padding:0;border:0"><div class="q" id="askQ2"></div></div>
+      <p style="font-size:15px;margin-top:12px">매장에서 들은 이야기, 경쟁사 움직임, 점주들의 질문을 보내 주세요. 채택된 제보는 다음 호 '현장의 소리'에 소개됩니다.</p>
+      <ul style="font-size:14px;color:var(--sub);margin:12px 0 0 18px;line-height:1.8">
+        <li>거래처명과 단가는 적지 말아 주세요.</li>
+        <li>제보자 이름은 공개하지 않고, 팀명만 표기합니다.</li>
+      </ul>
+      <a class="btn" id="formBtn" href="#report">제보하기 (구글폼)</a>
+      <p class="note" style="text-align:center">구글폼 주소는 Phase 3에서 연결됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <b>TC 마켓 브리핑</b> · 발행 대상다이브스 TC사업부 · 편집 TC사업부 마케팅<br>
+  시세 ICE 선물(금요일 종가) · 환율 한국은행 ECOS · 모든 기사에 출처를 표기합니다.<br>
+  사내 열람용입니다. 거래처명·내부 전략·단가는 싣지 않으며, 외부로 공유하지 말아 주세요.
+</footer>
+</div>
+</main>
+
+<button class="owner-fab" data-owner>점주용 화면</button>
+
+<nav class="tabs" aria-label="하단 메뉴"><div class="in">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>이번 주</a>
+  <a href="#market" data-v="market"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg>시세</a>
+  <a href="#archive" data-v="archive"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M6 4h12M9 11h6"/></svg>지난 호</a>
+  <a href="#report" data-v="report"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>제보</a>
+</div></nav>
+
+<!-- 점주용 화면: 시세 추이만 크게 (신호등·영업 토크 등 내부 표현 숨김) -->
+<div id="owner" role="dialog" aria-modal="true" aria-label="점주용 시세 화면">
+  <div class="wrap">
+    <div class="oh"><h2>국제 커피 원두 시세</h2><button class="close" id="ownerClose">닫기</button></div>
+    <div class="ctrl">
+      <div class="seg" id="oInd"></div>
+      <div class="seg" id="oPer"><button data-p="4" class="on">4주</button><button data-p="12">12주</button></div>
+    </div>
+    <div class="ov num" id="oVal"></div>
+    <div class="oc" id="oChg"></div>
+    <div class="fig" id="oFig"><svg></svg></div>
+    <div class="src" id="oSrc"></div>
+  </div>
+</div>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="data/live.js"></script>
+<script>
+{
+/* =========================================================
+   1) LIVE 데이터: data/live.js (수집 로봇이 매일 갱신)
+   ========================================================= */
+const LIVE = window.LIVE_DATA || null;
+
+/* =========================================================
+   2) WEEKLY 콘텐츠 (담당자가 매주 편집) — 샘플
+   ========================================================= */
+const ISSUE = {
+  vol: "Vol.03", date: "2026년 12월 7일 월요일", readMin: 3,
+  verdict: { word: "상승 압력", level: 2,
+    reason: "아라비카가 3주 연속 올라 경계 구간에 들어섰습니다. 로부스타와 환율은 안정적이지만, 원화 환산 아라비카 원가는 전주보다 크게 높습니다." },
+  headline: "아라비카 3주 연속 상승, 원가 경계 구간 진입",
+  three: [
+    ["시세", "아라비카 3주 연속 상승, 전주 대비 4.1% 올라"],
+    ["업계", "중저가 프랜차이즈 중심으로 연말 가격 인상 잇따라"],
+    ["영업 액션", "가격 문의가 오기 전에 먼저 연락해 물량과 납기 협의"]
+  ],
+  why: {
+    kc: "브라질 주요 산지의 건조한 날씨로 내년 수확량 우려가 커지며 3주째 올랐습니다. (샘플)",
+    rc: "베트남 수확이 순조로워 공급 걱정이 줄며 소폭 내렸습니다. (샘플)",
+    fx: "수입 원두 단가에 그대로 반영됩니다. 변동 이유는 담당자가 매주 작성합니다."
+  },
+  talks: [
+    { type:"방어형", situ:"점주가 \"원두값 또 오르나요?\"라고 물을 때",
+      say:"네, 국제 시세가 3주째 오르고 있는 건 맞습니다. 그래서 더 오르기 전에 다음 달 물량을 미리 정해두시는 걸 권해드려요.",
+      proof:"아라비카 전주 대비 +4.1%, 3주 연속 상승", prod:"하우스 블렌드 (샘플)" },
+    { type:"선제형", situ:"연말 시즌 메뉴를 준비하는 매장",
+      say:"요즘 겨울 한정 곡물 라떼 찾는 손님이 많아졌어요. 이번 달에 하나 올려두시면 객단가 올리기 좋습니다.",
+      proof:"곡물 라떼 관련 게시물 전월 대비 증가 (샘플)", prod:"윈터 블렌드 (샘플)" },
+    { type:"제안형", situ:"원가 부담을 호소하는 점주",
+      say:"로부스타는 이번 주 오히려 1% 내렸어요. 블렌드 비율을 조정하면 맛은 지키면서 원가 부담을 덜 수 있습니다.",
+      proof:"로부스타 전주 대비 −1.2%", prod:"밸런스 블렌드 (샘플)" }
+  ],
+  briefs: {
+    fc: [
+      { tag:"💰 가격", title:"중저가 커피 프랜차이즈 B사, 아메리카노 200원 인상",
+        what:"원두값과 인건비 부담을 이유로 다음 달부터 주요 메뉴 가격을 올린다. 같은 가격대 브랜드들도 인상을 검토 중이다.",
+        mean:"가맹본부의 원가 절감 블렌드 문의가 늘어날 수 있음", src:"(샘플) 업계지 · 12/4" },
+      { tag:"🆕 출점", title:"C사, 수도권 역세권 중심 연내 30개 매장 추가",
+        what:"출점 속도를 높여 연말까지 수도권 역세권에 신규 매장을 집중 개설한다. 소형 테이크아웃 매장 비중이 높다.",
+        mean:"신규 가맹 상권의 원두 공급 수요 확대", src:"(샘플) 경제지 · 12/2" }
+    ],
+    cnt: [
+      { tag:"📈 트렌드", title:"'겨울 한정 곡물 라떼' 관련 게시물 한 달 새 증가",
+        what:"흑임자·고구마·밤 등 곡물 라떼를 소개하는 동네 카페 게시물이 늘었다. 연말 한정 메뉴로 내놓는 사례가 많다.",
+        mean:"시즌 메뉴용 블렌드를 제안하기 좋은 시점", src:"(샘플) 생활매체 · 12/3" },
+      { tag:"⚠️ 리스크", title:"개인 카페 3분기 폐업 소폭 늘어",
+        what:"임대료와 원재료 부담이 겹치며 소규모 카페 폐업이 전 분기보다 늘었다. 신규 창업은 비슷한 수준을 유지했다.",
+        mean:"결제 조건과 소량 주문 유연성이 거래 유지의 핵심", src:"(샘플) 통계 보도 · 12/1" }
+    ]
+  },
+  bignum: { n:"+38%", c:"아라비카 선물, 1년 전 같은 주 대비", d:"원두 원가 부담이 작년보다 크게 높은 수준입니다.", src:"(샘플) ICE KC 금요일 종가 기준" },
+  pick: { menu:"흑임자 라떼", why:"연말·겨울에는 고소한 곡물 계열 메뉴 선호가 높아집니다. 단가 부담이 적어 개인 카페도 쉽게 시도할 수 있습니다.",
+          link:"고소한 견과 풍미의 윈터 블렌드 (샘플)와 조합을 제안하세요.", point:"\"이번 달 한정\"으로 걸면 재방문 이유가 생깁니다." },
+  check: [
+    ["아라비카 상승 흐름 지속 가능성", "+4.1%, 3주 연속 상승", "예고대로"],
+    ["환율 1,330원대 등락", "1,342.7원, 소폭 상승", "예고대로"],
+    ["로부스타 보합", "−1.2%", "예고대로"]
+  ],
+  sched: [
+    ["12/8 (화)", "브라질 커피 작황 전망 발표 예정 (샘플)"],
+    ["12/10 (목)", "미국 소비자물가 발표, 환율 변동 요인 (샘플)"],
+    ["12/11 (금)", "주간 종가 확정, Vol.04에 반영"]
+  ],
+  voice: { quote:"본부에서 디카페인 메뉴 비중을 늘리는 방안을 검토 중이라는 이야기를 들었습니다.", who:"FC팀 제보 · 11/30",
+           ask:"점주들이 요즘 가장 많이 묻는 원가 관련 질문은 무엇인가요?" }
+};
+
+const ARCHIVE = [
+  { vol:"Vol.03", date:"2026.12.07", title:"아라비카 3주 연속 상승, 원가 경계 구간 진입", keys:["아라비카","가격 인상","곡물 라떼","출점"], cur:true },
+  { vol:"Vol.02", date:"2026.11.30", title:"환율 1,330원대 등락, 수입 원가 부담 지속", keys:["환율","디카페인","출점"] },
+  { vol:"Vol.01", date:"2026.11.23", title:"TC 마켓 브리핑 창간, 원가 신호등 안내", keys:["창간","원가 신호등","로부스타"] }
+];
+
+/* ========================================================= 도구 */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d) => Number(n).toLocaleString("ko-KR", {minimumFractionDigits:d, maximumFractionDigits:d});
+const pct = (a, b) => (b - a) / a * 100;
+const sgn = p => (p > 0 ? "▲ " : p < 0 ? "▼ " : "") + Math.abs(p).toFixed(1) + "%";
+const md = iso => { const p = String(iso).split("-").map(Number); return p[1] + "/" + p[2]; };
+
+/* ========================================================= 헤더 */
+$("#issueLine").innerHTML = `<span>${esc(ISSUE.vol)}</span><span class="sep">|</span><span>${esc(ISSUE.date)} 발행</span><span class="sep">|</span><span>읽는 시간 ${esc(ISSUE.readMin)}분</span>`;
+
+/* ========================================================= 이번 주 (WEEKLY) */
+$("#vWord").textContent = ISSUE.verdict.word;
+$("#gauge").innerHTML = ["하락 압력","보합","상승 압력"].map((t,i) => `<div class="${i===ISSUE.verdict.level?"on":""}">${t}</div>`).join("");
+$("#vReason").textContent = ISSUE.verdict.reason;
+$("#headline").textContent = ISSUE.headline;
+$("#three").innerHTML = ISSUE.three.map(([k,t]) => `<li><span>${esc(k)}</span>${esc(t)}</li>`).join("");
+
+$("#talks").innerHTML = ISSUE.talks.map((t,i) => `<div class="card talk">
+  <div class="hd"><span class="type">${esc(t.type)}</span><button class="copy" data-i="${i}">문구 복사</button></div>
+  <div class="situ">${esc(t.situ)}</div>
+  <div class="say">"${esc(t.say)}"</div>
+  <dl><dt>근거 숫자</dt><dd>${esc(t.proof)}</dd><dt>연결 제품</dt><dd>${esc(t.prod)}</dd></dl>
+</div>`).join("");
+$$(".copy").forEach(b => b.addEventListener("click", async () => {
+  const text = ISSUE.talks[b.dataset.i].say;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    try { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (_) {}
+  }
+  b.textContent = ok ? "복사됨" : "길게 눌러 복사"; b.classList.toggle("done", ok);
+  setTimeout(() => { b.textContent = "문구 복사"; b.classList.remove("done"); }, 1600);
+}));
+
+const briefHtml = a => `<article class="brief"><div class="tg">${esc(a.tag)}</div><h3>${esc(a.title)}</h3><p>${esc(a.what)}</p>
+  <div class="mean"><span>우리에게 의미</span>${esc(a.mean)}</div><div class="src">출처 ${esc(a.src)}</div></article>`;
+$("#briefs").innerHTML =
+  `<div class="team-block" data-team-block="fc"><div class="team-h">FC 브리핑 · 프랜차이즈</div>${ISSUE.briefs.fc.map(briefHtml).join("")}</div>
+   <div class="team-block" data-team-block="cnt"><div class="team-h">CNT 브리핑 · 개인 카페</div>${ISSUE.briefs.cnt.map(briefHtml).join("")}</div>`;
+
+const bn = ISSUE.bignum;
+$("#bignum").innerHTML = `<div class="n num">${esc(bn.n)}</div><div class="c">${esc(bn.c)}</div><div class="d">${esc(bn.d)}</div><div class="note">출처 ${esc(bn.src)}</div>`;
+const pk = ISSUE.pick;
+$("#pick").innerHTML = `<div class="note" style="margin:0">이번 주 트렌드 메뉴</div><h3>${esc(pk.menu)}</h3>
+  <dl><dt>왜 지금</dt><dd>${esc(pk.why)}</dd><dt>우리 제품 연결</dt><dd>${esc(pk.link)}</dd><dt>영업 포인트</dt><dd>${esc(pk.point)}</dd></dl>`;
+
+$("#check tbody").innerHTML = ISSUE.check.map(r => `<tr><td data-l="지난주 예고">${esc(r[0])}</td><td data-l="실제 결과">${esc(r[1])}</td><td data-l="판정" class="verdict-cell">${esc(r[2])}</td></tr>`).join("");
+$("#sched").innerHTML = ISSUE.sched.map(([d,t]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("");
+const vc = ISSUE.voice;
+$("#voice").innerHTML = `<div class="note" style="margin:0 0 8px">지난주 제보</div>
+  <blockquote>"${esc(vc.quote)}"<cite>${esc(vc.who)}</cite></blockquote>
+  <div class="ask"><div class="note" style="margin:0">이번 주 질문</div><div class="q">${esc(vc.ask)}</div>
+  <a class="btn ghost" href="#report">제보하러 가기</a></div>`;
+$("#askQ2").textContent = vc.ask;
+
+/* 팀 필터: 선택값 기억 (저장 실패해도 동작) */
+function setTeam(team){
+  $$("#filter button").forEach(b => { b.classList.toggle("on", b.dataset.team === team); b.setAttribute("aria-pressed", b.dataset.team === team); });
+  $$("[data-team-block]").forEach(el => el.style.display = (team === "all" || el.dataset.teamBlock === team) ? "" : "none");
+  try { localStorage.setItem("tc-team", team); } catch (e) {}
+}
+$$("#filter button").forEach(b => b.addEventListener("click", () => setTeam(b.dataset.team)));
+let savedTeam = "all"; try { savedTeam = localStorage.getItem("tc-team") || "all"; } catch (e) {}
+setTeam(["all","fc","cnt"].includes(savedTeam) ? savedTeam : "all");
+
+/* ========================================================= 지난 호 */
+function renderArchive(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = ARCHIVE.filter(a => !q || (a.title + " " + a.keys.join(" ") + " " + a.vol).toLowerCase().includes(q));
+  $("#archCount").textContent = `총 ${ARCHIVE.length}호`;
+  $("#archive").innerHTML = list.length ? list.map(a => `<a class="issue" href="${a.cur ? "#home" : "#archive"}">
+      <div class="v">${esc(a.vol)} · ${esc(a.date)}${a.cur ? " · 이번 호" : ""}</div><h3>${esc(a.title)}</h3>
+      <div class="kw">${a.keys.map(k => `<span>${esc(k)}</span>`).join("")}</div></a>`).join("")
+    : `<div class="empty">'${esc(q)}'에 해당하는 호가 없습니다.</div>`;
+}
+$("#q").addEventListener("input", renderArchive);
+renderArchive();
+
+/* ========================================================= 탭 이동 (#home #market #archive #report) */
+const VIEWS = ["home","market","archive","report"];
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  VIEWS.forEach(x => $("#v-" + x).classList.toggle("on", x === v));
+  $$("[data-v]").forEach(a => { a.classList.toggle("on", a.dataset.v === v); a.toggleAttribute("aria-current", a.dataset.v === v); });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+/* ========================================================= 용어 풀이 */
+const tip = $("#tip");
+document.addEventListener("click", e => {
+  const t = e.target.closest(".term");
+  if (!t) { tip.style.display = "none"; return; }
+  e.stopPropagation(); e.preventDefault();
+  tip.textContent = t.dataset.tip; tip.style.display = "block";
+  const r = t.getBoundingClientRect(), tw = tip.offsetWidth;
+  tip.style.left = Math.max(8, Math.min(innerWidth - tw - 8, r.left)) + "px";
+  tip.style.top = (r.bottom + 6 + tip.offsetHeight > innerHeight ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + "px";
+}, true);
+addEventListener("scroll", () => tip.style.display = "none", {passive:true});
+
+/* ========================================================= LIVE 영역 */
+const okLive = LIVE && Array.isArray(LIVE.weeks) && LIVE.weeks.length >= 5 && LIVE.fx && LIVE.kc && LIVE.rc;
+if (!okLive) {
+  const msg = `<div class="card note" style="margin:0">시세 데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</div>`;
+  $("#signals").innerHTML = msg; $("#mkList").innerHTML = msg;
+  $$("[data-owner]").forEach(b => b.style.display = "none");
+} else {
+
+const weeks = LIVE.weeks;                       // 주간 종가 날짜 (마지막이 지난주 금요일)
+const baseDates = (LIVE.fx.daily || []).map(p => p.d);
+
+/* 갱신 시각 표시 (한국 시간) */
+function stamp(iso){
+  const t = new Date(iso); if (isNaN(t)) return "";
+  const k = new Date(t.getTime() + 9 * 3600e3), now = new Date(Date.now() + 9 * 3600e3);
+  const same = k.toISOString().slice(0,10) === now.toISOString().slice(0,10);
+  return (same ? "오늘 " : (k.getUTCMonth()+1) + "/" + k.getUTCDate() + " ") + k.toISOString().slice(11,16) + " 갱신";
+}
+const hasSample = ["kc","rc"].some(id => LIVE[id].sample);
+$("#liveStamp").textContent = stamp(LIVE.updatedAt);
+$("#liveStamp2").textContent = stamp(LIVE.updatedAt);
+if (hasSample) $$(".sample").forEach(el => el.textContent = "환율은 한국은행 실데이터입니다. 원두 시세와 기사는 아직 디자인 확인용 샘플입니다.");
+
+/* 샘플 지표용 일별 곡선: 주간 종가 사이를 실제 영업일 날짜로 채움 */
+function synth(w){
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280 - .5;
+  return baseDates.map(iso => {
+    const i = weeks.findIndex(x => x >= iso);
+    let v;
+    if (i === -1) v = w[w.length - 1];
+    else if (i === 0 || iso === weeks[i]) v = w[i];
+    else {
+      const t = (Date.parse(iso) - Date.parse(weeks[i-1])) / (Date.parse(weeks[i]) - Date.parse(weeks[i-1]));
+      v = w[i-1] + (w[i] - w[i-1]) * t + rnd() * w[i] * .012;
+    }
+    return { iso, v, d: md(iso) };
+  });
+}
+
+/* 원화 환산 */
+const fxW = LIVE.fx.weekly;
+const kcKrw = LIVE.kc.weekly.map((v,i) => v / 100 * 2.2046 * fxW[i]);
+const rcKrw = LIVE.rc.weekly.map((v,i) => v / 1000 * fxW[i]);
+
+const IND = [
+  { id:"kc", name:"아라비카", full:"아라비카 선물 (ICE KC)", unit:"¢/lb", d:2, krw:kcKrw,
+    src:"ICE KC 근월물 · 금요일 종가", tip:"뉴욕 ICE 거래소의 아라비카 커피 선물입니다. 단위는 파운드당 센트(¢/lb)입니다." },
+  { id:"rc", name:"로부스타", full:"로부스타 선물 (ICE RC)", unit:"$/톤", d:0, krw:rcKrw,
+    src:"ICE RC 근월물 · 금요일 종가", tip:"런던 ICE 거래소의 로부스타 커피 선물입니다. 단위는 톤당 달러입니다." },
+  { id:"fx", name:"원/달러 환율", full:"원/달러 환율", unit:"원", d:1, krw:null,
+    src:"한국은행 ECOS 매매기준율 · 주간 마지막 영업일", tip:"달러 1개를 사는 데 드는 원화입니다. 오르면 수입 원두가 비싸집니다." }
+].map(x => {
+  const o = LIVE[x.id];
+  return { ...x, w:o.weekly, sample:!!o.sample, latest:o.latest || null,
+    series: o.daily ? o.daily.map(p => ({ iso:p.d, v:p.v, d:md(p.d) })) : synth(o.weekly) };
+});
+const srcText = x => x.src + (x.sample ? " (샘플)" : "");
+const slice = (x, n) => { const from = weeks[Math.max(0, weeks.length - 1 - n)]; return x.series.filter(p => p.iso >= from); };
+
+/* 신호 판정: ±3% 안정 / ±3~7% 주의 / ±7% 초과 또는 3주 연속 같은 방향 경계 */
+function judge(w){
+  const n = w.length, p = pct(w[n-2], w[n-1]);
+  const diffs = [w[n-3]-w[n-4], w[n-2]-w[n-3], w[n-1]-w[n-2]];
+  const streak = diffs.every(x => x > 0) || diffs.every(x => x < 0);
+  const dir = diffs[2] > 0 ? "상승" : "하락";
+  if (Math.abs(p) > 7) return { c:"r", label:"경계", why:"주간 변동 7% 초과", p };
+  if (streak) return { c:"r", label:"경계", why:"3주 연속 " + dir, p };
+  if (Math.abs(p) > 3) return { c:"y", label:"주의", why:"주간 변동 3~7%", p };
+  return { c:"g", label:"안정", why:"주간 변동 ±3% 이내", p };
+}
+
+/* 차트: 실제 픽셀 크기로 그림 */
+const charts = new Map();
+function drawChart(fig){
+  const o = charts.get(fig); if (!o || o.pts.length < 2) return;
+  const svg = fig.querySelector("svg"), W = fig.clientWidth, H = fig.clientHeight;
+  if (!W || !H) return;
+  const pts = o.pts, vals = pts.map(p => p.v);
+  let mn = Math.min(...vals), mx = Math.max(...vals); const pad = (mx - mn) * .08 || 1; mn -= pad; mx += pad;
+  const L = 4, R = W < 520 ? 52 : 64, T = 10, B = 22, iw = W - L - R, ih = H - T - B;
+  const X = i => L + i * iw / (pts.length - 1), Y = v => T + (1 - (v - mn) / (mx - mn)) * ih;
+  const line = pts.map((p,i) => X(i).toFixed(1) + "," + Y(p.v).toFixed(1)).join(" ");
+  const grid = [0, .5, 1].map(f => {
+    const v = mn + (mx - mn) * (1 - f), y = T + f * ih;
+    return `<line x1="${L}" x2="${L+iw}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="2 3"/>
+            <text x="${L+iw+6}" y="${y+4}" font-size="11" fill="var(--sub)">${fmt(v, o.d > 0 ? 1 : 0)}</text>`;
+  }).join("");
+  const xi = W < 520 ? [0, pts.length - 1] : [0, Math.round((pts.length - 1) / 2), pts.length - 1];
+  const xl = xi.map((i,k) => `<text x="${X(i)}" y="${H-4}" font-size="11" fill="var(--sub)" text-anchor="${k===0?"start":k===xi.length-1?"end":"middle"}">${esc(pts[i].d)}</text>`).join("");
+  const lx = X(pts.length - 1), ly = Y(vals[vals.length - 1]);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = `${grid}
+    <polygon points="${L},${T+ih} ${line} ${L+iw},${T+ih}" fill="${o.color}" opacity=".1"/>
+    <polyline points="${line}" fill="none" stroke="${o.color}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${lx}" cy="${ly}" r="4" fill="${o.color}" stroke="#fff" stroke-width="2"/>${xl}`;
+}
+const ro = new ResizeObserver(es => es.forEach(e => drawChart(e.target)));
+function chart(fig, pts, d, color){ charts.set(fig, {pts, d, color: color || "var(--accent)"}); ro.observe(fig); drawChart(fig); }
+
+/* 신호등 카드 */
+$("#signals").innerHTML = IND.map(x => {
+  const j = judge(x.w), n = x.w.length;
+  const sub = x.krw
+    ? `원화 환산 <b class="num">${fmt(x.krw[n-1],0)}원/kg</b> · 전주 대비 <span class="num">${sgn(pct(x.krw[n-2], x.krw[n-1]))}</span>`
+    : (x.latest ? `최근 영업일 ${esc(md(x.latest.d))} <b class="num">${fmt(x.latest.v, x.d)}원</b>` : `원두 수입 단가에 그대로 반영됩니다`);
+  return `<button class="card sig" data-id="${x.id}" aria-expanded="false">
+    <div class="top"><span class="name">${esc(x.name)}<span class="unit">${esc(x.unit)}</span></span>
+      <span class="chip ${j.c}"><i></i>${j.label} · ${esc(j.why)}</span></div>
+    <div class="price num">${fmt(x.w[n-1], x.d)}</div>
+    <div class="chg num">${esc(md(weeks[weeks.length-1]))} 종가 · 전주 대비 ${sgn(j.p)}</div>
+    <div class="krw">${sub}</div>
+    <div class="open-hint">4주 차트 열기</div>
+    <div class="more"><div class="fig"><svg></svg></div>
+      <div class="why"><b>왜 움직였나</b> ${esc(ISSUE.why[x.id])}</div>
+      <div class="note">${esc(srcText(x))}</div></div>
+  </button>`;
+}).join("");
+$$(".sig").forEach(el => {
+  const x = IND.find(i => i.id === el.dataset.id);
+  chart(el.querySelector(".fig"), slice(x, 4), x.d);
+  el.addEventListener("click", () => { el.classList.toggle("open"); el.setAttribute("aria-expanded", el.classList.contains("open")); });
+});
+
+/* 시세 탭 */
+$("#mkList").innerHTML = IND.map(x => {
+  const j = judge(x.w), n = x.w.length;
+  return `<div class="card mk" data-id="${x.id}">
+    <div class="hd"><div><div style="font-weight:800"><button class="term" data-tip="${esc(x.tip)}">${esc(x.full)}</button></div>
+      <div class="px num">${fmt(x.w[n-1], x.d)} <span style="font-size:14px;color:var(--sub);font-weight:600">${esc(x.unit)}</span></div></div>
+      <span class="chip ${j.c}"><i></i>${j.label} · ${esc(j.why)}</span></div>
+    <table style="margin-top:10px"><tbody>
+      <tr><td>전주 대비</td><td class="r num">${sgn(j.p)}</td><td>4주 전 대비</td><td class="r num">${sgn(pct(x.w[n-5], x.w[n-1]))}</td></tr>
+      <tr><td>12주 범위</td><td class="r num" colspan="3">${fmt(Math.min(...x.w), x.d)} ~ ${fmt(Math.max(...x.w), x.d)}</td></tr>
+      ${x.latest ? `<tr><td>최근 영업일</td><td class="r num" colspan="3">${esc(md(x.latest.d))} · ${fmt(x.latest.v, x.d)}${esc(x.unit)}</td></tr>` : ""}
+    </tbody></table>
+    <div class="fig big"><svg></svg></div>
+    <div class="why" style="font-size:14px;margin-top:8px"><b style="color:var(--accent)">왜 움직였나</b> ${esc(ISSUE.why[x.id])}</div>
+    <div class="note">출처 ${esc(srcText(x))}</div>
+  </div>`;
+}).join("");
+let mkPeriod = 4;
+function drawMarket(){ $$(".mk").forEach(el => { const x = IND.find(i => i.id === el.dataset.id); chart(el.querySelector(".fig"), slice(x, mkPeriod), x.d); }); }
+$$("#mkSeg button").forEach(b => b.addEventListener("click", () => {
+  mkPeriod = +b.dataset.p; $$("#mkSeg button").forEach(x => x.classList.toggle("on", x === b)); drawMarket();
+}));
+drawMarket();
+{
+  const n = fxW.length;
+  const rows = [["아라비카", kcKrw], ["로부스타", rcKrw]];
+  $("#krwTable tbody").innerHTML = rows.map(([k, a]) => `<tr><td>${k} (원/kg)${hasSample ? " · 샘플" : ""}</td><td class="r num"><b>${fmt(a[n-1],0)}</b></td><td class="r num">${fmt(a[n-2],0)}</td><td class="r num">${sgn(pct(a[n-2], a[n-1]))}</td></tr>`).join("");
+}
+$("#news").innerHTML = (LIVE.news || []).map(a => `<li><a href="#market">${esc(a.t)}</a><div class="m">${esc(a.s)} · ${esc(a.time)} 수집</div></li>`).join("");
+
+/* 점주용 화면 */
+let oId = "kc", oPer = 4;
+$("#oInd").innerHTML = IND.map(x => `<button data-id="${x.id}" class="${x.id===oId?"on":""}">${esc(x.name)}</button>`).join("");
+function drawOwner(){
+  const x = IND.find(i => i.id === oId), n = x.w.length, p = pct(x.w[n-2], x.w[n-1]);
+  $("#oVal").innerHTML = `${fmt(x.w[n-1], x.d)} <span style="font-size:20px;color:#666">${esc(x.unit)}</span>`;
+  $("#oChg").textContent = `지난주보다 ${sgn(p)} · ${oPer}주 전보다 ${sgn(pct(x.w[Math.max(0, n-1-oPer)], x.w[n-1]))}`;
+  $("#oSrc").textContent = `출처: ${srcText(x)} · ${md(weeks[weeks.length-1])} 기준`;
+  chart($("#oFig"), slice(x, oPer), x.d, "#3b2417");
+}
+$$("#oInd button").forEach(b => b.addEventListener("click", () => { oId = b.dataset.id; $$("#oInd button").forEach(x => x.classList.toggle("on", x === b)); drawOwner(); }));
+$$("#oPer button").forEach(b => b.addEventListener("click", () => { oPer = +b.dataset.p; $$("#oPer button").forEach(x => x.classList.toggle("on", x === b)); drawOwner(); }));
+$$("[data-owner]").forEach(b => b.addEventListener("click", () => { $("#owner").classList.add("on"); document.body.style.overflow = "hidden"; drawOwner(); $("#ownerClose").focus(); }));
+function closeOwner(){ $("#owner").classList.remove("on"); document.body.style.overflow = ""; }
+$("#ownerClose").addEventListener("click", closeOwner);
+addEventListener("keydown", e => { if (e.key === "Escape") closeOwner(); });
+
+} /* LIVE 영역 끝 */
+}
+</script>
+</body>
+</html>

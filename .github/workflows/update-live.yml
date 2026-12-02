@@ -1,0 +1,40 @@
+# 시세 자동 수집 로봇 예약표
+# - 매일 한국 시간 오전 8시 무렵 실행 (GitHub 사정으로 10~30분 늦어질 수 있음)
+# - Actions 탭에서 "Run workflow" 버튼으로 바로 실행할 수도 있음
+# - 인증키는 Settings > Secrets 의 ECOS_API_KEY 에서만 읽음
+name: 시세 자동 수집
+
+on:
+  schedule:
+    - cron: "0 23 * * *"   # UTC 23:00 = 한국 08:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-live
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 환율 수집
+        env:
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+        run: python scripts/update_live.py
+
+      - name: 바뀐 데이터 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "시세 데이터 자동 갱신 $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git push
