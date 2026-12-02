@@ -155,6 +155,14 @@ def all_issues():
     return sorted(out, key=lambda x: int(x["vol"]))
 
 
+def search_text(x):
+    """지난 호 검색용: 3줄·기사 제목·시즌 픽·숫자 하나"""
+    parts = [t for _, t in x.get("three", [])]
+    parts += [a.get("title", "") for team in ("fc", "cnt") for a in x.get("briefs", {}).get(team, [])]
+    parts += [x.get("pick", {}).get("menu", ""), x.get("bignum", {}).get("c", "")]
+    return " ".join(p for p in parts if p)
+
+
 def build(key, draft=False):
     path = os.path.join(ISSUES, key + ".json")
     I = load_json(path)
@@ -180,7 +188,8 @@ def build(key, draft=False):
     write_js(os.path.join(ROOT, "data", "issue.js"), "window.ISSUE_DATA = {json};", dict(I, draft=True) if draft else I)
     # 지난 호 목록
     arch = {"current": key, "issues": [{"vol": x["vol"], "label": x.get("label"), "date": x["date"],
-                                         "headline": x["headline"], "keywords": x.get("keywords", [])}
+                                         "headline": x["headline"], "keywords": x.get("keywords", []),
+                                         "text": search_text(x)}
                                         for x in sorted(issues, key=lambda x: -int(x["vol"]))]}
     with open(os.path.join(ROOT, "data", "archive.json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(arch, ensure_ascii=False, indent=2) + "\n")

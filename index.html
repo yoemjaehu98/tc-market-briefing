@@ -530,7 +530,7 @@ else { $("#headline").textContent = "아직 발행된 호가 없습니다."; set
 /* ========================================================= 지난 호 */
 function renderArchive(){
   const q = $("#q").value.trim().toLowerCase();
-  const list = ARCHIVE.filter(a => !q || (a.headline + " " + (a.keywords || []).join(" ") + " " + volLabel(a)).toLowerCase().includes(q));
+  const list = ARCHIVE.filter(a => !q || (a.headline + " " + (a.keywords || []).join(" ") + " " + volLabel(a) + " " + (a.text || "")).toLowerCase().includes(q));
   $("#archCount").textContent = `총 ${ARCHIVE.length}호`;
   $("#archive").innerHTML = list.length ? list.map(a => { const cur = CUR && a.vol === CUR.vol;
     return `<a class="issue" href="#${cur ? "home" : volKey(a)}">
