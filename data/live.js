@@ -1,6 +1,6 @@
 // 자동 생성 파일입니다. 직접 고치지 말고 data/coffee.csv 와 scripts/ 를 고치세요.
 window.LIVE_DATA = {
-  "updatedAt": "2026-12-02T18:36+09:00",
+  "updatedAt": "2026-12-02T18:37+09:00",
   "weeks": [
     "2026-09-11",
     "2026-09-18",
