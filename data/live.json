@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T21:51+09:00",
+  "updatedAt": "2026-12-02T21:56+09:00",
   "weeks": [
     "2026-09-11",
     "2026-09-18",
@@ -815,7 +815,7 @@
     "expected": "2026-11-27",
     "stale": false
   },
-  "newsUpdatedAt": "2026-12-02T21:51+09:00",
+  "newsUpdatedAt": "2026-12-02T21:56+09:00",
   "newsSource": "네이버 뉴스 검색",
   "rivalNews": {
     "한국맥널티": [
@@ -921,36 +921,15 @@
       }
     ]
   },
-  "rivalNewsAt": "2026-12-02T21:51+09:00",
+  "rivalNewsAt": "2026-12-02T21:56+09:00",
   "dartFilings": {
     "신세계푸드": [
-      {
-        "t": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-        "at": "2026-11-30",
-        "corp": "신세계푸드",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001100"
-      },
       {
         "t": "분기보고서 (2026.09)",
         "at": "2026-11-16",
         "corp": "신세계푸드",
         "kind": "정기",
         "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001902"
-      },
-      {
-        "t": "동일인등출자계열회사와의상품ㆍ용역거래",
-        "at": "2026-09-15",
-        "corp": "신세계푸드",
-        "kind": "주요",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000334"
-      },
-      {
-        "t": "동일인등출자계열회사와의상품ㆍ용역거래변경",
-        "at": "2026-09-15",
-        "corp": "신세계푸드",
-        "kind": "주요",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260915000313"
       }
     ],
     "한국맥널티": [
@@ -960,13 +939,6 @@
         "corp": "한국맥널티",
         "kind": "정기",
         "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000104"
-      },
-      {
-        "t": "타인에대한채무보증결정",
-        "at": "2026-10-30",
-        "corp": "한국맥널티",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261030900798"
       },
       {
         "t": "[기재정정]주요사항보고서(유형자산양수결정)",
@@ -1001,13 +973,6 @@
         "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000708"
       },
       {
-        "t": "주식소각결정",
-        "at": "2026-11-13",
-        "corp": "오뚜기",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113800882"
-      },
-      {
         "t": "중대재해발생(종속회사의주요경영사항)",
         "at": "2026-09-28",
         "corp": "오뚜기",
@@ -1015,81 +980,16 @@
         "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260928800241"
       }
     ],
-    "식봄": [
-      {
-        "t": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-        "at": "2026-11-30",
-        "corp": "마켓보로",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001006"
-      }
-    ],
     "쿠팡": [
-      {
-        "t": "대규모기업집단현황공시[분기별공시(대표회사용)]",
-        "at": "2026-11-30",
-        "corp": "쿠팡",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130001690"
-      },
       {
         "t": "타법인주식및출자증권취득결정",
         "at": "2026-11-06",
         "corp": "쿠팡",
         "kind": "주요",
         "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261106000364"
-      },
-      {
-        "t": "특수관계인에대한출자",
-        "at": "2026-10-20",
-        "corp": "쿠팡",
-        "kind": "주요",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000342"
-      },
-      {
-        "t": "특수관계인에대한출자",
-        "at": "2026-10-20",
-        "corp": "쿠팡",
-        "kind": "주요",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261020000295"
-      },
-      {
-        "t": "특수관계인에대한출자",
-        "at": "2026-10-14",
-        "corp": "쿠팡",
-        "kind": "주요",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261014000333"
-      },
-      {
-        "t": "특수관계인에대한부동산임대",
-        "at": "2026-09-23",
-        "corp": "쿠팡",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260923000577"
       }
     ],
     "CJ프레시웨이": [
-      {
-        "t": "대규모기업집단현황공시[분기별공시(개별회사용)]",
-        "at": "2026-11-30",
-        "corp": "CJ프레시웨이",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261130000423"
-      },
-      {
-        "t": "[기재정정]지급수단별ㆍ지급기간별지급금액및분쟁조정기구에관한사항",
-        "at": "2026-11-27",
-        "corp": "CJ프레시웨이",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261127001040"
-      },
-      {
-        "t": "[기재정정]주요사항보고서(자본으로인정되는채무증권발행결정)",
-        "at": "2026-11-24",
-        "corp": "CJ프레시웨이",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261124000320"
-      },
       {
         "t": "분기보고서 (2026.09)",
         "at": "2026-11-16",
@@ -1098,20 +998,20 @@
         "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116000895"
       },
       {
-        "t": "주요사항보고서(자본으로인정되는채무증권발행결정)",
-        "at": "2026-11-05",
-        "corp": "CJ프레시웨이",
-        "kind": "기타",
-        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105000283"
-      },
-      {
         "t": "연결재무제표기준영업(잠정)실적(공정공시)",
         "at": "2026-11-05",
         "corp": "CJ프레시웨이",
         "kind": "주요",
         "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261105900319"
+      },
+      {
+        "t": "결산실적공시예고",
+        "at": "2026-10-22",
+        "corp": "CJ프레시웨이",
+        "kind": "기타",
+        "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261022900352"
       }
     ]
   },
-  "dartAt": "2026-12-02T21:52+09:00"
+  "dartAt": "2026-12-02T21:57+09:00"
 }
