@@ -1,6 +1,6 @@
 // 자동 생성 파일입니다. 원본은 competitors.md (담당자 PC) 입니다.
 window.COMP_DATA = {
-  "showNames": false,
+  "showNames": true,
   "updated": "2026-12-02",
   "note": "순위는 임시이며 영업팀장 검토 후 바뀔 수 있습니다.",
   "fields": [
@@ -10,7 +10,7 @@ window.COMP_DATA = {
       "items": [
         {
           "rank": 1,
-          "label": "A사",
+          "label": "이알코퍼레이션",
           "point": "원두+머신+장비 묶음 판매, 저가 프랜차이즈 공급",
           "status": "확인됨",
           "top": true,
@@ -18,7 +18,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 2,
-          "label": "B사",
+          "label": "신세계푸드 (르쎄떼)",
           "point": "대기업 카페 솔루션, 후발주자",
           "status": "확인됨",
           "top": false,
@@ -26,7 +26,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 3,
-          "label": "C사",
+          "label": "SPC삼립",
           "point": "대기업 카페 B2B",
           "status": "확인됨",
           "top": false,
@@ -34,7 +34,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 4,
-          "label": "D사",
+          "label": "카페비책",
           "point": "중견 프랜차이즈 원두 납품 10년+",
           "status": "확인됨",
           "top": false,
@@ -42,7 +42,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 5,
-          "label": "E사",
+          "label": "쟈뎅",
           "point": "원두 공급·대용량 액상커피 집중",
           "status": "확인됨",
           "top": false,
@@ -50,7 +50,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 6,
-          "label": "F사",
+          "label": "한국맥널티",
           "point": "생두 수입~유통 일괄, B2B/B2C",
           "status": "확인됨",
           "top": false,
@@ -58,7 +58,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 7,
-          "label": "G사",
+          "label": "퀘스트빈",
           "point": "원두 납품 전문 + 수질 분석 서비스",
           "status": "확인됨",
           "top": false,
@@ -66,7 +66,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 8,
-          "label": "H사",
+          "label": "모모스커피",
           "point": "스페셜티, 사업자 도매 회원 운영",
           "status": "확인됨",
           "top": false,
@@ -74,7 +74,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 9,
-          "label": "I사",
+          "label": "오멜라스커피",
           "point": "카페 납품 상담 운영",
           "status": "확인됨",
           "top": false,
@@ -82,7 +82,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 10,
-          "label": "J사",
+          "label": "씨케이코앤",
           "point": "브랜드·레스토랑 원두 공급 (2013년 정보)",
           "status": "확인 필요",
           "top": false,
@@ -90,7 +90,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 11,
-          "label": "K사",
+          "label": "빈브라더스",
           "point": "커피 구독, 카페 납품 규모 미확인",
           "status": "확인 필요",
           "top": false,
@@ -98,7 +98,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 12,
-          "label": "L사",
+          "label": "동서식품",
           "point": "업소용 원두 규모 미확인",
           "status": "확인 필요",
           "top": false,
@@ -106,7 +106,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 13,
-          "label": "M사",
+          "label": "커피리브레",
           "point": "스페셜티 로스터리",
           "status": "확인 필요",
           "top": false,
@@ -114,7 +114,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 14,
-          "label": "N사",
+          "label": "테라로사",
           "point": "스페셜티 로스터리",
           "status": "확인 필요",
           "top": false,
@@ -122,7 +122,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 15,
-          "label": "O사",
+          "label": "나무사이로",
           "point": "스페셜티 로스터리",
           "status": "확인 필요",
           "top": false,
@@ -130,7 +130,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 16,
-          "label": "P사",
+          "label": "502커피로스터스",
           "point": "스페셜티 로스터리",
           "status": "확인 필요",
           "top": false,
@@ -138,7 +138,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 17,
-          "label": "Q사",
+          "label": "프릳츠",
           "point": "스페셜티 로스터리",
           "status": "확인 필요",
           "top": false,
@@ -146,7 +146,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 18,
-          "label": "R사",
+          "label": "앤트러사이트",
           "point": "스페셜티 로스터리",
           "status": "확인 필요",
           "top": false,
@@ -154,7 +154,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 19,
-          "label": "S사",
+          "label": "원두데일리",
           "point": "오피스 커피 채널 (인접 채널, 참고용)",
           "status": "확인됨",
           "top": false,
@@ -176,7 +176,7 @@ window.COMP_DATA = {
       "items": [
         {
           "rank": 1,
-          "label": "A사",
+          "label": "흥국에프엔비 (맘스)",
           "point": "카페 OEM·ODM 상위권, 원료+기계 확장",
           "status": "확인됨",
           "top": true,
@@ -184,7 +184,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 2,
-          "label": "B사",
+          "label": "휴럼 (아임요)",
           "point": "B2B 카페 원료 신제품 지속 출시",
           "status": "확인됨",
           "top": false,
@@ -192,7 +192,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 3,
-          "label": "C사",
+          "label": "신세계푸드 (르쎄떼)",
           "point": "음료 베이스 생산",
           "status": "확인됨",
           "top": false,
@@ -200,7 +200,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 4,
-          "label": "D사",
+          "label": "세미 베버시티",
           "point": "에이드·라떼 베이스, 말차 파우더",
           "status": "확인됨",
           "top": false,
@@ -208,7 +208,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 5,
-          "label": "E사",
+          "label": "까로망",
           "point": "에이드 베이스, 라떼 파우더",
           "status": "확인됨",
           "top": false,
@@ -216,7 +216,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 6,
-          "label": "F사",
+          "label": "스위트컵",
           "point": "아이스티·라떼 파우더",
           "status": "확인됨",
           "top": false,
@@ -224,7 +224,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 7,
-          "label": "G사",
+          "label": "타코",
           "point": "아이스티 파우더",
           "status": "확인됨",
           "top": false,
@@ -232,7 +232,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 8,
-          "label": "H사",
+          "label": "포모나",
           "point": "스무디 베이스",
           "status": "확인됨",
           "top": false,
@@ -240,7 +240,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 9,
-          "label": "I사",
+          "label": "청솔FNB",
           "point": "과일 원액",
           "status": "확인됨",
           "top": false,
@@ -248,7 +248,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 10,
-          "label": "J사",
+          "label": "서울우유 등 유업체",
           "point": "솔루션형 B2B로 베이스 개발 확장 (잠재 경쟁)",
           "status": "확인됨",
           "top": false,
@@ -262,15 +262,15 @@ window.COMP_DATA = {
       "items": [
         {
           "rank": 1,
-          "label": "A사",
-          "point": "프리미엄 시럽, ○○ 유통",
+          "label": "1883 (동서식품 유통)",
+          "point": "프리미엄 시럽, 동서식품 유통",
           "status": "확인됨",
           "top": false,
           "group": false
         },
         {
           "rank": 2,
-          "label": "B사",
+          "label": "모닌",
           "point": "글로벌 1위급 시럽",
           "status": "확인됨",
           "top": false,
@@ -278,7 +278,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 3,
-          "label": "C사",
+          "label": "아임요",
           "point": "원료 라인업에 시럽 포함",
           "status": "확인됨",
           "top": false,
@@ -286,7 +286,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 4,
-          "label": "D사",
+          "label": "까로망",
           "point": "에이드 시럽",
           "status": "확인됨",
           "top": false,
@@ -294,7 +294,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 5,
-          "label": "E사",
+          "label": "기라델리",
           "point": "초콜릿 소스",
           "status": "확인됨",
           "top": false,
@@ -302,7 +302,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 6,
-          "label": "F사",
+          "label": "오뚜기",
           "point": "슬러시·에이드 시럽",
           "status": "확인됨",
           "top": false,
@@ -310,7 +310,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 7,
-          "label": "G사",
+          "label": "서울팩토리",
           "point": "흑당시럽",
           "status": "확인됨",
           "top": false,
@@ -318,7 +318,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 8,
-          "label": "H사",
+          "label": "몽크슈",
           "point": "알룰로스 시럽 (소비자 비중 큼)",
           "status": "확인됨",
           "top": false,
@@ -326,7 +326,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 9,
-          "label": "I사",
+          "label": "토라니",
           "point": "국내 수입원 미확인",
           "status": "확인 필요",
           "top": false,
@@ -334,7 +334,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 10,
-          "label": "J사",
+          "label": "다빈치",
           "point": "국내 수입원 미확인",
           "status": "확인 필요",
           "top": false,
@@ -348,15 +348,15 @@ window.COMP_DATA = {
       "items": [
         {
           "rank": 1,
-          "label": "A사",
-          "point": "○○·○○ 공식 수입, 제빙기·냉장고 총판, 프랜차이즈 장비 공급",
+          "label": "이알코퍼레이션",
+          "point": "심발리·훼마 공식 수입, 제빙기·냉장고 총판, 프랜차이즈 장비 공급",
           "status": "확인됨",
           "top": true,
           "group": false
         },
         {
           "rank": 2,
-          "label": "B사",
+          "label": "흥국에프엔비",
           "point": "자동 디스펜서 등 카페 기계 수입 판매 계획",
           "status": "확인됨",
           "top": true,
@@ -364,7 +364,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 3,
-          "label": "C사",
+          "label": "신세계푸드 (르쎄떼)",
           "point": "행정·마케팅 지원까지 묶은 토탈 솔루션",
           "status": "확인됨",
           "top": false,
@@ -372,7 +372,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 4,
-          "label": "D사",
+          "label": "라마르조꼬 코리아",
           "point": "프리미엄 머신, 교육·서비스센터",
           "status": "확인됨",
           "top": false,
@@ -380,7 +380,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 5,
-          "label": "E사",
+          "label": "두리 (WMF 파트너)",
           "point": "전자동 머신 상담·설치·서비스",
           "status": "확인됨",
           "top": false,
@@ -388,7 +388,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 6,
-          "label": "F사",
+          "label": "코리아알레소",
           "point": "카페 장비 원스톱",
           "status": "확인됨",
           "top": false,
@@ -396,7 +396,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 7,
-          "label": "G사",
+          "label": "다인그룹",
           "point": "창업 컨설팅+머신+원두",
           "status": "확인됨",
           "top": false,
@@ -404,7 +404,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 8,
-          "label": "H사",
+          "label": "네스프레소 프로페셔널",
           "point": "업소용 머신 렌탈",
           "status": "확인됨",
           "top": false,
@@ -412,7 +412,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 9,
-          "label": "I사",
+          "label": "위드어라운지",
           "point": "담당자 지정. 회사 정보 미확인",
           "status": "확인 필요",
           "top": false,
@@ -420,7 +420,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 10,
-          "label": "J사",
+          "label": "한성쇼케이스",
           "point": "냉장쇼케이스",
           "status": "확인됨",
           "top": false,
@@ -436,7 +436,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 12,
-          "label": "K사",
+          "label": "유라",
           "point": "전자동 머신",
           "status": "확인 필요",
           "top": false,
@@ -450,7 +450,7 @@ window.COMP_DATA = {
       "items": [
         {
           "rank": 1,
-          "label": "A사",
+          "label": "크럼 (SPC삼립)",
           "point": "대기업 카페·베이커리 사업자 전용몰",
           "status": "확인됨",
           "top": true,
@@ -458,7 +458,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 2,
-          "label": "B사",
+          "label": "메가커피몰 (비앤씨인터내셔널)",
           "point": "커피재료 종합몰. 메가MGC커피와의 관계 미확인",
           "status": "확인됨",
           "top": false,
@@ -466,7 +466,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 3,
-          "label": "C사",
+          "label": "빅커피 (세이지그린)",
           "point": "저가 강조, 자칭 국내 최대",
           "status": "확인됨",
           "top": false,
@@ -474,7 +474,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 4,
-          "label": "D사",
+          "label": "마켓로스팅",
           "point": "원·부자재 직거래 B2B 앱",
           "status": "확인됨",
           "top": false,
@@ -482,7 +482,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 5,
-          "label": "E사",
+          "label": "식봄 (마켓보로)",
           "point": "식자재 B2B 플랫폼",
           "status": "확인됨",
           "top": false,
@@ -490,7 +490,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 6,
-          "label": "F사",
+          "label": "커피닷컴 (나이스코리아)",
           "point": "머신~일회용품 종합",
           "status": "확인됨",
           "top": false,
@@ -498,7 +498,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 7,
-          "label": "G사",
+          "label": "커피25",
           "point": "카페 재료 종합몰",
           "status": "확인됨",
           "top": false,
@@ -506,7 +506,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 8,
-          "label": "H사",
+          "label": "쿠팡 (카페 재료 테마관)",
           "point": "오픈마켓 카페 재료 코너",
           "status": "확인됨",
           "top": false,
@@ -514,7 +514,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 9,
-          "label": "I사",
+          "label": "CJ프레시웨이",
           "point": "식자재 유통 대기업",
           "status": "확인됨",
           "top": false,
@@ -522,7 +522,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 10,
-          "label": "J사",
+          "label": "푸드레인",
           "point": "카페 재료 유통",
           "status": "확인됨",
           "top": false,
@@ -530,7 +530,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 11,
-          "label": "K사",
+          "label": "베이킹유통",
           "point": "카페·베이커리 부재료",
           "status": "확인됨",
           "top": false,
@@ -538,7 +538,7 @@ window.COMP_DATA = {
         },
         {
           "rank": 12,
-          "label": "L사",
+          "label": "어라운지몰 (씨케이코앤)",
           "point": "커피 전문 유통 (2013년 정보)",
           "status": "확인 필요",
           "top": false,
@@ -552,6 +552,534 @@ window.COMP_DATA = {
           "top": false,
           "group": true
         }
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "이알코퍼레이션",
+      "full": "이알코퍼레이션",
+      "fields": [
+        "원두",
+        "머신·토탈케어"
+      ],
+      "rank": 1,
+      "top": true,
+      "points": [
+        "원두: 원두+머신+장비 묶음 판매, 저가 프랜차이즈 공급",
+        "머신·토탈케어: 심발리·훼마 공식 수입, 제빙기·냉장고 총판, 프랜차이즈 장비 공급"
+      ]
+    },
+    {
+      "name": "신세계푸드",
+      "full": "신세계푸드 (르쎄떼)",
+      "fields": [
+        "원두",
+        "파우더·베이스",
+        "머신·토탈케어"
+      ],
+      "rank": 2,
+      "top": false,
+      "points": [
+        "원두: 대기업 카페 솔루션, 후발주자",
+        "파우더·베이스: 음료 베이스 생산",
+        "머신·토탈케어: 행정·마케팅 지원까지 묶은 토탈 솔루션"
+      ]
+    },
+    {
+      "name": "SPC삼립",
+      "full": "SPC삼립",
+      "fields": [
+        "원두"
+      ],
+      "rank": 3,
+      "top": false,
+      "points": [
+        "원두: 대기업 카페 B2B"
+      ]
+    },
+    {
+      "name": "카페비책",
+      "full": "카페비책",
+      "fields": [
+        "원두"
+      ],
+      "rank": 4,
+      "top": false,
+      "points": [
+        "원두: 중견 프랜차이즈 원두 납품 10년+"
+      ]
+    },
+    {
+      "name": "쟈뎅",
+      "full": "쟈뎅",
+      "fields": [
+        "원두"
+      ],
+      "rank": 5,
+      "top": false,
+      "points": [
+        "원두: 원두 공급·대용량 액상커피 집중"
+      ]
+    },
+    {
+      "name": "한국맥널티",
+      "full": "한국맥널티",
+      "fields": [
+        "원두"
+      ],
+      "rank": 6,
+      "top": false,
+      "points": [
+        "원두: 생두 수입~유통 일괄, B2B/B2C"
+      ]
+    },
+    {
+      "name": "퀘스트빈",
+      "full": "퀘스트빈",
+      "fields": [
+        "원두"
+      ],
+      "rank": 7,
+      "top": false,
+      "points": [
+        "원두: 원두 납품 전문 + 수질 분석 서비스"
+      ]
+    },
+    {
+      "name": "모모스커피",
+      "full": "모모스커피",
+      "fields": [
+        "원두"
+      ],
+      "rank": 8,
+      "top": false,
+      "points": [
+        "원두: 스페셜티, 사업자 도매 회원 운영"
+      ]
+    },
+    {
+      "name": "오멜라스커피",
+      "full": "오멜라스커피",
+      "fields": [
+        "원두"
+      ],
+      "rank": 9,
+      "top": false,
+      "points": [
+        "원두: 카페 납품 상담 운영"
+      ]
+    },
+    {
+      "name": "원두데일리",
+      "full": "원두데일리",
+      "fields": [
+        "원두"
+      ],
+      "rank": 19,
+      "top": false,
+      "points": [
+        "원두: 오피스 커피 채널 (인접 채널, 참고용)"
+      ]
+    },
+    {
+      "name": "흥국에프엔비",
+      "full": "흥국에프엔비 (맘스)",
+      "fields": [
+        "파우더·베이스",
+        "머신·토탈케어"
+      ],
+      "rank": 1,
+      "top": true,
+      "points": [
+        "파우더·베이스: 카페 OEM·ODM 상위권, 원료+기계 확장",
+        "머신·토탈케어: 자동 디스펜서 등 카페 기계 수입 판매 계획"
+      ]
+    },
+    {
+      "name": "휴럼",
+      "full": "휴럼 (아임요)",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "rank": 2,
+      "top": false,
+      "points": [
+        "파우더·베이스: B2B 카페 원료 신제품 지속 출시"
+      ]
+    },
+    {
+      "name": "세미 베버시티",
+      "full": "세미 베버시티",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "rank": 4,
+      "top": false,
+      "points": [
+        "파우더·베이스: 에이드·라떼 베이스, 말차 파우더"
+      ]
+    },
+    {
+      "name": "까로망",
+      "full": "까로망",
+      "fields": [
+        "파우더·베이스",
+        "시럽·소스"
+      ],
+      "rank": 4,
+      "top": false,
+      "points": [
+        "파우더·베이스: 에이드 베이스, 라떼 파우더",
+        "시럽·소스: 에이드 시럽"
+      ]
+    },
+    {
+      "name": "스위트컵",
+      "full": "스위트컵",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "rank": 6,
+      "top": false,
+      "points": [
+        "파우더·베이스: 아이스티·라떼 파우더"
+      ]
+    },
+    {
+      "name": "타코",
+      "full": "타코",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "rank": 7,
+      "top": false,
+      "points": [
+        "파우더·베이스: 아이스티 파우더"
+      ]
+    },
+    {
+      "name": "포모나",
+      "full": "포모나",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "rank": 8,
+      "top": false,
+      "points": [
+        "파우더·베이스: 스무디 베이스"
+      ]
+    },
+    {
+      "name": "청솔FNB",
+      "full": "청솔FNB",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "rank": 9,
+      "top": false,
+      "points": [
+        "파우더·베이스: 과일 원액"
+      ]
+    },
+    {
+      "name": "서울우유 등 유업체",
+      "full": "서울우유 등 유업체",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "rank": 10,
+      "top": false,
+      "points": [
+        "파우더·베이스: 솔루션형 B2B로 베이스 개발 확장 (잠재 경쟁)"
+      ]
+    },
+    {
+      "name": "1883",
+      "full": "1883 (동서식품 유통)",
+      "fields": [
+        "시럽·소스"
+      ],
+      "rank": 1,
+      "top": false,
+      "points": [
+        "시럽·소스: 프리미엄 시럽, 동서식품 유통"
+      ]
+    },
+    {
+      "name": "모닌",
+      "full": "모닌",
+      "fields": [
+        "시럽·소스"
+      ],
+      "rank": 2,
+      "top": false,
+      "points": [
+        "시럽·소스: 글로벌 1위급 시럽"
+      ]
+    },
+    {
+      "name": "아임요",
+      "full": "아임요",
+      "fields": [
+        "시럽·소스"
+      ],
+      "rank": 3,
+      "top": false,
+      "points": [
+        "시럽·소스: 원료 라인업에 시럽 포함"
+      ]
+    },
+    {
+      "name": "기라델리",
+      "full": "기라델리",
+      "fields": [
+        "시럽·소스"
+      ],
+      "rank": 5,
+      "top": false,
+      "points": [
+        "시럽·소스: 초콜릿 소스"
+      ]
+    },
+    {
+      "name": "오뚜기",
+      "full": "오뚜기",
+      "fields": [
+        "시럽·소스"
+      ],
+      "rank": 6,
+      "top": false,
+      "points": [
+        "시럽·소스: 슬러시·에이드 시럽"
+      ]
+    },
+    {
+      "name": "서울팩토리",
+      "full": "서울팩토리",
+      "fields": [
+        "시럽·소스"
+      ],
+      "rank": 7,
+      "top": false,
+      "points": [
+        "시럽·소스: 흑당시럽"
+      ]
+    },
+    {
+      "name": "몽크슈",
+      "full": "몽크슈",
+      "fields": [
+        "시럽·소스"
+      ],
+      "rank": 8,
+      "top": false,
+      "points": [
+        "시럽·소스: 알룰로스 시럽 (소비자 비중 큼)"
+      ]
+    },
+    {
+      "name": "라마르조꼬 코리아",
+      "full": "라마르조꼬 코리아",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "rank": 4,
+      "top": false,
+      "points": [
+        "머신·토탈케어: 프리미엄 머신, 교육·서비스센터"
+      ]
+    },
+    {
+      "name": "두리",
+      "full": "두리 (WMF 파트너)",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "rank": 5,
+      "top": false,
+      "points": [
+        "머신·토탈케어: 전자동 머신 상담·설치·서비스"
+      ]
+    },
+    {
+      "name": "코리아알레소",
+      "full": "코리아알레소",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "rank": 6,
+      "top": false,
+      "points": [
+        "머신·토탈케어: 카페 장비 원스톱"
+      ]
+    },
+    {
+      "name": "다인그룹",
+      "full": "다인그룹",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "rank": 7,
+      "top": false,
+      "points": [
+        "머신·토탈케어: 창업 컨설팅+머신+원두"
+      ]
+    },
+    {
+      "name": "네스프레소 프로페셔널",
+      "full": "네스프레소 프로페셔널",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "rank": 8,
+      "top": false,
+      "points": [
+        "머신·토탈케어: 업소용 머신 렌탈"
+      ]
+    },
+    {
+      "name": "한성쇼케이스",
+      "full": "한성쇼케이스",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "rank": 10,
+      "top": false,
+      "points": [
+        "머신·토탈케어: 냉장쇼케이스"
+      ]
+    },
+    {
+      "name": "크럼",
+      "full": "크럼 (SPC삼립)",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 1,
+      "top": true,
+      "points": [
+        "유통몰: 대기업 카페·베이커리 사업자 전용몰"
+      ]
+    },
+    {
+      "name": "메가커피몰",
+      "full": "메가커피몰 (비앤씨인터내셔널)",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 2,
+      "top": false,
+      "points": [
+        "유통몰: 커피재료 종합몰. 메가MGC커피와의 관계 미확인"
+      ]
+    },
+    {
+      "name": "빅커피",
+      "full": "빅커피 (세이지그린)",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 3,
+      "top": false,
+      "points": [
+        "유통몰: 저가 강조, 자칭 국내 최대"
+      ]
+    },
+    {
+      "name": "마켓로스팅",
+      "full": "마켓로스팅",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 4,
+      "top": false,
+      "points": [
+        "유통몰: 원·부자재 직거래 B2B 앱"
+      ]
+    },
+    {
+      "name": "식봄",
+      "full": "식봄 (마켓보로)",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 5,
+      "top": false,
+      "points": [
+        "유통몰: 식자재 B2B 플랫폼"
+      ]
+    },
+    {
+      "name": "커피닷컴",
+      "full": "커피닷컴 (나이스코리아)",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 6,
+      "top": false,
+      "points": [
+        "유통몰: 머신~일회용품 종합"
+      ]
+    },
+    {
+      "name": "커피25",
+      "full": "커피25",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 7,
+      "top": false,
+      "points": [
+        "유통몰: 카페 재료 종합몰"
+      ]
+    },
+    {
+      "name": "쿠팡",
+      "full": "쿠팡 (카페 재료 테마관)",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 8,
+      "top": false,
+      "points": [
+        "유통몰: 오픈마켓 카페 재료 코너"
+      ]
+    },
+    {
+      "name": "CJ프레시웨이",
+      "full": "CJ프레시웨이",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 9,
+      "top": false,
+      "points": [
+        "유통몰: 식자재 유통 대기업"
+      ]
+    },
+    {
+      "name": "푸드레인",
+      "full": "푸드레인",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 10,
+      "top": false,
+      "points": [
+        "유통몰: 카페 재료 유통"
+      ]
+    },
+    {
+      "name": "베이킹유통",
+      "full": "베이킹유통",
+      "fields": [
+        "유통몰"
+      ],
+      "rank": 11,
+      "top": false,
+      "points": [
+        "유통몰: 카페·베이커리 부재료"
       ]
     }
   ]

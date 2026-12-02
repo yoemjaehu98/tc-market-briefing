@@ -160,7 +160,8 @@ def collect(cid, secret, now):
 # ---------------------------------------------------------------- 경쟁사 기사 (실명 모드일 때만)
 COMP_JSON = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "competitors.json")
 RIVAL_CTX = re.compile(r"카페|원두|커피|시럽|파우더|베이스|B2B|머신|프랜차이즈|음료|디저트|베이커리")
-RIVAL_KEEP = 30
+RIVAL_DAYS = 30
+RIVAL_PER = 6  # 회사당 최대 기사 수
 
 
 def load_track():
@@ -172,14 +173,19 @@ def load_track():
         return []
 
 
-def collect_rivals(cid, secret, now, track):
-    """분야별 상위 3개사는 매일, 나머지는 월요일에만. 제목에 회사 이름 + 본문에 카페·원두 같은 단어가 있어야 함"""
-    since = now - dt.timedelta(days=DAYS)
-    monday = now.weekday() == 0
-    out, seen = [], set()
+def collect_rivals(cid, secret, now, track, old):
+    """회사별 최근 30일 기사. 분야별 상위 3개사는 매일, 나머지는 월요일(또는 첫 실행)에만 새로 검색하고 이전 결과를 이어 씀.
+    제목에 회사 이름 + 제목·요약에 카페·원두 같은 단어가 있어야 함"""
+    since = now - dt.timedelta(days=RIVAL_DAYS)
+    full = now.weekday() == 0 or not old
+    out = {}
     for t in track:
-        if not (t.get("daily") or monday):
+        prev = [x for x in old.get(t["name"], []) if x.get("at", "") >= since.isoformat(timespec="minutes")]
+        if not (t.get("daily") or full):
+            if prev:
+                out[t["name"]] = prev
             continue
+        got = []
         for q in t.get("queries", []):
             for it in search(q, cid, secret, "date"):
                 title, desc = clean(it.get("title")), clean(it.get("description"))
@@ -188,26 +194,40 @@ def collect_rivals(cid, secret, now, track):
                     at = email.utils.parsedate_to_datetime(it.get("pubDate", "")).astimezone(KST)
                 except (TypeError, ValueError):
                     continue
-                if at < since or url in seen or is_ent(url):
+                if at < since or is_ent(url) or NOISE.search(title):
                     continue
                 if not any(a in title for a in t.get("aliases", [])) or not RIVAL_CTX.search(title + " " + desc):
                     continue
-                seen.add(url)
                 tag, team = classify(title + " " + desc)
-                out.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),
-                            "at": at.isoformat(timespec="minutes"), "tag": tag, "team": team, "q": q,
-                            "rival": t["name"], "rivalOnly": True})
-    out.sort(key=lambda x: x["at"], reverse=True)
-    return out[:RIVAL_KEEP]
+                got.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),
+                            "at": at.isoformat(timespec="minutes"), "tag": tag})
+        items, urls, kept = [], set(), []
+        for x in sorted(got + prev, key=lambda x: x["at"], reverse=True):  # 같은 기사·비슷한 제목은 1건만
+            ws = words(x["t"])
+            if x["url"] in urls or any(similar(ws, k) for k in kept):
+                continue
+            urls.add(x["url"])
+            kept.append(ws)
+            items.append(x)
+        if items:
+            out[t["name"]] = items[:RIVAL_PER]
+    return out
 
 
-def merge_rivals(news, rivals):
+def merge_rivals(news, rivals, now):
+    """최근 7일 경쟁사 기사는 '최신 기사' 탭에도 넣음 (경쟁사 필터용)"""
+    since = (now - dt.timedelta(days=DAYS)).isoformat(timespec="minutes")
     by_url = {n["url"]: n for n in news}
-    for r in rivals:
-        if r["url"] in by_url:  # 일반 기사 목록에 이미 있으면 경쟁사 표시만 붙임
-            by_url[r["url"]]["rival"] = r["rival"]
-        else:
-            news.append(r)
+    for name, items in rivals.items():
+        for r in items:
+            if r["at"] < since:
+                continue
+            if r["url"] in by_url:
+                by_url[r["url"]].setdefault("rival", name)
+            else:
+                n = dict(r, team="all", q="경쟁사", rival=name, rivalOnly=True)
+                news.append(n)
+                by_url[r["url"]] = n
     news.sort(key=lambda x: x["at"], reverse=True)
     return news
 
@@ -221,12 +241,16 @@ def main():
     news = collect(cid, secret, now)
     if not news:
         sys.exit("검색된 뉴스가 없습니다. 이전 목록을 유지합니다.")
+    data = coffee.load()
     track = load_track()
     if track:
-        rivals = collect_rivals(cid, secret, now, track)
-        news = merge_rivals(news, rivals)
-        print(f"경쟁사 기사 {len(rivals)}건 (추적 {len(track)}곳)")
-    data = coffee.load()
+        rivals = collect_rivals(cid, secret, now, track, data.get("rivalNews") or {})
+        news = merge_rivals(news, rivals, now)
+        data["rivalNews"] = rivals
+        data["rivalNewsAt"] = now.isoformat(timespec="minutes")
+        print(f"경쟁사 기사: {len(rivals)}곳, {sum(len(v) for v in rivals.values())}건 (최근 {RIVAL_DAYS}일, 추적 {len(track)}곳)")
+    else:
+        data.pop("rivalNews", None)
     data["news"] = news
     data["newsUpdatedAt"] = now.isoformat(timespec="minutes")
     data["newsSource"] = "네이버 뉴스 검색"

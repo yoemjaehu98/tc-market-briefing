@@ -19,6 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "competitors.md")
 OUT_JS = os.path.join(ROOT, "data", "competitors.js")
 OUT_JSON = os.path.join(ROOT, "data", "competitors.json")
+INSIGHTS = os.path.join(ROOT, "data", "insights.json")  # 회사별 인사이트 (Claude 작성, 확인된 사실만)
 
 SHORT = ["원두", "파우더·베이스", "시럽·소스", "머신·토탈케어", "유통몰"]  # md 표시 규칙의 칩 이름 (순서대로)
 DAILY_TOP = 3  # 매일 추적: 분야별 상위 3개사 (나머지는 월요일에만)
@@ -119,8 +120,6 @@ def build():
             else:
                 label = f"{letters(n)}사"
                 n += 1
-            if not r["group"]:
-                pass
             items.append({"rank": r["rank"], "label": label,
                           "point": r["point"] if show else scrub(r["point"], names),
                           "status": r["status"], "top": r["top"], "group": r["group"]})
@@ -139,6 +138,34 @@ def build():
         m["queries"] = list(dict.fromkeys(m["queries"] + t["queries"]))
         m["daily"] = m["daily"] or t["daily"]
     robot = {"showNames": show, "track": list(merged.values()) if show else []}
+
+    # 회사별 카드 (실명 모드): 여러 분야에 나오는 회사는 하나로 합치고, 인사이트를 붙임
+    if show:
+        try:
+            with open(INSIGHTS, encoding="utf-8") as fp:
+                notes = json.load(fp)
+        except (OSError, ValueError):
+            notes = {}
+        comps = {}
+        for f in fields:
+            for r in f["rows"]:
+                if r["group"] or r["status"] != "확인됨":
+                    continue
+                key = re.sub(r"\s*\(.*?\)", "", r["name"]).strip()
+                c = comps.setdefault(key, {"name": key, "full": r["name"], "fields": [], "rank": 99, "top": False, "points": []})
+                c["fields"].append(f["short"])
+                c["rank"] = min(c["rank"], r["rank"])
+                c["top"] = c["top"] or r["top"]
+                c["points"].append(f"{f['short']}: {r['point']}")
+                if len(r["name"]) > len(c["full"]):
+                    c["full"] = r["name"]
+        for c in comps.values():
+            if c["name"] in notes:
+                c["insight"] = notes[c["name"]]
+        unknown = [k for k in notes if k not in comps]
+        if unknown:
+            print("확인: insights.json 에 목록에 없는 회사가 있습니다:", ", ".join(unknown))
+        page["companies"] = list(comps.values())
 
     with open(OUT_JS, "w", encoding="utf-8", newline="\n") as fp:
         fp.write("// 자동 생성 파일입니다. 원본은 competitors.md (담당자 PC) 입니다.\n")

@@ -1,4 +1,614 @@
 {
-  "showNames": false,
-  "track": []
+  "showNames": true,
+  "track": [
+    {
+      "name": "이알코퍼레이션",
+      "fields": [
+        "원두",
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "이알 코퍼레이션",
+        "이알코퍼레이션",
+        "심발리",
+        "훼마"
+      ],
+      "queries": [
+        "이알코퍼레이션",
+        "이알 코퍼레이션",
+        "이알코퍼레이션 머신",
+        "심발리",
+        "훼마"
+      ],
+      "daily": true
+    },
+    {
+      "name": "신세계푸드",
+      "fields": [
+        "원두",
+        "파우더·베이스",
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "신세계푸드",
+        "르쎄떼"
+      ],
+      "queries": [
+        "르쎄떼",
+        "신세계푸드 카페",
+        "르쎄떼 베이스",
+        "르쎄떼 카페솔루션"
+      ],
+      "daily": true
+    },
+    {
+      "name": "SPC삼립",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "SPC삼립"
+      ],
+      "queries": [
+        "SPC삼립 카페 B2B",
+        "SPC삼립 원두"
+      ],
+      "daily": true
+    },
+    {
+      "name": "카페비책",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "카페비책"
+      ],
+      "queries": [
+        "카페비책"
+      ],
+      "daily": false
+    },
+    {
+      "name": "쟈뎅",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "쟈뎅"
+      ],
+      "queries": [
+        "쟈뎅 원두",
+        "쟈뎅 B2B"
+      ],
+      "daily": false
+    },
+    {
+      "name": "한국맥널티",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "한국맥널티",
+        "맥널티"
+      ],
+      "queries": [
+        "맥널티"
+      ],
+      "daily": false
+    },
+    {
+      "name": "퀘스트빈",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "퀘스트빈"
+      ],
+      "queries": [
+        "퀘스트빈"
+      ],
+      "daily": false
+    },
+    {
+      "name": "모모스커피",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "모모스커피"
+      ],
+      "queries": [
+        "모모스커피"
+      ],
+      "daily": false
+    },
+    {
+      "name": "오멜라스커피",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "오멜라스커피"
+      ],
+      "queries": [
+        "오멜라스커피"
+      ],
+      "daily": false
+    },
+    {
+      "name": "원두데일리",
+      "fields": [
+        "원두"
+      ],
+      "aliases": [
+        "원두데일리"
+      ],
+      "queries": [
+        "원두데일리"
+      ],
+      "daily": false
+    },
+    {
+      "name": "흥국에프엔비",
+      "fields": [
+        "파우더·베이스",
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "흥국에프엔비",
+        "맘스에이드",
+        "맘스"
+      ],
+      "queries": [
+        "흥국에프엔비",
+        "맘스에이드",
+        "흥국에프엔비 디스펜서",
+        "흥국에프엔비 기계"
+      ],
+      "daily": true
+    },
+    {
+      "name": "휴럼",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "aliases": [
+        "아임요",
+        "휴럼"
+      ],
+      "queries": [
+        "아임요",
+        "휴럼 카페"
+      ],
+      "daily": true
+    },
+    {
+      "name": "세미 베버시티",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "aliases": [
+        "세미 베버시티",
+        "베버시티"
+      ],
+      "queries": [
+        "베버시티"
+      ],
+      "daily": false
+    },
+    {
+      "name": "까로망",
+      "fields": [
+        "파우더·베이스",
+        "시럽·소스"
+      ],
+      "aliases": [
+        "까로망"
+      ],
+      "queries": [
+        "까로망",
+        "까로망 시럽"
+      ],
+      "daily": false
+    },
+    {
+      "name": "스위트컵",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "aliases": [
+        "스위트컵"
+      ],
+      "queries": [
+        "스위트컵 파우더"
+      ],
+      "daily": false
+    },
+    {
+      "name": "타코",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "aliases": [
+        "타코"
+      ],
+      "queries": [
+        "타코 아이스티",
+        "타코 파우더"
+      ],
+      "daily": false
+    },
+    {
+      "name": "포모나",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "aliases": [
+        "포모나"
+      ],
+      "queries": [
+        "포모나 스무디"
+      ],
+      "daily": false
+    },
+    {
+      "name": "청솔FNB",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "aliases": [
+        "청솔FNB",
+        "청솔"
+      ],
+      "queries": [
+        "청솔FNB",
+        "청솔 원액"
+      ],
+      "daily": false
+    },
+    {
+      "name": "서울우유 등 유업체",
+      "fields": [
+        "파우더·베이스"
+      ],
+      "aliases": [
+        "서울우유 등 유업체",
+        "서울우유",
+        "유업체"
+      ],
+      "queries": [
+        "서울우유 카페 B2B",
+        "유업체 음료 베이스"
+      ],
+      "daily": false
+    },
+    {
+      "name": "1883",
+      "fields": [
+        "시럽·소스"
+      ],
+      "aliases": [
+        "메종 루틴",
+        "1883"
+      ],
+      "queries": [
+        "1883 시럽",
+        "메종 루틴"
+      ],
+      "daily": true
+    },
+    {
+      "name": "모닌",
+      "fields": [
+        "시럽·소스"
+      ],
+      "aliases": [
+        "모닌"
+      ],
+      "queries": [
+        "모닌 시럽"
+      ],
+      "daily": true
+    },
+    {
+      "name": "아임요",
+      "fields": [
+        "시럽·소스"
+      ],
+      "aliases": [
+        "아임요"
+      ],
+      "queries": [
+        "아임요 시럽"
+      ],
+      "daily": true
+    },
+    {
+      "name": "기라델리",
+      "fields": [
+        "시럽·소스"
+      ],
+      "aliases": [
+        "기라델리"
+      ],
+      "queries": [
+        "기라델리 소스"
+      ],
+      "daily": false
+    },
+    {
+      "name": "오뚜기",
+      "fields": [
+        "시럽·소스"
+      ],
+      "aliases": [
+        "오뚜기"
+      ],
+      "queries": [
+        "오뚜기 시럽 슬러시"
+      ],
+      "daily": false
+    },
+    {
+      "name": "서울팩토리",
+      "fields": [
+        "시럽·소스"
+      ],
+      "aliases": [
+        "서울팩토리"
+      ],
+      "queries": [
+        "서울팩토리 흑당"
+      ],
+      "daily": false
+    },
+    {
+      "name": "몽크슈",
+      "fields": [
+        "시럽·소스"
+      ],
+      "aliases": [
+        "몽크슈"
+      ],
+      "queries": [
+        "몽크슈 시럽"
+      ],
+      "daily": false
+    },
+    {
+      "name": "라마르조꼬 코리아",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "라마르조꼬 코리아",
+        "라마르조꼬"
+      ],
+      "queries": [
+        "라마르조꼬"
+      ],
+      "daily": false
+    },
+    {
+      "name": "두리",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "WMF",
+        "두리"
+      ],
+      "queries": [
+        "WMF 커피머신",
+        "두리"
+      ],
+      "daily": false
+    },
+    {
+      "name": "코리아알레소",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "코리아알레소"
+      ],
+      "queries": [
+        "코리아알레소"
+      ],
+      "daily": false
+    },
+    {
+      "name": "다인그룹",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "다인그룹"
+      ],
+      "queries": [
+        "다인그룹 카페"
+      ],
+      "daily": false
+    },
+    {
+      "name": "네스프레소 프로페셔널",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "네스프레소 프로페셔널"
+      ],
+      "queries": [
+        "네스프레소 프로페셔널 렌탈"
+      ],
+      "daily": false
+    },
+    {
+      "name": "한성쇼케이스",
+      "fields": [
+        "머신·토탈케어"
+      ],
+      "aliases": [
+        "한성쇼케이스"
+      ],
+      "queries": [
+        "한성쇼케이스"
+      ],
+      "daily": false
+    },
+    {
+      "name": "크럼",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "크럼 SPC",
+        "SPC삼립",
+        "크럼"
+      ],
+      "queries": [
+        "크럼 SPC",
+        "크럼 쇼핑몰"
+      ],
+      "daily": true
+    },
+    {
+      "name": "메가커피몰",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "비앤씨인터내셔널",
+        "메가커피몰"
+      ],
+      "queries": [
+        "메가커피몰",
+        "비앤씨인터내셔널"
+      ],
+      "daily": true
+    },
+    {
+      "name": "빅커피",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "세이지그린",
+        "빅커피"
+      ],
+      "queries": [
+        "빅커피 쇼핑몰",
+        "세이지그린"
+      ],
+      "daily": true
+    },
+    {
+      "name": "마켓로스팅",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "마켓로스팅"
+      ],
+      "queries": [
+        "마켓로스팅"
+      ],
+      "daily": false
+    },
+    {
+      "name": "식봄",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "마켓보로",
+        "식봄"
+      ],
+      "queries": [
+        "식봄 카페"
+      ],
+      "daily": false
+    },
+    {
+      "name": "커피닷컴",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "나이스코리아",
+        "커피닷컴"
+      ],
+      "queries": [
+        "커피닷컴"
+      ],
+      "daily": false
+    },
+    {
+      "name": "커피25",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "커피25"
+      ],
+      "queries": [
+        "커피25"
+      ],
+      "daily": false
+    },
+    {
+      "name": "쿠팡",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "쿠팡비즈",
+        "쿠팡"
+      ],
+      "queries": [
+        "쿠팡 카페재료",
+        "쿠팡비즈 카페"
+      ],
+      "daily": false
+    },
+    {
+      "name": "CJ프레시웨이",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "CJ프레시웨이"
+      ],
+      "queries": [
+        "CJ프레시웨이 카페"
+      ],
+      "daily": false
+    },
+    {
+      "name": "푸드레인",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "푸드레인"
+      ],
+      "queries": [
+        "푸드레인 카페"
+      ],
+      "daily": false
+    },
+    {
+      "name": "베이킹유통",
+      "fields": [
+        "유통몰"
+      ],
+      "aliases": [
+        "베이킹유통"
+      ],
+      "queries": [
+        "베이킹유통"
+      ],
+      "daily": false
+    }
+  ]
 }
