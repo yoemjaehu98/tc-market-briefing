@@ -160,6 +160,15 @@ def collect(cid, secret, now):
 # ---------------------------------------------------------------- 경쟁사 기사 (실명 모드일 때만)
 COMP_JSON = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "competitors.json")
 RIVAL_CTX = re.compile(r"카페|원두|커피|시럽|파우더|베이스|B2B|머신|프랜차이즈|음료|디저트|베이커리")
+STRICT_CTX = re.compile(r"카페|원두|커피|B2B|시럽|파우더|아이스티|에이드")
+
+
+def rival_match(t, title, desc):
+    if not any(a in title for a in t.get("aliases", [])):
+        return False
+    if t.get("strict"):  # 대기업·일반 단어 이름: 제목에 카페·원두 같은 단어가 있어야
+        return bool(STRICT_CTX.search(title))
+    return bool(RIVAL_CTX.search(title + " " + desc))
 RIVAL_DAYS = 30
 RIVAL_PER = 6  # 회사당 최대 기사 수
 
@@ -180,7 +189,8 @@ def collect_rivals(cid, secret, now, track, old):
     full = now.weekday() == 0 or not old
     out = {}
     for t in track:
-        prev = [x for x in old.get(t["name"], []) if x.get("at", "") >= since.isoformat(timespec="minutes")]
+        prev = [x for x in old.get(t["name"], []) if x.get("at", "") >= since.isoformat(timespec="minutes")
+                and rival_match(t, x.get("t", ""), x.get("d", ""))]
         if not (t.get("daily") or full):
             if prev:
                 out[t["name"]] = prev
@@ -196,7 +206,7 @@ def collect_rivals(cid, secret, now, track, old):
                     continue
                 if at < since or is_ent(url) or NOISE.search(title):
                     continue
-                if not any(a in title for a in t.get("aliases", [])) or not RIVAL_CTX.search(title + " " + desc):
+                if not rival_match(t, title, desc):
                     continue
                 tag, team = classify(title + " " + desc)
                 got.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),

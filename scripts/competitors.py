@@ -22,6 +22,10 @@ OUT_JSON = os.path.join(ROOT, "data", "competitors.json")
 INSIGHTS = os.path.join(ROOT, "data", "insights.json")  # 회사별 인사이트 (Claude 작성, 확인된 사실만)
 
 SHORT = ["원두", "파우더·베이스", "시럽·소스", "머신·토탈케어", "유통몰"]  # md 표시 규칙의 칩 이름 (순서대로)
+# md 기사 필터 규칙: 일반 단어와 겹치는 이름·대기업은 제목에 카페·원두·B2B 같은 단어가 함께 있어야 함
+STRICT = {"타코", "쿠팡", "모닌", "CJ프레시웨이", "동서식품", "SPC삼립", "신세계푸드", "서울우유 등 유업체", "오뚜기", "1883", "기라델리"}
+# 같은 회사의 브랜드가 다른 줄에 따로 있으면 한 회사로 묶음 (브랜드 → 회사)
+SAME = {"아임요": "휴럼"}
 DAILY_TOP = 3  # 매일 추적: 분야별 상위 3개사 (나머지는 월요일에만)
 # 검색 키워드 끝의 일반 단어를 떼어 '회사 식별 이름'을 만듦 (예: "회사명 카페 B2B" → "회사명")
 GENERIC = {"원두", "B2B", "카페", "시럽", "파우더", "베이스", "머신", "기계", "디스펜서", "렌탈", "쇼핑몰", "소스",
@@ -125,14 +129,16 @@ def build():
                           "status": r["status"], "top": r["top"], "group": r["group"]})
             if show and not r["group"] and r["status"] == "확인됨" and r["keywords"]:
                 daily = sum(1 for x in f["rows"] if not x["group"] and x["status"] == "확인됨" and x["rank"] < r["rank"]) < DAILY_TOP
-                track.append({"name": re.sub(r"\s*\(.*?\)", "", r["name"]).strip(), "field": f["short"],
+                base = re.sub(r"\s*\(.*?\)", "", r["name"]).strip()
+                track.append({"name": SAME.get(base, base), "field": f["short"], "strict": base in STRICT,
                               "aliases": aliases(r), "queries": r["keywords"], "daily": daily})
         page["fields"].append({"name": f["name"], "short": f["short"], "items": items})
 
     # 같은 회사가 여러 분야에 있으면 로봇은 한 번만 (매일 추적이 하나라도 있으면 매일)
     merged = {}
     for t in track:
-        m = merged.setdefault(t["name"], {"name": t["name"], "fields": [], "aliases": [], "queries": [], "daily": False})
+        m = merged.setdefault(t["name"], {"name": t["name"], "fields": [], "aliases": [], "queries": [], "daily": False, "strict": False})
+        m["strict"] = m["strict"] or t["strict"]
         m["fields"].append(t["field"])
         m["aliases"] = sorted(set(m["aliases"]) | set(t["aliases"]), key=len, reverse=True)
         m["queries"] = list(dict.fromkeys(m["queries"] + t["queries"]))
@@ -152,6 +158,7 @@ def build():
                 if r["group"] or r["status"] != "확인됨":
                     continue
                 key = re.sub(r"\s*\(.*?\)", "", r["name"]).strip()
+                key = SAME.get(key, key)
                 c = comps.setdefault(key, {"name": key, "full": r["name"], "fields": [], "rank": 99, "top": False, "points": []})
                 c["fields"].append(f["short"])
                 c["rank"] = min(c["rank"], r["rank"])

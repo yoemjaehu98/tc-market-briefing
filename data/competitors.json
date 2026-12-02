@@ -20,7 +20,8 @@
         "심발리",
         "훼마"
       ],
-      "daily": true
+      "daily": true,
+      "strict": false
     },
     {
       "name": "신세계푸드",
@@ -39,7 +40,8 @@
         "르쎄떼 베이스",
         "르쎄떼 카페솔루션"
       ],
-      "daily": true
+      "daily": true,
+      "strict": true
     },
     {
       "name": "SPC삼립",
@@ -53,7 +55,8 @@
         "SPC삼립 카페 B2B",
         "SPC삼립 원두"
       ],
-      "daily": true
+      "daily": true,
+      "strict": true
     },
     {
       "name": "카페비책",
@@ -66,7 +69,8 @@
       "queries": [
         "카페비책"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "쟈뎅",
@@ -80,7 +84,8 @@
         "쟈뎅 원두",
         "쟈뎅 B2B"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "한국맥널티",
@@ -94,7 +99,8 @@
       "queries": [
         "맥널티"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "퀘스트빈",
@@ -107,7 +113,8 @@
       "queries": [
         "퀘스트빈"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "모모스커피",
@@ -120,7 +127,8 @@
       "queries": [
         "모모스커피"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "오멜라스커피",
@@ -133,7 +141,8 @@
       "queries": [
         "오멜라스커피"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "원두데일리",
@@ -146,7 +155,8 @@
       "queries": [
         "원두데일리"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "흥국에프엔비",
@@ -165,12 +175,14 @@
         "흥국에프엔비 디스펜서",
         "흥국에프엔비 기계"
       ],
-      "daily": true
+      "daily": true,
+      "strict": false
     },
     {
       "name": "휴럼",
       "fields": [
-        "파우더·베이스"
+        "파우더·베이스",
+        "시럽·소스"
       ],
       "aliases": [
         "아임요",
@@ -178,9 +190,11 @@
       ],
       "queries": [
         "아임요",
-        "휴럼 카페"
+        "휴럼 카페",
+        "아임요 시럽"
       ],
-      "daily": true
+      "daily": true,
+      "strict": false
     },
     {
       "name": "세미 베버시티",
@@ -194,7 +208,8 @@
       "queries": [
         "베버시티"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "까로망",
@@ -209,7 +224,8 @@
         "까로망",
         "까로망 시럽"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "스위트컵",
@@ -222,7 +238,8 @@
       "queries": [
         "스위트컵 파우더"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "타코",
@@ -236,7 +253,8 @@
         "타코 아이스티",
         "타코 파우더"
       ],
-      "daily": false
+      "daily": false,
+      "strict": true
     },
     {
       "name": "포모나",
@@ -249,7 +267,8 @@
       "queries": [
         "포모나 스무디"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "청솔FNB",
@@ -264,7 +283,8 @@
         "청솔FNB",
         "청솔 원액"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "서울우유 등 유업체",
@@ -280,7 +300,8 @@
         "서울우유 카페 B2B",
         "유업체 음료 베이스"
       ],
-      "daily": false
+      "daily": false,
+      "strict": true
     },
     {
       "name": "1883",
@@ -295,7 +316,8 @@
         "1883 시럽",
         "메종 루틴"
       ],
-      "daily": true
+      "daily": true,
+      "strict": true
     },
     {
       "name": "모닌",
@@ -308,20 +330,8 @@
       "queries": [
         "모닌 시럽"
       ],
-      "daily": true
-    },
-    {
-      "name": "아임요",
-      "fields": [
-        "시럽·소스"
-      ],
-      "aliases": [
-        "아임요"
-      ],
-      "queries": [
-        "아임요 시럽"
-      ],
-      "daily": true
+      "daily": true,
+      "strict": true
     },
     {
       "name": "기라델리",
@@ -334,7 +344,8 @@
       "queries": [
         "기라델리 소스"
       ],
-      "daily": false
+      "daily": false,
+      "strict": true
     },
     {
       "name": "오뚜기",
@@ -347,7 +358,8 @@
       "queries": [
         "오뚜기 시럽 슬러시"
       ],
-      "daily": false
+      "daily": false,
+      "strict": true
     },
     {
       "name": "서울팩토리",
@@ -360,7 +372,8 @@
       "queries": [
         "서울팩토리 흑당"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "몽크슈",
@@ -373,7 +386,8 @@
       "queries": [
         "몽크슈 시럽"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "라마르조꼬 코리아",
@@ -387,7 +401,8 @@
       "queries": [
         "라마르조꼬"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "두리",
@@ -402,7 +417,8 @@
         "WMF 커피머신",
         "두리"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "코리아알레소",
@@ -415,7 +431,8 @@
       "queries": [
         "코리아알레소"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "다인그룹",
@@ -428,7 +445,8 @@
       "queries": [
         "다인그룹 카페"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "네스프레소 프로페셔널",
@@ -441,7 +459,8 @@
       "queries": [
         "네스프레소 프로페셔널 렌탈"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "한성쇼케이스",
@@ -454,7 +473,8 @@
       "queries": [
         "한성쇼케이스"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "크럼",
@@ -470,7 +490,8 @@
         "크럼 SPC",
         "크럼 쇼핑몰"
       ],
-      "daily": true
+      "daily": true,
+      "strict": false
     },
     {
       "name": "메가커피몰",
@@ -485,7 +506,8 @@
         "메가커피몰",
         "비앤씨인터내셔널"
       ],
-      "daily": true
+      "daily": true,
+      "strict": false
     },
     {
       "name": "빅커피",
@@ -500,7 +522,8 @@
         "빅커피 쇼핑몰",
         "세이지그린"
       ],
-      "daily": true
+      "daily": true,
+      "strict": false
     },
     {
       "name": "마켓로스팅",
@@ -513,7 +536,8 @@
       "queries": [
         "마켓로스팅"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "식봄",
@@ -527,7 +551,8 @@
       "queries": [
         "식봄 카페"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "커피닷컴",
@@ -541,7 +566,8 @@
       "queries": [
         "커피닷컴"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "커피25",
@@ -554,7 +580,8 @@
       "queries": [
         "커피25"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "쿠팡",
@@ -569,7 +596,8 @@
         "쿠팡 카페재료",
         "쿠팡비즈 카페"
       ],
-      "daily": false
+      "daily": false,
+      "strict": true
     },
     {
       "name": "CJ프레시웨이",
@@ -582,7 +610,8 @@
       "queries": [
         "CJ프레시웨이 카페"
       ],
-      "daily": false
+      "daily": false,
+      "strict": true
     },
     {
       "name": "푸드레인",
@@ -595,7 +624,8 @@
       "queries": [
         "푸드레인 카페"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     },
     {
       "name": "베이킹유통",
@@ -608,7 +638,8 @@
       "queries": [
         "베이킹유통"
       ],
-      "daily": false
+      "daily": false,
+      "strict": false
     }
   ]
 }
