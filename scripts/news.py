@@ -8,9 +8,11 @@ TC 마켓 브리핑 - 뉴스 후보 수집 로봇 (NAVER API HUB 검색 API · �
 
 인증 정보는 코드에 쓰지 않습니다. 환경변수 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 으로만 받습니다.
 (네이버 클라우드 콘솔 > NAVER API HUB > Application > 인증 정보 에서 발급)
-제목·요약·링크만 저장하고, 기사 본문은 가져오지 않습니다.
+제목·요약·링크만 저장합니다. 요약용으로 원문을 한 번 읽어 핵심 문장 4~5개만 저장하고, 본문 전체는 저장하지 않습니다
+(robots.txt 로 막은 사이트는 읽지 않음, scripts/summarize.py).
 """
 import datetime as dt
+import time
 import email.utils
 import html
 import json
@@ -21,6 +23,7 @@ import urllib.parse
 import urllib.request
 
 import coffee  # 파일 읽기·저장 공용
+import summarize  # 원문에서 핵심 문장 고르기
 
 KST = dt.timezone(dt.timedelta(hours=9))
 DAYS = 7
@@ -114,6 +117,39 @@ JUNK = [re.compile(r"\[[^\]]{0,40}\]"),                                  # [그�
         re.compile(r"\S{2,4}\s*(?:기자|특파원)\s*="),                      # 홍길동 기자 =
         re.compile(r"^[a-z]{1,6}\s")]                                        # 앞에 잘려 붙은 'com ' 같은 조각
 NUM = re.compile(r"\d[\d,.]*\s?(?:%|퍼센트|억\s?원|조\s?원|억\s?달러|만\s?달러|달러|만\s?명|명|만\s?개|개|곳|호점|종|배|만\s?t|만\s?톤|톤|t\b|위)")
+
+
+def nums_of(text):
+    nums = []
+    for m in NUM.finditer(text):
+        v = re.sub(r"\s+", "", m.group(0))
+        if v not in nums and not re.fullmatch(r"[01](?:개|명|곳|위|배|종)", v):  # '1개' 같은 의미 없는 숫자 제외
+            nums.append(v)
+    return nums[:5]
+
+
+SUM_BUDGET = 240  # 원문 읽기에 쓰는 최대 시간(초). 넘으면 나머지는 네이버 요약문으로
+
+
+def enrich(items, old_items):
+    """기사마다 요약(원문 핵심 문장 4~5개)과 핵심 숫자를 붙임. 이전에 정리한 기사는 그대로 재사용"""
+    prev = {x.get("url"): x for x in old_items if x.get("sumSrc") == "body"}
+    end = time.time() + SUM_BUDGET
+    done = 0
+    for n in items:
+        p = prev.get(n["url"])
+        if p:
+            n["sum"], n["nums"], n["sumSrc"] = p["sum"], p.get("nums", []), "body"
+            continue
+        sents = summarize.summarize(n["url"], n["t"], end)
+        if sents:
+            n["sum"], n["sumSrc"] = sents, "body"
+            n["nums"] = nums_of(n["t"] + " " + " ".join(sents))
+            done += 1
+        else:
+            n.update(digest(n["t"], n.get("d", "")))
+            n["sumSrc"] = "snippet"
+    return done
 
 
 def digest(title, desc):
@@ -280,6 +316,7 @@ def main():
     if not news:
         sys.exit("검색된 뉴스가 없습니다. 이전 목록을 유지합니다.")
     data = coffee.load()
+    old = list(data.get("news") or []) + [x for v in (data.get("rivalNews") or {}).values() for x in v]  # 이전 요약 재사용
     track = load_track()
     if track:
         rivals = collect_rivals(cid, secret, now, track, data.get("rivalNews") or {})
@@ -289,6 +326,9 @@ def main():
         print(f"경쟁사 기사: {len(rivals)}곳, {sum(len(v) for v in rivals.values())}건 (최근 {RIVAL_DAYS}일, 추적 {len(track)}곳)")
     else:
         data.pop("rivalNews", None)
+    n1 = enrich(news, old)
+    n2 = sum(enrich(v, old + news) for v in (data.get("rivalNews") or {}).values()) if track else 0
+    print(f"요약 정리: 새로 원문을 읽은 기사 {n1 + n2}건")
     data["news"] = news
     data["newsUpdatedAt"] = now.isoformat(timespec="minutes")
     data["newsSource"] = "네이버 뉴스 검색"

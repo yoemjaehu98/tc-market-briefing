@@ -773,7 +773,7 @@ function digestHtml(a){
   const sum = (a.sum && a.sum.length) ? a.sum : (a.d ? [a.d + "…"] : []);
   return (sum.length ? `<div class="dg"><b>요약</b><ul>${sum.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "")
     + ((a.nums || []).length ? `<div class="nums"><b>핵심 숫자</b>${a.nums.map(n => `<span class="num">${esc(n)}</span>`).join("")}</div>` : "")
-    + `<p class="dgn">자동 정리 · 기사 일부를 다듬은 것으로, 정확한 내용은 원문을 확인하세요.</p>`;
+    + `<p class="dgn">자동 정리 · ${a.sumSrc === "body" ? "기사 본문 앞부분에서 핵심 문장을 골라 옮긴 것입니다" : "기사 일부를 다듬은 것입니다"}. 정확한 내용은 원문을 확인하세요.</p>`;
 }
 const NEWS = ((window.LIVE_DATA && window.LIVE_DATA.news) || []).filter(a => !a.rivalOnly || (window.COMP_DATA && window.COMP_DATA.showNames));
 const nState = { tag:"all", team:"all" };
