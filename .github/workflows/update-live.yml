@@ -1,12 +1,13 @@
 # 시세 자동 수집 로봇 예약표
-# - 매일 한국 시간 오전 8시 무렵 실행 (GitHub 사정으로 10~30분 늦어질 수 있음)
+# - 매일 한국 시간 오전 6시 50분 예약 (GitHub 사정으로 늦어져도 8시 전후에는 끝나도록)
+#   정각은 GitHub가 붐벼서 지연·누락이 잦아 50분으로 둠
 # - Actions 탭에서 "Run workflow" 버튼으로 바로 실행할 수도 있음
 # - 인증키는 Settings > Secrets (ECOS_API_KEY, NAVER_*, DART_API_KEY) 에서만 읽음
 name: 시세 자동 수집
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # UTC 23:00 = 한국 08:00
+    - cron: "50 21 * * *"  # UTC 21:50 = 한국 06:50
   workflow_dispatch:
 
 permissions:

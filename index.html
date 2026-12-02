@@ -215,7 +215,7 @@ main{padding-bottom:120px}
 .chips button small{font-weight:600;opacity:.75;margin-left:3px}
 .ntools{display:grid;gap:10px;margin:12px 0 4px}
 .ntools .seg{justify-self:start}
-.today{margin-top:16px;padding:14px 16px 12px}
+.today{margin-top:16px;scroll-margin-top:12px;padding:14px 16px 12px}
 .today.is-past{display:none}
 .td-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--rule);padding-bottom:6px}
 .td-h h2{font-size:17px;font-weight:850;letter-spacing:-.03em}
@@ -893,6 +893,8 @@ function drawToday(){
 }
 $("#tdRival").addEventListener("click", e => { if (!e.target.closest("[data-rv]")) return; const r = $("#rivalBlock"); if (r) r.scrollIntoView({behavior:"smooth", block:"start"}); });
 if (window.LIVE_DATA && NEWS.length) { $("#today").hidden = false; todayHook = drawToday; drawToday(); }
+/* 월요일(주간 호 발행일)은 원가 판단·3줄을 첫 화면에, 화~일은 오늘 아침 코너를 맨 위에 */
+if (new Date(Date.now() + 9 * 3600e3).getUTCDay() === 1) { const ld = $(".lead"); if (ld) ld.after($("#today")); }
 
 /* ========================================================= 지난 호 */
 function renderArchive(){
