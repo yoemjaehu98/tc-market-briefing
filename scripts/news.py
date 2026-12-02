@@ -25,7 +25,7 @@ import coffee  # 파일 읽기·저장 공용
 KST = dt.timezone(dt.timedelta(hours=9))
 DAYS = 7
 KEEP = 40
-API = "https://naverapihub.apigw.ntruss.com/search/v1/news?query={q}&display=100&start=1&sort=date&format=json"
+API = "https://naverapihub.apigw.ntruss.com/search/v1/news?query={q}&display=100&start=1&sort={sort}&format=json"
 
 QUERIES = [
     "원두 가격", "커피 원두", "커피 생두", "아라비카", "로부스타",
@@ -34,13 +34,13 @@ QUERIES = [
 ]
 # 제목에 커피 관련 단어가 있어야 하고, 엉뚱한 '카페'는 제외, 사업 관련 단어가 있어야 후보로 남김
 TITLE_MUST = re.compile(r"커피|원두|카페(?!인)|아라비카|로부스타|생두|바리스타|라떼|라테|에스프레소|빽다방|메가MGC|메가커피|컴포즈|스타벅스|이디야|투썸|할리스|폴\s?바셋|파스쿠찌|더벤티|매머드|커피빈|탐앤탐스|엔제리너스|공차")
-NOISE = re.compile(r"카페24|네이버\s?카페|다음\s?카페|맘카페|스터디\s?카페|팝업\s?카페|고양이\s?카페|키즈\s?카페|애견\s?카페|보드게임|만화\s?카페|북\s?카페|카페\s?와이파이|코인|가상자산")
+NOISE = re.compile(r"카페24|네이버\s?카페|다음\s?카페|맘카페|스터디\s?카페|팝업\s?카페|고양이\s?카페|키즈\s?카페|애견\s?카페|보드게임|만화\s?카페|북\s?카페|카페\s?와이파이|코인|가상자산|♥|열애|결혼|아이돌|배우|가수|팬미팅|드라마|예능|크리스마스\s?카페|가볼\s?만한|들러야\s?할|명소|배달\s?기사|자격증|선불카드|관광객|화재|미각기행|작가|여행")
 BIZ = re.compile(r"가격|원두|매장|가맹|출점|인상|인하|시장|업계|메뉴|브랜드|수입|관세|창업|폐업|매출|소비|시세|원가|점주|사장|자영업|프랜차이즈|수출|생산|출시|호점|선물")
 
 TAG_RULES = [
-    ("⚠️ 리스크", r"폐업|적자|관세|규제|소송|위기|급등|부족|감소|하락세|철수|파산"),
+    ("⚠️ 리스크", r"폐업|적자|규제|소송|위기|원산지|미표기|논란|급등|부족|감소|하락세|철수|파산"),
     ("🔄 원두 교체", r"원두\s?(?:교체|변경|바꿔|바꾼)|블렌드\s?(?:교체|변경)|스페셜티\s?전환"),
-    ("💰 가격", r"가격|인상|인하|원두값|시세|선물|원가|값\s|비싸|저렴"),
+    ("💰 가격", r"가격|인상|인하|원두값|시세|선물|원가|관세|값\s|비싸|저렴"),
     ("🆕 출점", r"출점|오픈|개점|매장\s?수|가맹점|입점|1호점|확장|진출"),
     ("📈 트렌드", r"신메뉴|트렌드|출시|시즌|인기|유행|한정"),
 ]
@@ -60,12 +60,27 @@ PRESS = {
     "nocutnews.co.kr": "노컷뉴스", "ohmynews.com": "오마이뉴스", "sisajournal-e.com": "시사저널e",
     "bizwatch.co.kr": "비즈워치", "businesspost.co.kr": "비즈니스포스트", "the-pr.co.kr": "더피알",
     "wikitree.co.kr": "위키트리", "insight.co.kr": "인사이트", "consumernews.co.kr": "소비자가만드는신문",
+    "hankookilbo.com": "한국일보", "ekn.kr": "에너지경제", "mtn.co.kr": "머니투데이방송", "megaeconomy.co.kr": "메가경제",
+    "fntoday.co.kr": "파이낸셜투데이", "shinailbo.co.kr": "신아일보", "sisunnews.co.kr": "시선뉴스",
+    "weeklytrade.co.kr": "주간무역", "whosaeng.com": "후생신보", "beyondpost.co.kr": "비욘드포스트",
+    "autodaily.co.kr": "오토데일리", "esquirekorea.co.kr": "에스콰이어",
+    "ppss.kr": "ㅍㅍㅅㅅ",
     "kwnews.co.kr": "강원일보", "busan.com": "부산일보", "imaeil.com": "매일신문", "news.naver.com": "네이버뉴스",
 }
 
 
 def clean(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+ENT = ("starnewskorea.com", "spotvnews.co.kr", "xportsnews.com", "isplus.com", "tvdaily.co.kr", "newsen.com",
+       "sportschosun.com", "celuvmedia.com", "mhnse.com", "topstarnews.net", "osen.co.kr", "sportsseoul.com",
+       "mydaily.co.kr", "tenasia.co.kr", "dispatch.co.kr", "sports.khan.co.kr", "stoo.com", "sportsworldi.com")
+
+
+def is_ent(url):
+    host = urllib.parse.urlparse(url).netloc.lower()
+    return any(host == d or host.endswith("." + d) for d in ENT)
 
 
 def press_of(url):
@@ -81,8 +96,20 @@ def norm(title):
     return re.sub(r"[^0-9A-Za-z가-힣]", "", title)[:24]
 
 
-def search(q, cid, secret):
-    req = urllib.request.Request(API.format(q=urllib.parse.quote(q)),
+def words(title):
+    """비슷한 기사 묶기용: 제목의 2글자 이상 낱말"""
+    return {w for w in re.findall(r"[0-9A-Za-z가-힣]{2,}", title)}
+
+
+def similar(a, b):
+    if not a or not b:
+        return False
+    common = len(a & b)
+    return common >= 2 and common / min(len(a), len(b)) >= 0.4
+
+
+def search(q, cid, secret, sort="date"):
+    req = urllib.request.Request(API.format(q=urllib.parse.quote(q), sort=sort),
                                  headers={"X-NCP-APIGW-API-KEY-ID": cid, "X-NCP-APIGW-API-KEY": secret})
     try:
         with urllib.request.urlopen(req, timeout=20) as res:
@@ -102,26 +129,30 @@ def classify(text):
 
 def collect(cid, secret, now):
     since = now - dt.timedelta(days=DAYS)
-    seen_t, seen_u, out = set(), set(), []
-    for q in QUERIES:
-        for it in search(q, cid, secret):
-            title, desc = clean(it.get("title")), clean(it.get("description"))
-            url = it.get("originallink") or it.get("link") or ""
-            try:
-                at = email.utils.parsedate_to_datetime(it.get("pubDate", "")).astimezone(KST)
-            except (TypeError, ValueError):
-                continue
-            text = title + " " + desc
-            if at < since or not TITLE_MUST.search(title) or NOISE.search(title) or not BIZ.search(text):
-                continue
-            key = norm(title)
-            if not key or key in seen_t or url in seen_u:
-                continue
-            seen_t.add(key)
-            seen_u.add(url)
-            tag, team = classify(text)
-            out.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),
-                        "at": at.isoformat(timespec="minutes"), "tag": tag, "team": team, "q": q})
+    seen_t, seen_u, kept_words, out = set(), set(), [], []
+    items = []
+    for q in QUERIES:  # 최신순 + 정확도순을 함께 받아 7일치를 고르게
+        items += [(q, it) for it in search(q, cid, secret, "date")]
+        items += [(q, it) for it in search(q, cid, secret, "sim")]
+    for q, it in items:
+        title, desc = clean(it.get("title")), clean(it.get("description"))
+        url = it.get("originallink") or it.get("link") or ""
+        try:
+            at = email.utils.parsedate_to_datetime(it.get("pubDate", "")).astimezone(KST)
+        except (TypeError, ValueError):
+            continue
+        text = title + " " + desc
+        if at < since or is_ent(url) or not TITLE_MUST.search(title) or NOISE.search(title) or not BIZ.search(text):
+            continue
+        key, ws = norm(title), words(title)
+        if not key or key in seen_t or url in seen_u or any(similar(ws, k) for k in kept_words):
+            continue  # 같은 사건을 다룬 비슷한 기사는 1건만
+        seen_t.add(key)
+        seen_u.add(url)
+        kept_words.append(ws)
+        tag, team = classify(text)
+        out.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),
+                    "at": at.isoformat(timespec="minutes"), "tag": tag, "team": team, "q": q})
     out.sort(key=lambda x: x["at"], reverse=True)
     return out[:KEEP]
 
