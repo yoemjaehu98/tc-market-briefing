@@ -25,15 +25,17 @@ import coffee  # 파일 읽기·저장 공용
 KST = dt.timezone(dt.timedelta(hours=9))
 DAYS = 7
 KEEP = 40
-API = "https://naverapihub.apigw.ntruss.com/search/v1/news?query={q}&display=50&start=1&sort=date&format=json"
+API = "https://naverapihub.apigw.ntruss.com/search/v1/news?query={q}&display=100&start=1&sort=date&format=json"
 
 QUERIES = [
-    "원두 가격", "커피 원두값", "아라비카 커피", "로부스타 커피", "커피 생두",
-    "커피 프랜차이즈", "커피 가격 인상", "저가 커피", "카페 신메뉴",
-    "카페 창업", "카페 폐업", "개인 카페", "커피 수입",
+    "원두 가격", "커피 원두", "커피 생두", "아라비카", "로부스타",
+    "커피 프랜차이즈", "커피전문점", "커피 가격", "저가 커피", "카페 신메뉴",
+    "카페 창업", "카페 폐업", "카페 자영업", "커피 수입",
 ]
-MUST = re.compile(r"커피|원두|카페|아라비카|로부스타|생두|바리스타|라떼|에스프레소")
-NOISE = re.compile(r"카페24|네이버\s?카페|다음\s?카페|맘카페|카페인\s?(?:중독|섭취)|코인|가상자산|부동산 카페")
+# 제목에 커피 관련 단어가 있어야 하고, 엉뚱한 '카페'는 제외, 사업 관련 단어가 있어야 후보로 남김
+TITLE_MUST = re.compile(r"커피|원두|카페(?!인)|아라비카|로부스타|생두|바리스타|라떼|라테|에스프레소|빽다방|메가MGC|메가커피|컴포즈|스타벅스|이디야|투썸|할리스|폴\s?바셋|파스쿠찌|더벤티|매머드|커피빈|탐앤탐스|엔제리너스|공차")
+NOISE = re.compile(r"카페24|네이버\s?카페|다음\s?카페|맘카페|스터디\s?카페|팝업\s?카페|고양이\s?카페|키즈\s?카페|애견\s?카페|보드게임|만화\s?카페|북\s?카페|카페\s?와이파이|코인|가상자산")
+BIZ = re.compile(r"가격|원두|매장|가맹|출점|인상|인하|시장|업계|메뉴|브랜드|수입|관세|창업|폐업|매출|소비|시세|원가|점주|사장|자영업|프랜차이즈|수출|생산|출시|호점|선물")
 
 TAG_RULES = [
     ("⚠️ 리스크", r"폐업|적자|관세|규제|소송|위기|급등|부족|감소|하락세|철수|파산"),
@@ -110,7 +112,7 @@ def collect(cid, secret, now):
             except (TypeError, ValueError):
                 continue
             text = title + " " + desc
-            if at < since or not MUST.search(text) or NOISE.search(text):
+            if at < since or not TITLE_MUST.search(title) or NOISE.search(title) or not BIZ.search(text):
                 continue
             key = norm(title)
             if not key or key in seen_t or url in seen_u:
