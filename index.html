@@ -215,23 +215,6 @@ main{padding-bottom:120px}
 .chips button small{font-weight:600;opacity:.75;margin-left:3px}
 .ntools{display:grid;gap:10px;margin:12px 0 4px}
 .ntools .seg{justify-self:start}
-.today{margin-top:16px;scroll-margin-top:12px;padding:14px 16px 12px}
-.today.is-past{display:none}
-.td-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--rule);padding-bottom:6px}
-.td-h h2{font-size:17px;font-weight:850;letter-spacing:-.03em}
-.td-h h2 small{font-size:13px;font-weight:600;color:var(--sub);margin-left:6px}
-.td-fx{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.td-fx .l{font-size:13px;font-weight:700;color:var(--sub)}
-.td-fx .v{font-size:22px;font-weight:850;letter-spacing:-.03em}
-.td-fx .c{font-size:14px;font-weight:700;color:var(--accent)}
-.td-fx .d{font-size:12px;color:var(--sub)}
-.td-k{font-size:12px;font-weight:700;color:var(--sub);margin-top:10px}
-.today .nitem:last-child{border-bottom:0}
-.today .nhd .t{font-size:15px}
-.td-r{font-size:13px;line-height:1.6;padding:9px 12px;margin-top:6px;background:var(--accent-soft);border-radius:var(--radius)}
-.td-r b{color:var(--accent);margin-right:4px}
-.td-r button{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.td-more{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:none}
 .nday{font-size:14px;font-weight:800;margin-top:20px;padding-bottom:6px;border-bottom:2px solid var(--rule)}
 .nitem{border-bottom:1px solid var(--line)}
 .nhd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 0;font:inherit;color:inherit;cursor:pointer}
@@ -418,15 +401,6 @@ nav.tabs a.on{color:var(--accent)}
   </div>
   <div class="past" id="pastBanner" hidden></div>
   <p class="sample"></p>
-
-  <section class="card today" id="today" hidden aria-labelledby="tdTitle">
-    <div class="td-h"><h2 id="tdTitle">오늘 아침</h2><span class="badge live" id="tdStamp"></span></div>
-    <div class="td-fx" id="tdFx"></div>
-    <div class="td-k" id="tdCount"></div>
-    <div id="tdNews"></div>
-    <div class="td-r" id="tdRival"></div>
-    <a class="td-more" href="#news">최신 기사 전체 보기 →</a>
-  </section>
 
   <div class="lead">
     <div class="verdict">
@@ -656,7 +630,6 @@ function renderIssue(I, past){
   $("#issueLine").innerHTML = `<span>${esc(volLabel(I))}</span><span class="sep">|</span><span>${esc(longDate(I.date))} 발행</span><span class="sep">|</span><span>읽는 시간 ${esc(I.readMin || 3)}분</span>`;
   const pb = $("#pastBanner");
   pb.hidden = !past && !I.draft;
-  $("#today").classList.toggle("is-past", !!past);
   if (I.draft) pb.innerHTML = "발행 전 초안 미리보기입니다. 담당자 확인 후 발행됩니다.";
   if (past && CUR) pb.innerHTML = `지난 호(${esc(volLabel(I))} · ${esc(md(I.date))})를 보고 있습니다. 원가 신호등과 시세는 오늘 기준입니다. <a href="#home">이번 호로 돌아가기</a>`;
 
@@ -739,13 +712,12 @@ $("#talks").addEventListener("click", async e => {
 });
 
 /* 팀 필터: 선택값 기억 (저장 실패해도 동작) */
-let currentTeam = "all", todayHook = null;
+let currentTeam = "all";
 function setTeam(team){
   currentTeam = team;
   $$("#filter button").forEach(b => { b.classList.toggle("on", b.dataset.team === team); b.setAttribute("aria-pressed", b.dataset.team === team); });
   $$("[data-team-block]").forEach(el => el.style.display = (team === "all" || el.dataset.teamBlock === team) ? "" : "none");
   try { localStorage.setItem("tc-team", team); } catch (e) {}
-  if (todayHook) todayHook();
 }
 $$("#filter button").forEach(b => b.addEventListener("click", () => setTeam(b.dataset.team)));
 try { const s = localStorage.getItem("tc-team"); if (["all","fc","cnt"].includes(s)) currentTeam = s; } catch (e) {}
@@ -841,60 +813,6 @@ if (window.LIVE_DATA && window.LIVE_DATA.newsUpdatedAt) {
   const t = new Date(window.LIVE_DATA.newsUpdatedAt), k = new Date(t.getTime() + 9 * 3600e3);
   if (!isNaN(t)) $("#newsStamp").textContent = `${k.getUTCMonth()+1}/${k.getUTCDate()} ${k.toISOString().slice(11,16)} 수집`;
 }
-
-/* ========================================================= 오늘 아침 (매일 자동: 환율 + 기사 3건 + 경쟁사 새 소식) */
-function drawToday(){
-  const L = window.LIVE_DATA; if (!L) return;
-  const ref = new Date(L.newsUpdatedAt || L.updatedAt); if (isNaN(ref)) return;
-  const t0 = ref.getTime(), T = a => new Date(a.at).getTime();
-  const kst = new Date(t0 + 9 * 3600e3), nowK = new Date(Date.now() + 9 * 3600e3);
-  const isToday = kst.toISOString().slice(0, 10) === nowK.toISOString().slice(0, 10);
-  $("#tdTitle").innerHTML = `${isToday ? "오늘 아침" : "최근 소식"}<small>${kst.getUTCMonth()+1}월 ${kst.getUTCDate()}일 (${"일월화수목금토"[kst.getUTCDay()]})</small>`;
-  $("#tdStamp").textContent = (isToday ? "오늘 " : `${kst.getUTCMonth()+1}/${kst.getUTCDate()} `) + kst.toISOString().slice(11, 16) + " 갱신";
-
-  // 환율: 전일 대비
-  const dl = (L.fx && L.fx.daily) || [];
-  if (dl.length >= 2) {
-    const a = dl[dl.length - 1], b = dl[dl.length - 2], df = a.v - b.v, pc = df / b.v * 100;
-    const ar = Math.abs(pc) < 0.05 ? "–" : df > 0 ? "▲" : "▼";
-    $("#tdFx").innerHTML = `<span class="l">원/달러</span><span class="v num">${fmt(a.v, 1)}원</span>
-      <span class="c">${ar} ${fmt(Math.abs(df), 1)}원 (${df >= 0 ? "+" : "−"}${fmt(Math.abs(pc), 1)}%)</span><span class="d">전 영업일 대비 · ${esc(md(a.d))} 매매기준율</span>`;
-  } else $("#tdFx").hidden = true;
-
-  // 기사 3건: 최근 하루(부족하면 이틀) 중 리스크·가격·출점 우선, 종류는 겹치지 않게
-  const pool = NEWS.filter(a => currentTeam === "all" || a.team === currentTeam || a.team === "all");
-  let recent = pool.filter(a => T(a) >= t0 - 26 * 3600e3);
-  if (recent.length < 3) recent = pool.filter(a => T(a) >= t0 - 50 * 3600e3);
-  const PRI = {"⚠️ 리스크":0, "💰 가격":1, "🆕 출점":2, "🔄 원두 교체":3, "📈 트렌드":4};
-  const sc = a => (a.tag in PRI ? PRI[a.tag] : 5) * 10 - (a.rival ? 4 : 0) - (a.sumSrc === "body" ? 2 : 0);
-  const sorted = recent.slice().sort((x, y) => sc(x) - sc(y) || T(y) - T(x));
-  const pick = [], tags = new Set();
-  sorted.forEach(a => { if (pick.length < 3 && !tags.has(a.tag)) { pick.push(a); tags.add(a.tag); } });
-  sorted.forEach(a => { if (pick.length < 3 && !pick.includes(a)) pick.push(a); });
-  const team = currentTeam === "fc" ? "FC 관련 " : currentTeam === "cnt" ? "CNT 관련 " : "";
-  $("#tdCount").textContent = recent.length ? `${team}최근 기사 ${recent.length}건 중 3건 · 누르면 요약` : `${team}최근 하루 새 기사가 없습니다.`;
-  $("#tdNews").innerHTML = pick.map(a => { const u = safeUrl(a.url), w = newsWhen(a);
-    return `<div class="nitem"><button class="nhd" aria-expanded="false"><div><div class="m" style="margin:0 0 3px">${esc(a.tag || "")}${a.rival && COMP && COMP.showNames ? " · 경쟁사 " + esc(a.rival) : ""}</div>
-      <div class="t">${esc(a.t)}</div><div class="m">${esc(a.src || "")} · ${esc(md(w.day))} ${esc(w.time)}</div></div><span class="chev">▾</span></button>
-      <div class="xmore">${digestHtml(a)}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">원문 보기 (${esc(a.src || "언론사")})</a>` : ""}</div></div>`; }).join("");
-
-  // 경쟁사 새 소식: 기사 최근 3일, 공시 최근 7일
-  const box = $("#tdRival");
-  if (!(COMP && COMP.showNames)) { box.hidden = true; } else {
-    const cnt = {}, add = (n, k) => { cnt[n] = cnt[n] || {기사:0, 공시:0}; cnt[n][k]++; };
-    Object.entries(L.rivalNews || {}).forEach(([n, v]) => v.forEach(x => { if (T(x) >= t0 - 72 * 3600e3) add(n, "기사"); }));
-    const since = new Date(t0 + 9 * 3600e3 - 7 * 86400e3).toISOString().slice(0, 10);
-    Object.entries(L.dartFilings || {}).forEach(([n, v]) => v.forEach(f => { if (f.at >= since) add(n, "공시"); }));
-    const ks = Object.keys(cnt);
-    box.innerHTML = `<b>경쟁사 새 소식</b>` + (ks.length
-      ? ks.map(n => `<button data-rv>${esc(n)}</button> ${["기사", "공시"].filter(k => cnt[n][k]).map(k => `${k} ${cnt[n][k]}`).join(" · ")}`).join(" / ")
-      : `기사 최근 3일·공시 최근 7일 새 소식 없음. <button data-rv>경쟁사별 30일 보기</button>`);
-  }
-}
-$("#tdRival").addEventListener("click", e => { if (!e.target.closest("[data-rv]")) return; const r = $("#rivalBlock"); if (r) r.scrollIntoView({behavior:"smooth", block:"start"}); });
-if (window.LIVE_DATA && NEWS.length) { $("#today").hidden = false; todayHook = drawToday; drawToday(); }
-/* 월요일(주간 호 발행일)은 원가 판단·3줄을 첫 화면에, 화~일은 오늘 아침 코너를 맨 위에 */
-if (new Date(Date.now() + 9 * 3600e3).getUTCDay() === 1) { const ld = $(".lead"); if (ld) ld.after($("#today")); }
 
 /* ========================================================= 지난 호 */
 function renderArchive(){
