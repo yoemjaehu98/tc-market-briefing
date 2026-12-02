@@ -108,6 +108,34 @@ def similar(a, b):
     return common >= 2 and common / min(len(a), len(b)) >= 0.4
 
 
+# ---------------------------------------------------------------- 요약 정리 (네이버 요약문을 다듬기만 함. 본문은 가져오지 않음)
+JUNK = [re.compile(r"\[[^\]]{0,40}\]"),                                  # [그래픽=아주경제], [사진=...]
+        re.compile(r"\([^)]{0,20}=[^)]{0,20}\)\s*(?:\S{2,4}\s*)?(?:기자|특파원)?\s*=?"),  # (서울=뉴스1) 홍길동 기자 =
+        re.compile(r"\S{2,4}\s*(?:기자|특파원)\s*="),                      # 홍길동 기자 =
+        re.compile(r"^[a-z]{1,6}\s")]                                        # 앞에 잘려 붙은 'com ' 같은 조각
+NUM = re.compile(r"\d[\d,.]*\s?(?:%|퍼센트|억\s?원|조\s?원|억\s?달러|만\s?달러|달러|만\s?명|명|만\s?개|개|곳|호점|종|배|만\s?t|만\s?톤|톤|t\b|위)")
+
+
+def digest(title, desc):
+    """요약 1~2문장(완결된 문장만) + 핵심 숫자"""
+    t = desc
+    for rx in JUNK:
+        t = rx.sub(" ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    parts = re.split(r"(?<=다\.)\s+|(?<=[.!?])\s+(?=[가-힣A-Z\"'“‘(])", t)
+    full = [x.strip() for x in parts if re.search(r"(?:다|요|음|함)\.$|[!?]$|[다요]\.[\"'”’]$|\.[\"'”’]$", x.strip())]
+    full = [x for x in full if 18 <= len(x) <= 160]
+    if not full:  # 완결된 문장이 없으면 잘린 부분을 표시하고 그대로
+        frag = re.sub(r"\.{2,}$|…$", "", t).strip()
+        full = [frag + "…"] if frag else []
+    nums = []
+    for m in NUM.finditer(title + " " + " ".join(full)):
+        v = re.sub(r"\s+", "", m.group(0))
+        if v not in nums and not re.fullmatch(r"[01](?:개|명|곳|위|배|종)", v):  # '1개' 같은 의미 없는 숫자 제외
+            nums.append(v)
+    return {"sum": full[:2], "nums": nums[:4]}
+
+
 def search(q, cid, secret, sort="date"):
     req = urllib.request.Request(API.format(q=urllib.parse.quote(q), sort=sort),
                                  headers={"X-NCP-APIGW-API-KEY-ID": cid, "X-NCP-APIGW-API-KEY": secret})
@@ -151,8 +179,8 @@ def collect(cid, secret, now):
         seen_u.add(url)
         kept_words.append(ws)
         tag, team = classify(text)
-        out.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),
-                    "at": at.isoformat(timespec="minutes"), "tag": tag, "team": team, "q": q})
+        out.append(dict({"t": title, "d": desc[:300], "url": url, "src": press_of(url),
+                         "at": at.isoformat(timespec="minutes"), "tag": tag, "team": team, "q": q}, **digest(title, desc)))
     out.sort(key=lambda x: x["at"], reverse=True)
     return out[:KEEP]
 
@@ -209,8 +237,8 @@ def collect_rivals(cid, secret, now, track, old):
                 if not rival_match(t, title, desc):
                     continue
                 tag, team = classify(title + " " + desc)
-                got.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),
-                            "at": at.isoformat(timespec="minutes"), "tag": tag})
+                got.append(dict({"t": title, "d": desc[:300], "url": url, "src": press_of(url),
+                                 "at": at.isoformat(timespec="minutes"), "tag": tag}, **digest(title, desc)))
         items, urls, kept = [], set(), []
         for x in sorted(got + prev, key=lambda x: x["at"], reverse=True):  # 같은 기사·비슷한 제목은 1건만
             ws = words(x["t"])

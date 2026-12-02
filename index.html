@@ -176,7 +176,9 @@ main{padding-bottom:120px}
 .rc .ins b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
 .rc .ins a{font-size:12px;color:var(--sub)}
 .rc ul{list-style:none;margin-top:8px}
-.rc li{padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.rc li{border-top:1px solid var(--line);border-bottom:0;font-size:14px;line-height:1.45}
+.rc li .nhd{padding:9px 0}
+.rc li .nhd .t{font-size:14px}
 .rc li.hide{display:none}
 .rc.all li.hide{display:block}
 .rc li a{font-weight:700;text-decoration:none}
@@ -219,6 +221,13 @@ main{padding-bottom:120px}
 .nhd .chev{color:var(--accent);margin-top:3px}
 .nitem .xmore{padding:0 0 14px}
 .nitem .xmore p{font-size:14px;color:var(--sub);line-height:1.65}
+.dg{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}
+.dg b,.nums b{display:block;font-size:12px;color:var(--accent);margin-bottom:4px}
+.dg ul{margin:0 0 0 16px}
+.dg li{font-size:14px;line-height:1.65;color:var(--ink)}
+.nums{margin-top:8px}
+.nums span{display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:800}
+.nitem .xmore p.dgn{font-size:12px;margin-top:6px}
 .nitem .xmore a{display:inline-block;margin-top:8px;font-size:14px;font-weight:700}
 .team-block + .team-block{margin-top:18px}
 
@@ -236,8 +245,7 @@ main{padding-bottom:120px}
 .photo{margin:14px 0 0}
 .photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:var(--accent-soft)}
 .photo figcaption{font-size:12px;color:var(--sub);margin-top:5px;line-height:1.5}
-.pick .photo{margin:0 0 12px}
-.pick .photo img{aspect-ratio:4/3}
+.pick .pthumb{float:right;width:84px;height:84px;object-fit:cover;border-radius:var(--radius);margin:0 0 8px 12px;background:var(--accent-soft)}
 
 /* ---------- 인포그래픽 (원가 신호 색 쓰지 않음: 갈색 계열만) ---------- */
 .spark{height:34px;margin-top:8px}
@@ -401,7 +409,6 @@ nav.tabs a.on{color:var(--accent)}
     <div>
       <h2 class="headline" id="headline"></h2>
       <ul class="three" id="three"></ul>
-      <figure class="photo" id="cover" hidden></figure>
     </div>
   </div>
 
@@ -626,7 +633,6 @@ function renderIssue(I, past){
   $("#gauge").innerHTML = ["하락 압력","보합","상승 압력"].map((t,i) => `<div class="${i===I.verdict.level?"on":""}">${t}</div>`).join("");
   $("#vReason").textContent = I.verdict.reason;
   $("#headline").textContent = I.headline;
-  const cv = photo(I.cover); $("#cover").hidden = !cv; $("#cover").innerHTML = cv;
   $("#three").innerHTML = I.three.map(([k,t]) => `<li><span>${esc(k)}</span>${esc(t)}</li>`).join("");
 
   $("#talks").innerHTML = I.talks.map((t,i) => { const fu = (t.followup || []).filter(f => f && f.q && f.a);
@@ -666,9 +672,9 @@ function renderIssue(I, past){
   const bn = I.bignum;
   $("#bignum").innerHTML = `<div class="n num">${esc(bn.n)}</div><div class="c">${esc(bn.c)}</div><div class="d">${esc(bn.d)}</div>${cmpBars(bn.viz)}<div class="note">출처 ${esc(bn.src)}</div>`;
   const pk = I.pick;
-  const pimg = photo(pk.img);
-  $("#pick").innerHTML = (pimg ? `<figure class="photo">${pimg}</figure>` : "") + `<div class="note" style="margin:0">이번 주 트렌드 메뉴</div><h3>${esc(pk.menu)}</h3>
-    <dl><dt>왜 지금</dt><dd>${esc(pk.why)}</dd><dt>제안 방법</dt><dd>${esc(pk.link)}</dd>${pk.point ? `<dt>영업 포인트</dt><dd>${esc(pk.point)}</dd>` : ""}</dl>`;
+  const pim = pk.img && okImg(pk.img.src) ? pk.img : null;
+  $("#pick").innerHTML = (pim ? `<img class="pthumb" src="${esc(pim.src)}" alt="${esc(pim.alt || "")}" loading="lazy">` : "") + `<div class="note" style="margin:0">이번 주 트렌드 메뉴</div><h3>${esc(pk.menu)}</h3>
+    <dl><dt>왜 지금</dt><dd>${esc(pk.why)}</dd><dt>제안 방법</dt><dd>${esc(pk.link)}</dd>${pk.point ? `<dt>영업 포인트</dt><dd>${esc(pk.point)}</dd>` : ""}</dl>${pim && pim.credit ? `<p class="note" style="clear:both">사진: ${esc(pim.credit)}</p>` : ""}`;
 
   const check = I.check || [];
   const graded = check.filter(r => r.result === "예고대로" || r.result === "빗나감"), hits = graded.filter(r => r.result === "예고대로").length;
@@ -740,7 +746,8 @@ if (COMP && COMP.showNames && (COMP.companies || []).length) {
       return `<div class="card rc"><div class="rh"><h3>${esc(c.name)}</h3>${c.top ? `<span class="bd top">최우선</span>` : ""}<span class="fl">${esc(c.fields.join(" · "))}</span></div>
         ${ins ? `<div class="ins"><b>인사이트 · ${esc(md(ins.date))}</b>${esc(ins.text)}${ins.src ? ` <a ${iu ? `href="${esc(iu)}" target="_blank" rel="noopener"` : ""}>(${esc(ins.src)})</a>` : ""}</div>` : ""}
         ${ns.length ? `<ul>${ns.map((x, i) => { const u = safeUrl(x.url);
-          return `<li class="${i >= 3 ? "hide" : ""}">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}<div class="m">${esc(md(x.at.slice(0, 10)))} · ${esc(x.src)}</div></li>`; }).join("")}</ul>` : ""}
+          return `<li class="nitem ${i >= 3 ? "hide" : ""}"><button class="nhd" aria-expanded="false"><div><div class="t">${esc(x.t)}</div><div class="m">${esc(md(x.at.slice(0, 10)))} · ${esc(x.src)}</div></div><span class="chev">▾</span></button>
+            <div class="xmore">${digestHtml(x)}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">원문 보기 (${esc(x.src || "언론사")})</a>` : ""}</div></li>`; }).join("")}</ul>` : ""}
         ${ns.length > 3 ? `<button class="more-btn rmore">기사 ${ns.length - 3}건 더 <span class="chev">▾</span></button>` : ""}
         ${(DF[c.name] || []).length ? `<div class="df"><b>공시</b>${DF[c.name].slice(0, 3).map(f => `<a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener"><span class="k ${f.kind === "주요" ? "on" : ""}">${esc(f.kind)}</span>${esc(md(f.at))} ${esc(f.t)}</a>`).join("")}</div>` : ""}
         <div class="pt">경쟁 포인트 · ${esc(c.points.join(" / "))}</div></div>`; }).join("") || `<p class="rnone">이 분야는 최근 30일 새 소식이 없습니다.</p>`;
@@ -761,6 +768,13 @@ document.addEventListener("click", e => {
 });
 
 /* ========================================================= 최신 기사 */
+/* 기사 요약: 로봇이 다듬은 문장(sum)과 핵심 숫자(nums). 예전 데이터는 요약문 그대로 */
+function digestHtml(a){
+  const sum = (a.sum && a.sum.length) ? a.sum : (a.d ? [a.d + "…"] : []);
+  return (sum.length ? `<div class="dg"><b>요약</b><ul>${sum.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "")
+    + ((a.nums || []).length ? `<div class="nums"><b>핵심 숫자</b>${a.nums.map(n => `<span class="num">${esc(n)}</span>`).join("")}</div>` : "")
+    + `<p class="dgn">자동 정리 · 기사 일부를 다듬은 것으로, 정확한 내용은 원문을 확인하세요.</p>`;
+}
 const NEWS = ((window.LIVE_DATA && window.LIVE_DATA.news) || []).filter(a => !a.rivalOnly || (window.COMP_DATA && window.COMP_DATA.showNames));
 const nState = { tag:"all", team:"all" };
 function newsWhen(a){ if (!a.at) return { day:"", time:a.time || "" }; const [d, t] = String(a.at).slice(0, 16).split("T"); return { day:d, time:t }; }
@@ -784,7 +798,7 @@ function renderNews(){
     const team = (a.team === "fc" ? " · FC" : a.team === "cnt" ? " · CNT" : "") + (a.rival && COMP && COMP.showNames ? " · 경쟁사 " + a.rival : "");
     h += `<div class="nitem"><button class="nhd" aria-expanded="false"><div><div class="m" style="margin:0 0 3px">${esc(a.tag || "")}${team}</div>
       <div class="t">${esc(a.t)}</div><div class="m">${esc(a.src || "")} · ${esc(w.time)}</div></div><span class="chev">▾</span></button>
-      <div class="xmore">${a.d ? `<p>${esc(a.d)}…</p>` : ""}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">원문 보기 (${esc(a.src || "언론사")})</a>` : ""}</div></div>`; });
+      <div class="xmore">${digestHtml(a)}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">원문 보기 (${esc(a.src || "언론사")})</a>` : ""}</div></div>`; });
   $("#newsList").innerHTML = h || `<div class="empty">${NEWS.length ? "조건에 맞는 기사가 없습니다." : "아직 수집된 기사가 없습니다."}</div>`;
 }
 $("#nTag").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; nState.tag = b.dataset.g; renderNewsTags(); renderNews(); });

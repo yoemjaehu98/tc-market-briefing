@@ -506,14 +506,6 @@ window.COMP_DATA = {
         },
         {
           "rank": 8,
-          "label": "쿠팡 (카페 재료 테마관)",
-          "point": "오픈마켓 카페 재료 코너",
-          "status": "확인됨",
-          "top": false,
-          "group": false
-        },
-        {
-          "rank": 9,
           "label": "CJ프레시웨이",
           "point": "식자재 유통 대기업",
           "status": "확인됨",
@@ -521,7 +513,7 @@ window.COMP_DATA = {
           "group": false
         },
         {
-          "rank": 10,
+          "rank": 9,
           "label": "푸드레인",
           "point": "카페 재료 유통",
           "status": "확인됨",
@@ -529,7 +521,7 @@ window.COMP_DATA = {
           "group": false
         },
         {
-          "rank": 11,
+          "rank": 10,
           "label": "베이킹유통",
           "point": "카페·베이커리 부재료",
           "status": "확인됨",
@@ -537,7 +529,7 @@ window.COMP_DATA = {
           "group": false
         },
         {
-          "rank": 12,
+          "rank": 11,
           "label": "어라운지몰 (씨케이코앤)",
           "point": "커피 전문 유통 (2013년 정보)",
           "status": "확인 필요",
@@ -545,7 +537,7 @@ window.COMP_DATA = {
           "group": false
         },
         {
-          "rank": 13,
+          "rank": 12,
           "label": "B2B 폐쇄몰·커뮤니티 공구",
           "point": "최저가 검색에 안 잡히는 가격 경쟁",
           "status": "유형",
@@ -1049,30 +1041,12 @@ window.COMP_DATA = {
       ]
     },
     {
-      "name": "쿠팡",
-      "full": "쿠팡 (카페 재료 테마관)",
-      "fields": [
-        "유통몰"
-      ],
-      "rank": 8,
-      "top": false,
-      "points": [
-        "유통몰: 오픈마켓 카페 재료 코너"
-      ],
-      "insight": {
-        "date": "2026-12-02",
-        "text": "네이버가 11/16 사업자 전용몰 'N+사업자몰'을 열면서 쿠팡비즈·카카오와의 사업자 대상 온라인 구매 경쟁이 커지고 있습니다. 카페 점주가 재료를 온라인몰에서 비교 구매하는 흐름이 더 강해질 수 있습니다.",
-        "src": "CEO스코어데일리 11/17",
-        "url": "https://www.ceoscoredaily.com/page/view/2026111615460571324"
-      }
-    },
-    {
       "name": "CJ프레시웨이",
       "full": "CJ프레시웨이",
       "fields": [
         "유통몰"
       ],
-      "rank": 9,
+      "rank": 8,
       "top": false,
       "points": [
         "유통몰: 식자재 유통 대기업"
@@ -1084,7 +1058,7 @@ window.COMP_DATA = {
       "fields": [
         "유통몰"
       ],
-      "rank": 10,
+      "rank": 9,
       "top": false,
       "points": [
         "유통몰: 카페 재료 유통"
@@ -1096,7 +1070,7 @@ window.COMP_DATA = {
       "fields": [
         "유통몰"
       ],
-      "rank": 11,
+      "rank": 10,
       "top": false,
       "points": [
         "유통몰: 카페·베이커리 부재료"
