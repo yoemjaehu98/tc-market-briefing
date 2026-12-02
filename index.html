@@ -50,6 +50,10 @@ a{color:inherit}
 .filter button{flex:1;max-width:120px;min-height:40px;border:1px solid var(--line);background:var(--paper);color:var(--sub);font-size:14px;font-weight:700;border-radius:var(--radius)}
 .filter button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .sample{font-size:13px;color:var(--sub);margin:12px 0 0}
+.sample:empty{display:none}
+.past{margin-top:12px;font-size:14px;font-weight:600;line-height:1.5;padding:10px 12px;border-radius:var(--radius);background:var(--ink);color:#fff}
+.past a{color:#fff;font-weight:800}
+.past[hidden]{display:none}
 
 /* ---------- 공통 블록 ---------- */
 main{padding-bottom:120px}
@@ -267,7 +271,8 @@ nav.tabs a.on{color:var(--accent)}
   <div class="filter" id="filter" role="group" aria-label="팀 선택">
     <button data-team="all">전체</button><button data-team="fc">FC</button><button data-team="cnt">CNT</button>
   </div>
-  <p class="sample">이 화면의 숫자와 기사는 디자인 확인용 샘플입니다.</p>
+  <div class="past" id="pastBanner" hidden></div>
+  <p class="sample"></p>
 
   <div class="lead">
     <div class="verdict">
@@ -415,170 +420,156 @@ nav.tabs a.on{color:var(--accent)}
 <div id="tip" role="tooltip"></div>
 
 <script src="data/live.js"></script>
+<script src="data/issue.js"></script>
+<script src="data/archive.js"></script>
 <script>
 {
 /* =========================================================
-   1) LIVE 데이터: data/live.js (수집 로봇이 매일 갱신)
+   데이터 파일
+   - data/live.js    : LIVE 시세 (수집 로봇이 매일 갱신)
+   - data/issue.js   : 이번 호 주간 콘텐츠 (발행할 때 갱신)
+   - data/archive.js : 지난 호 목록
+   - data/issues/vol-NN.js : 호별 보관본 (지난 호를 열 때 불러옴)
    ========================================================= */
 const LIVE = window.LIVE_DATA || null;
-
-/* =========================================================
-   2) WEEKLY 콘텐츠 (담당자가 매주 편집) — 샘플
-   ========================================================= */
-const ISSUE = {
-  vol: "Vol.03", date: "2026년 12월 7일 월요일", readMin: 3,
-  verdict: { word: "상승 압력", level: 2,
-    reason: "아라비카가 3주 연속 올라 경계 구간에 들어섰습니다. 로부스타와 환율은 안정적이지만, 원화 환산 아라비카 원가는 전주보다 크게 높습니다." },
-  headline: "아라비카 3주 연속 상승, 원가 경계 구간 진입",
-  three: [
-    ["시세", "아라비카 3주 연속 상승, 전주 대비 4.1% 올라"],
-    ["업계", "중저가 프랜차이즈 중심으로 연말 가격 인상 잇따라"],
-    ["영업 액션", "가격 문의가 오기 전에 먼저 연락해 물량과 납기 협의"]
-  ],
-  why: {
-    kc: "브라질 주요 산지의 건조한 날씨로 내년 수확량 우려가 커지며 3주째 올랐습니다. (샘플)",
-    rc: "베트남 수확이 순조로워 공급 걱정이 줄며 소폭 내렸습니다. (샘플)",
-    fx: "수입 원두 단가에 그대로 반영됩니다. 변동 이유는 담당자가 매주 작성합니다."
-  },
-  talks: [
-    { type:"방어형", situ:"점주가 \"원두값 또 오르나요?\"라고 물을 때",
-      say:"네, 국제 시세가 3주째 오르고 있는 건 맞습니다. 그래서 더 오르기 전에 다음 달 물량을 미리 정해두시는 걸 권해드려요.",
-      proof:"아라비카 전주 대비 +4.1%, 3주 연속 상승", prod:"하우스 블렌드 (샘플)" },
-    { type:"선제형", situ:"연말 시즌 메뉴를 준비하는 매장",
-      say:"요즘 겨울 한정 곡물 라떼 찾는 손님이 많아졌어요. 이번 달에 하나 올려두시면 객단가 올리기 좋습니다.",
-      proof:"곡물 라떼 관련 게시물 전월 대비 증가 (샘플)", prod:"윈터 블렌드 (샘플)" },
-    { type:"제안형", situ:"원가 부담을 호소하는 점주",
-      say:"로부스타는 이번 주 오히려 1% 내렸어요. 블렌드 비율을 조정하면 맛은 지키면서 원가 부담을 덜 수 있습니다.",
-      proof:"로부스타 전주 대비 −1.2%", prod:"밸런스 블렌드 (샘플)" }
-  ],
-  briefs: {
-    fc: [
-      { tag:"💰 가격", title:"중저가 커피 프랜차이즈 B사, 아메리카노 200원 인상",
-        what:"원두값과 인건비 부담을 이유로 다음 달부터 주요 메뉴 가격을 올린다. 같은 가격대 브랜드들도 인상을 검토 중이다.",
-        mean:"가맹본부의 원가 절감 블렌드 문의가 늘어날 수 있음", src:"(샘플) 업계지 · 12/4" },
-      { tag:"🆕 출점", title:"C사, 수도권 역세권 중심 연내 30개 매장 추가",
-        what:"출점 속도를 높여 연말까지 수도권 역세권에 신규 매장을 집중 개설한다. 소형 테이크아웃 매장 비중이 높다.",
-        mean:"신규 가맹 상권의 원두 공급 수요 확대", src:"(샘플) 경제지 · 12/2" }
-    ],
-    cnt: [
-      { tag:"📈 트렌드", title:"'겨울 한정 곡물 라떼' 관련 게시물 한 달 새 증가",
-        what:"흑임자·고구마·밤 등 곡물 라떼를 소개하는 동네 카페 게시물이 늘었다. 연말 한정 메뉴로 내놓는 사례가 많다.",
-        mean:"시즌 메뉴용 블렌드를 제안하기 좋은 시점", src:"(샘플) 생활매체 · 12/3" },
-      { tag:"⚠️ 리스크", title:"개인 카페 3분기 폐업 소폭 늘어",
-        what:"임대료와 원재료 부담이 겹치며 소규모 카페 폐업이 전 분기보다 늘었다. 신규 창업은 비슷한 수준을 유지했다.",
-        mean:"결제 조건과 소량 주문 유연성이 거래 유지의 핵심", src:"(샘플) 통계 보도 · 12/1" }
-    ]
-  },
-  bignum: { n:"+38%", c:"아라비카 선물, 1년 전 같은 주 대비", d:"원두 원가 부담이 작년보다 크게 높은 수준입니다.", src:"(샘플) ICE KC 금요일 종가 기준" },
-  pick: { menu:"흑임자 라떼", why:"연말·겨울에는 고소한 곡물 계열 메뉴 선호가 높아집니다. 단가 부담이 적어 개인 카페도 쉽게 시도할 수 있습니다.",
-          link:"고소한 견과 풍미의 윈터 블렌드 (샘플)와 조합을 제안하세요.", point:"\"이번 달 한정\"으로 걸면 재방문 이유가 생깁니다." },
-  check: [
-    ["아라비카 상승 흐름 지속 가능성", "+4.1%, 3주 연속 상승", "예고대로"],
-    ["환율 1,330원대 등락", "1,342.7원, 소폭 상승", "예고대로"],
-    ["로부스타 보합", "−1.2%", "예고대로"]
-  ],
-  sched: [
-    ["12/8 (화)", "브라질 커피 작황 전망 발표 예정 (샘플)"],
-    ["12/10 (목)", "미국 소비자물가 발표, 환율 변동 요인 (샘플)"],
-    ["12/11 (금)", "주간 종가 확정, Vol.04에 반영"]
-  ],
-  voice: { quote:"본부에서 디카페인 메뉴 비중을 늘리는 방안을 검토 중이라는 이야기를 들었습니다.", who:"FC팀 제보 · 11/30",
-           ask:"점주들이 요즘 가장 많이 묻는 원가 관련 질문은 무엇인가요?" }
-};
-
-const ARCHIVE = [
-  { vol:"Vol.03", date:"2026.12.07", title:"아라비카 3주 연속 상승, 원가 경계 구간 진입", keys:["아라비카","가격 인상","곡물 라떼","출점"], cur:true },
-  { vol:"Vol.02", date:"2026.11.30", title:"환율 1,330원대 등락, 수입 원가 부담 지속", keys:["환율","디카페인","출점"] },
-  { vol:"Vol.01", date:"2026.11.23", title:"TC 마켓 브리핑 창간, 원가 신호등 안내", keys:["창간","원가 신호등","로부스타"] }
-];
+const CUR = window.ISSUE_DATA || null;
+const ARCHIVE = (window.ARCHIVE_DATA && window.ARCHIVE_DATA.issues) || [];
 
 /* ========================================================= 도구 */
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
-const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (n, d) => Number(n).toLocaleString("ko-KR", {minimumFractionDigits:d, maximumFractionDigits:d});
 const pct = (a, b) => (b - a) / a * 100;
 const sgn = p => (p > 0 ? "▲ " : p < 0 ? "▼ " : "") + Math.abs(p).toFixed(1) + "%";
 const md = iso => { const p = String(iso).split("-").map(Number); return p[1] + "/" + p[2]; };
+const volKey = I => "vol-" + String(I.vol).padStart(2, "0");
+const volLabel = I => I.label || ("Vol." + String(I.vol).padStart(2, "0"));
+const longDate = iso => { const p = String(iso).split("-").map(Number), d = new Date(p[0], p[1]-1, p[2]);
+  return `${p[0]}년 ${p[1]}월 ${p[2]}일 ${"일월화수목금토"[d.getDay()]}요일`; };
+const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? String(u) : "";
 
-/* ========================================================= 헤더 */
-$("#issueLine").innerHTML = `<span>${esc(ISSUE.vol)}</span><span class="sep">|</span><span>${esc(ISSUE.date)} 발행</span><span class="sep">|</span><span>읽는 시간 ${esc(ISSUE.readMin)}분</span>`;
+/* ========================================================= 주간 콘텐츠 그리기 */
+let SHOWN = CUR;
+function renderIssue(I, past){
+  SHOWN = I;
+  $("#issueLine").innerHTML = `<span>${esc(volLabel(I))}</span><span class="sep">|</span><span>${esc(longDate(I.date))} 발행</span><span class="sep">|</span><span>읽는 시간 ${esc(I.readMin || 3)}분</span>`;
+  const pb = $("#pastBanner");
+  pb.hidden = !past && !I.draft;
+  if (I.draft) pb.innerHTML = "발행 전 초안 미리보기입니다. 담당자 확인 후 발행됩니다.";
+  if (past && CUR) pb.innerHTML = `지난 호(${esc(volLabel(I))} · ${esc(md(I.date))})를 보고 있습니다. 원가 신호등과 시세는 오늘 기준입니다. <a href="#home">이번 호로 돌아가기</a>`;
 
-/* ========================================================= 이번 주 (WEEKLY) */
-$("#vWord").textContent = ISSUE.verdict.word;
-$("#gauge").innerHTML = ["하락 압력","보합","상승 압력"].map((t,i) => `<div class="${i===ISSUE.verdict.level?"on":""}">${t}</div>`).join("");
-$("#vReason").textContent = ISSUE.verdict.reason;
-$("#headline").textContent = ISSUE.headline;
-$("#three").innerHTML = ISSUE.three.map(([k,t]) => `<li><span>${esc(k)}</span>${esc(t)}</li>`).join("");
+  $("#vWord").textContent = I.verdict.word;
+  $("#gauge").innerHTML = ["하락 압력","보합","상승 압력"].map((t,i) => `<div class="${i===I.verdict.level?"on":""}">${t}</div>`).join("");
+  $("#vReason").textContent = I.verdict.reason;
+  $("#headline").textContent = I.headline;
+  $("#three").innerHTML = I.three.map(([k,t]) => `<li><span>${esc(k)}</span>${esc(t)}</li>`).join("");
 
-$("#talks").innerHTML = ISSUE.talks.map((t,i) => `<div class="card talk">
-  <div class="hd"><span class="type">${esc(t.type)}</span><button class="copy" data-i="${i}">문구 복사</button></div>
-  <div class="situ">${esc(t.situ)}</div>
-  <div class="say">"${esc(t.say)}"</div>
-  <dl><dt>근거 숫자</dt><dd>${esc(t.proof)}</dd><dt>연결 제품</dt><dd>${esc(t.prod)}</dd></dl>
-</div>`).join("");
-$$(".copy").forEach(b => b.addEventListener("click", async () => {
-  const text = ISSUE.talks[b.dataset.i].say;
+  $("#talks").innerHTML = I.talks.map((t,i) => `<div class="card talk">
+    <div class="hd"><span class="type">${esc(t.type)}</span><button class="copy" data-i="${i}">문구 복사</button></div>
+    <div class="situ">${esc(t.situ)}</div>
+    <div class="say">"${esc(t.say)}"</div>
+    <dl><dt>근거 숫자</dt><dd>${esc(t.proof)}</dd>${t.prod ? `<dt>연결 제품</dt><dd>${esc(t.prod)}</dd>` : ""}</dl>
+  </div>`).join("");
+
+  const briefHtml = a => { const u = safeUrl(a.url);
+    return `<article class="brief"><div class="tg">${esc(a.tag)}</div><h3>${esc(a.title)}</h3><p>${esc(a.what)}</p>
+    <div class="mean"><span>우리에게 의미</span>${esc(a.mean)}</div>
+    <div class="src">출처 ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.src)}</a>` : esc(a.src)}</div></article>`; };
+  const block = (team, title) => (I.briefs[team] || []).length
+    ? `<div class="team-block" data-team-block="${team}"><div class="team-h">${title}</div>${I.briefs[team].map(briefHtml).join("")}</div>` : "";
+  $("#briefs").innerHTML = block("fc", "FC 브리핑 · 프랜차이즈") + block("cnt", "CNT 브리핑 · 개인 카페");
+
+  const bn = I.bignum;
+  $("#bignum").innerHTML = `<div class="n num">${esc(bn.n)}</div><div class="c">${esc(bn.c)}</div><div class="d">${esc(bn.d)}</div><div class="note">출처 ${esc(bn.src)}</div>`;
+  const pk = I.pick;
+  $("#pick").innerHTML = `<div class="note" style="margin:0">이번 주 트렌드 메뉴</div><h3>${esc(pk.menu)}</h3>
+    <dl><dt>왜 지금</dt><dd>${esc(pk.why)}</dd><dt>제안 방법</dt><dd>${esc(pk.link)}</dd>${pk.point ? `<dt>영업 포인트</dt><dd>${esc(pk.point)}</dd>` : ""}</dl>`;
+
+  const check = I.check || [];
+  $("#check tbody").innerHTML = check.length
+    ? check.map(r => `<tr><td data-l="지난주 예고">${esc(r.forecast)}</td><td data-l="실제 결과">${esc(r.actual)}</td><td data-l="판정" class="verdict-cell">${esc(r.result)}</td></tr>`).join("")
+    : `<tr><td colspan="3" class="note">지난주 예고가 없어 이번 호부터 채점합니다.</td></tr>`;
+  $("#sched").innerHTML = (I.sched || []).map(([d,t]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("");
+  const vc = I.voice || {};
+  $("#voice").innerHTML = (vc.quote ? `<div class="note" style="margin:0 0 8px">지난주 제보</div>
+    <blockquote>"${esc(vc.quote)}"<cite>${esc(vc.who)}</cite></blockquote>` : `<div class="note" style="margin:0">아직 소개할 제보가 없습니다. 첫 제보를 기다립니다.</div>`) +
+    `<div class="ask"><div class="note" style="margin:0">이번 주 질문</div><div class="q">${esc(vc.ask)}</div>
+    <a class="btn ghost" href="#report">제보하러 가기</a></div>`;
+  $("#askQ2").textContent = (CUR && CUR.voice && CUR.voice.ask) || vc.ask || "";
+  setTeam(currentTeam);
+}
+
+/* 영업 토크 복사 (보고 있는 호 기준) */
+$("#talks").addEventListener("click", async e => {
+  const b = e.target.closest(".copy"); if (!b || !SHOWN) return;
+  const text = SHOWN.talks[b.dataset.i].say;
   let ok = false;
-  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (err) {
     try { const ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove(); } catch (_) {}
   }
   b.textContent = ok ? "복사됨" : "길게 눌러 복사"; b.classList.toggle("done", ok);
   setTimeout(() => { b.textContent = "문구 복사"; b.classList.remove("done"); }, 1600);
-}));
-
-const briefHtml = a => `<article class="brief"><div class="tg">${esc(a.tag)}</div><h3>${esc(a.title)}</h3><p>${esc(a.what)}</p>
-  <div class="mean"><span>우리에게 의미</span>${esc(a.mean)}</div><div class="src">출처 ${esc(a.src)}</div></article>`;
-$("#briefs").innerHTML =
-  `<div class="team-block" data-team-block="fc"><div class="team-h">FC 브리핑 · 프랜차이즈</div>${ISSUE.briefs.fc.map(briefHtml).join("")}</div>
-   <div class="team-block" data-team-block="cnt"><div class="team-h">CNT 브리핑 · 개인 카페</div>${ISSUE.briefs.cnt.map(briefHtml).join("")}</div>`;
-
-const bn = ISSUE.bignum;
-$("#bignum").innerHTML = `<div class="n num">${esc(bn.n)}</div><div class="c">${esc(bn.c)}</div><div class="d">${esc(bn.d)}</div><div class="note">출처 ${esc(bn.src)}</div>`;
-const pk = ISSUE.pick;
-$("#pick").innerHTML = `<div class="note" style="margin:0">이번 주 트렌드 메뉴</div><h3>${esc(pk.menu)}</h3>
-  <dl><dt>왜 지금</dt><dd>${esc(pk.why)}</dd><dt>우리 제품 연결</dt><dd>${esc(pk.link)}</dd><dt>영업 포인트</dt><dd>${esc(pk.point)}</dd></dl>`;
-
-$("#check tbody").innerHTML = ISSUE.check.map(r => `<tr><td data-l="지난주 예고">${esc(r[0])}</td><td data-l="실제 결과">${esc(r[1])}</td><td data-l="판정" class="verdict-cell">${esc(r[2])}</td></tr>`).join("");
-$("#sched").innerHTML = ISSUE.sched.map(([d,t]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("");
-const vc = ISSUE.voice;
-$("#voice").innerHTML = `<div class="note" style="margin:0 0 8px">지난주 제보</div>
-  <blockquote>"${esc(vc.quote)}"<cite>${esc(vc.who)}</cite></blockquote>
-  <div class="ask"><div class="note" style="margin:0">이번 주 질문</div><div class="q">${esc(vc.ask)}</div>
-  <a class="btn ghost" href="#report">제보하러 가기</a></div>`;
-$("#askQ2").textContent = vc.ask;
+});
 
 /* 팀 필터: 선택값 기억 (저장 실패해도 동작) */
+let currentTeam = "all";
 function setTeam(team){
+  currentTeam = team;
   $$("#filter button").forEach(b => { b.classList.toggle("on", b.dataset.team === team); b.setAttribute("aria-pressed", b.dataset.team === team); });
   $$("[data-team-block]").forEach(el => el.style.display = (team === "all" || el.dataset.teamBlock === team) ? "" : "none");
   try { localStorage.setItem("tc-team", team); } catch (e) {}
 }
 $$("#filter button").forEach(b => b.addEventListener("click", () => setTeam(b.dataset.team)));
-let savedTeam = "all"; try { savedTeam = localStorage.getItem("tc-team") || "all"; } catch (e) {}
-setTeam(["all","fc","cnt"].includes(savedTeam) ? savedTeam : "all");
+try { const s = localStorage.getItem("tc-team"); if (["all","fc","cnt"].includes(s)) currentTeam = s; } catch (e) {}
+
+if (CUR) renderIssue(CUR, false);
+else { $("#headline").textContent = "아직 발행된 호가 없습니다."; setTeam(currentTeam); }
 
 /* ========================================================= 지난 호 */
 function renderArchive(){
   const q = $("#q").value.trim().toLowerCase();
-  const list = ARCHIVE.filter(a => !q || (a.title + " " + a.keys.join(" ") + " " + a.vol).toLowerCase().includes(q));
+  const list = ARCHIVE.filter(a => !q || (a.headline + " " + (a.keywords || []).join(" ") + " " + volLabel(a)).toLowerCase().includes(q));
   $("#archCount").textContent = `총 ${ARCHIVE.length}호`;
-  $("#archive").innerHTML = list.length ? list.map(a => `<a class="issue" href="${a.cur ? "#home" : "#archive"}">
-      <div class="v">${esc(a.vol)} · ${esc(a.date)}${a.cur ? " · 이번 호" : ""}</div><h3>${esc(a.title)}</h3>
-      <div class="kw">${a.keys.map(k => `<span>${esc(k)}</span>`).join("")}</div></a>`).join("")
-    : `<div class="empty">'${esc(q)}'에 해당하는 호가 없습니다.</div>`;
+  $("#archive").innerHTML = list.length ? list.map(a => { const cur = CUR && a.vol === CUR.vol;
+    return `<a class="issue" href="#${cur ? "home" : volKey(a)}">
+      <div class="v">${esc(volLabel(a))} · ${esc(a.date.replaceAll("-", "."))}${cur ? " · 이번 호" : ""}</div><h3>${esc(a.headline)}</h3>
+      <div class="kw">${(a.keywords || []).map(k => `<span>${esc(k)}</span>`).join("")}</div></a>`; }).join("")
+    : `<div class="empty">${q ? `'${esc(q)}'에 해당하는 호가 없습니다.` : "아직 발행된 호가 없습니다."}</div>`;
 }
 $("#q").addEventListener("input", renderArchive);
 renderArchive();
 
-/* ========================================================= 탭 이동 (#home #market #archive #report) */
+/* 지난 호 파일 불러오기 */
+function loadIssue(key){
+  return new Promise((ok, fail) => {
+    if (window.ISSUES && window.ISSUES[key]) return ok(window.ISSUES[key]);
+    const s = document.createElement("script");
+    s.src = `data/issues/${key}.js`;
+    s.onload = () => (window.ISSUES && window.ISSUES[key]) ? ok(window.ISSUES[key]) : fail();
+    s.onerror = fail;
+    document.head.appendChild(s);
+  });
+}
+
+/* ========================================================= 탭 이동 (#home #market #archive #report #vol-NN) */
 const VIEWS = ["home","market","archive","report"];
-function route(){
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+function show(v){
   VIEWS.forEach(x => $("#v-" + x).classList.toggle("on", x === v));
   $$("[data-v]").forEach(a => { a.classList.toggle("on", a.dataset.v === v); a.toggleAttribute("aria-current", a.dataset.v === v); });
   window.scrollTo(0, 0);
+}
+function route(){
+  const h = location.hash.slice(1);
+  if (/^vol-\d+$/.test(h)) {
+    if (CUR && h === volKey(CUR)) { renderIssue(CUR, false); show("home"); return; }
+    loadIssue(h).then(I => { renderIssue(I, true); show("home"); })
+                .catch(() => { if (CUR) renderIssue(CUR, false); show("archive"); });
+    return;
+  }
+  if (SHOWN !== CUR && CUR) renderIssue(CUR, false);
+  show(VIEWS.includes(h) ? h : "home");
 }
 window.addEventListener("hashchange", route);
 route();
@@ -595,6 +586,8 @@ document.addEventListener("click", e => {
   tip.style.top = (r.bottom + 6 + tip.offsetHeight > innerHeight ? r.top - tip.offsetHeight - 6 : r.bottom + 6) + "px";
 }, true);
 addEventListener("scroll", () => tip.style.display = "none", {passive:true});
+
+const whyOf = id => (CUR && CUR.why && CUR.why[id]) || "변동 이유는 이번 호 발행 때 담당자가 작성합니다.";
 
 /* ========================================================= LIVE 영역 */
 const okLive = LIVE && ["fx","kc","rc"].every(k => LIVE[k] && Array.isArray(LIVE[k].weekly) && LIVE[k].weekly.length >= 5);
@@ -616,8 +609,8 @@ const coffeeSample = !!(LIVE.kc.sample || LIVE.rc.sample);
 $("#liveStamp").textContent = stamp(LIVE.updatedAt);
 $("#liveStamp2").textContent = stamp(LIVE.updatedAt);
 $$(".sample").forEach(el => el.textContent = coffeeSample
-  ? `환율은 한국은행 실데이터입니다. 원두 시세는 첫 입력 전이라 샘플입니다 (${cs.rows || 0}/${cs.needed || 5}주 입력). 기사와 주간 콘텐츠도 샘플입니다.`
-  : "환율은 한국은행 실데이터, 원두 시세는 담당자가 입력한 금요일 종가입니다. 기사와 주간 콘텐츠는 샘플입니다.");
+  ? `환율은 한국은행 실데이터입니다. 원두 시세는 첫 입력 전이라 샘플입니다 (${cs.rows || 0}/${cs.needed || 5}주 입력).`
+  : "");
 
 const monthText = m => m ? `${String(m).slice(2,4)}년 ${Number(String(m).slice(5,7))}월물` : "";
 const IND = [
@@ -703,7 +696,7 @@ $("#signals").innerHTML = IND.map(x => {
     <div class="krw">${sub}</div>
     <div class="open-hint">${cardWeeks(x)}주 차트 열기</div>
     <div class="more"><div class="fig"><svg></svg></div>
-      <div class="why"><b>왜 움직였나</b> ${esc(ISSUE.why[x.id])}</div>
+      <div class="why"><b>왜 움직였나</b> ${esc(whyOf(x.id))}</div>
       <div class="note">${esc(x.src)}${x.months ? " · " + esc(monthText(x.months[n-1])) : ""}</div></div>
   </button>`;
 }).join("");
@@ -728,7 +721,7 @@ $("#mkList").innerHTML = IND.map(x => {
       ${x.latest ? `<tr><td>최근 영업일</td><td class="r num" colspan="3">${esc(md(x.latest.d))} · ${fmt(x.latest.v, x.d)}${esc(x.unit)}</td></tr>` : ""}
     </tbody></table>
     <div class="fig big"><svg></svg></div>
-    <div class="why" style="font-size:14px;margin-top:8px"><b style="color:var(--accent)">왜 움직였나</b> ${esc(ISSUE.why[x.id])}</div>
+    <div class="why" style="font-size:14px;margin-top:8px"><b style="color:var(--accent)">왜 움직였나</b> ${esc(whyOf(x.id))}</div>
     <div class="note">출처 ${esc(x.src)}</div>
   </div>`;
 }).join("");
