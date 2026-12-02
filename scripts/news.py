@@ -1,0 +1,149 @@
+"""
+TC 마켓 브리핑 - 뉴스 후보 수집 로봇 (네이버 검색 API · 뉴스)
+
+하는 일
+  1) 커피 원가·업계 키워드로 최근 7일 뉴스를 검색합니다.
+  2) 중복과 엉뚱한 결과(카페24, 네이버 카페 등)를 거르고, 태그·팀을 추정합니다.
+  3) data/live.json 의 news 부분만 고쳐 씁니다. (주간 브리핑 초안을 쓸 때 고르는 '후보' 목록)
+
+인증 정보는 코드에 쓰지 않습니다. 환경변수 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 으로만 받습니다.
+제목·요약·링크만 저장하고, 기사 본문은 가져오지 않습니다.
+"""
+import datetime as dt
+import email.utils
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+
+import coffee  # 파일 읽기·저장 공용
+
+KST = dt.timezone(dt.timedelta(hours=9))
+DAYS = 7
+KEEP = 40
+API = "https://openapi.naver.com/v1/search/news.json?query={q}&display=40&sort=date"
+
+QUERIES = [
+    "원두 가격", "커피 원두값", "아라비카 커피", "로부스타 커피", "커피 생두",
+    "커피 프랜차이즈", "커피 가격 인상", "저가 커피", "카페 신메뉴",
+    "카페 창업", "카페 폐업", "개인 카페", "커피 수입",
+]
+MUST = re.compile(r"커피|원두|카페|아라비카|로부스타|생두|바리스타|라떼|에스프레소")
+NOISE = re.compile(r"카페24|네이버\s?카페|다음\s?카페|맘카페|카페인\s?(?:중독|섭취)|코인|가상자산|부동산 카페")
+
+TAG_RULES = [
+    ("⚠️ 리스크", r"폐업|적자|관세|규제|소송|위기|급등|부족|감소|하락세|철수|파산"),
+    ("🔄 원두 교체", r"원두\s?(?:교체|변경|바꿔|바꾼)|블렌드\s?(?:교체|변경)|스페셜티\s?전환"),
+    ("💰 가격", r"가격|인상|인하|원두값|시세|선물|원가|값\s|비싸|저렴"),
+    ("🆕 출점", r"출점|오픈|개점|매장\s?수|가맹점|입점|1호점|확장|진출"),
+    ("📈 트렌드", r"신메뉴|트렌드|출시|시즌|인기|유행|한정"),
+]
+FC = re.compile(r"프랜차이즈|가맹|본사|메가|컴포즈|빽다방|이디야|스타벅스|투썸|할리스|폴바셋|파스쿠찌|더벤티|매머드|커피빈|공차|탐앤탐스|엔제리너스|저가\s?커피")
+CNT = re.compile(r"개인\s?카페|동네\s?카페|자영업|소상공인|창업|로스터리|1인\s?카페|카페\s?사장")
+
+PRESS = {
+    "hankyung.com": "한국경제", "mk.co.kr": "매일경제", "chosun.com": "조선일보", "biz.chosun.com": "조선비즈",
+    "joongang.co.kr": "중앙일보", "donga.com": "동아일보", "yna.co.kr": "연합뉴스", "newsis.com": "뉴시스",
+    "news1.kr": "뉴스1", "edaily.co.kr": "이데일리", "mt.co.kr": "머니투데이", "sedaily.com": "서울경제",
+    "fnnews.com": "파이낸셜뉴스", "asiae.co.kr": "아시아경제", "heraldcorp.com": "헤럴드경제", "etoday.co.kr": "이투데이",
+    "segye.com": "세계일보", "hani.co.kr": "한겨레", "khan.co.kr": "경향신문", "kmib.co.kr": "국민일보",
+    "seoul.co.kr": "서울신문", "newspim.com": "뉴스핌", "ajunews.com": "아주경제", "dt.co.kr": "디지털타임스",
+    "etnews.com": "전자신문", "inews24.com": "아이뉴스24", "ytn.co.kr": "YTN", "kbs.co.kr": "KBS",
+    "imbc.com": "MBC", "sbs.co.kr": "SBS", "foodnews.co.kr": "식품저널", "thinkfood.co.kr": "씽크푸드",
+    "foodbank.co.kr": "식품음료신문", "asiatime.co.kr": "아시아타임즈", "hankooki.com": "한국일보",
+    "nocutnews.co.kr": "노컷뉴스", "ohmynews.com": "오마이뉴스", "sisajournal-e.com": "시사저널e",
+    "bizwatch.co.kr": "비즈워치", "businesspost.co.kr": "비즈니스포스트", "the-pr.co.kr": "더피알",
+    "wikitree.co.kr": "위키트리", "insight.co.kr": "인사이트", "consumernews.co.kr": "소비자가만드는신문",
+    "kwnews.co.kr": "강원일보", "busan.com": "부산일보", "imaeil.com": "매일신문", "news.naver.com": "네이버뉴스",
+}
+
+
+def clean(s):
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+def press_of(url):
+    host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+    host = re.sub(r"^(www|m|mobile|news|biz|v)\.", "", host) if host.count(".") > 1 else host
+    for dom, name in PRESS.items():
+        if host == dom or host.endswith("." + dom):
+            return name
+    return host
+
+
+def norm(title):
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", title)[:24]
+
+
+def search(q, cid, secret):
+    req = urllib.request.Request(API.format(q=urllib.parse.quote(q)),
+                                 headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": secret})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as res:
+            return json.load(res).get("items", [])
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"네이버 API 오류 {e.code} (인증 정보 또는 사용량 확인)") from None
+    except Exception as e:
+        raise RuntimeError(f"네이버 API 접속 실패: {type(e).__name__}") from None
+
+
+def classify(text):
+    tag = next((t for t, rx in TAG_RULES if re.search(rx, text)), "📈 트렌드")
+    fc, cnt = bool(FC.search(text)), bool(CNT.search(text))
+    team = "fc" if fc and not cnt else "cnt" if cnt and not fc else "all"
+    return tag, team
+
+
+def collect(cid, secret, now):
+    since = now - dt.timedelta(days=DAYS)
+    seen_t, seen_u, out = set(), set(), []
+    for q in QUERIES:
+        for it in search(q, cid, secret):
+            title, desc = clean(it.get("title")), clean(it.get("description"))
+            url = it.get("originallink") or it.get("link") or ""
+            try:
+                at = email.utils.parsedate_to_datetime(it.get("pubDate", "")).astimezone(KST)
+            except (TypeError, ValueError):
+                continue
+            text = title + " " + desc
+            if at < since or not MUST.search(text) or NOISE.search(text):
+                continue
+            key = norm(title)
+            if not key or key in seen_t or url in seen_u:
+                continue
+            seen_t.add(key)
+            seen_u.add(url)
+            tag, team = classify(text)
+            out.append({"t": title, "d": desc[:120], "url": url, "src": press_of(url),
+                        "at": at.isoformat(timespec="minutes"), "tag": tag, "team": team, "q": q})
+    out.sort(key=lambda x: x["at"], reverse=True)
+    return out[:KEEP]
+
+
+def main():
+    cid = os.environ.get("NAVER_CLIENT_ID", "").strip()
+    secret = os.environ.get("NAVER_CLIENT_SECRET", "").strip()
+    if not cid or not secret:
+        sys.exit("NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 환경변수가 없습니다. GitHub Secrets 설정을 확인하세요.")
+    now = dt.datetime.now(KST)
+    news = collect(cid, secret, now)
+    if not news:
+        sys.exit("검색된 뉴스가 없습니다. 이전 목록을 유지합니다.")
+    data = coffee.load()
+    data["news"] = news
+    data["newsUpdatedAt"] = now.isoformat(timespec="minutes")
+    data["newsSource"] = "네이버 검색 API (뉴스)"
+    coffee.save(data)
+    counts = {}
+    for n in news:
+        counts[n["tag"]] = counts.get(n["tag"], 0) + 1
+    print(f"뉴스 후보 {len(news)}건 저장 (최근 {DAYS}일): " + ", ".join(f"{k} {v}" for k, v in counts.items()))
+    for n in news[:5]:
+        print(f"  {n['at'][5:16]} [{n['tag']}·{n['team']}] {n['t']} ({n['src']})")
+
+
+if __name__ == "__main__":
+    main()

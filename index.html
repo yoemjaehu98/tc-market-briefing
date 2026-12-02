@@ -353,7 +353,7 @@ nav.tabs a.on{color:var(--accent)}
     <div class="block">
       <div class="sh"><h2>최신 뉴스 후보</h2><span class="badge live">매일 수집</span></div>
       <ul class="news" id="news"></ul>
-      <p class="note">자동 수집 후보입니다. 담당자 검토 후 주간 브리핑에 반영됩니다.</p>
+      <p class="note" id="newsNote">자동 수집 후보입니다. 담당자 검토 후 주간 브리핑에 반영됩니다.</p>
     </div>
   </div>
 </section>
@@ -735,7 +735,13 @@ $("#krwTable tbody").innerHTML = IND.filter(x => x.krw).map(x => {
   const n = x.krw.length, a = x.krw[n-1], b = x.krw[n-2];
   return `<tr><td>${esc(x.name)} (원/kg)${x.sample ? " · 샘플" : ""}</td><td class="r num"><b>${a != null ? fmt(a,0) : "–"}</b></td><td class="r num">${b != null ? fmt(b,0) : "–"}</td><td class="r num">${a != null && b != null ? sgn(pct(b, a)) : "–"}</td></tr>`;
 }).join("");
-$("#news").innerHTML = (LIVE.news || []).map(a => `<li><a href="#market">${esc(a.t)}</a><div class="m">${esc(a.s)} · ${esc(a.time)} 수집</div></li>`).join("");
+const newsTime = a => { if (!a.at) return a.time || ""; const [d, t] = String(a.at).slice(0, 16).split("T"); return md(d) + " " + t; };
+$("#news").innerHTML = (LIVE.news || []).slice(0, 12).map(a => { const u = safeUrl(a.url);
+  const team = a.team === "fc" ? " · FC" : a.team === "cnt" ? " · CNT" : "";
+  return `<li><div class="m" style="margin:0 0 3px">${esc(a.tag || "")}${team}</div>
+    ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.t)}</a>` : `<span style="font-size:16px;font-weight:700">${esc(a.t)}</span>`}
+    <div class="m">${esc(a.src || a.s || "")} · ${esc(newsTime(a))}</div></li>`; }).join("") || `<li class="note">아직 수집된 뉴스가 없습니다.</li>`;
+if (LIVE.newsUpdatedAt) $("#newsNote").textContent = `${LIVE.newsSource || "뉴스 검색"}으로 매일 모은 후보입니다 (${stamp(LIVE.newsUpdatedAt)}). 담당자 검토 후 주간 브리핑에 반영됩니다.`;
 
 /* 점주용 화면 */
 let oId = "kc", oPer = 4;
