@@ -112,6 +112,20 @@ def check(I):
     need(n >= 1, "팀 브리핑 기사가 하나도 없습니다.")
 
     need(not PRICE.search(I["pick"].get("link", "")), "시즌 픽 '제안 방법'에 가격·단가가 있습니다.")
+    for where, im in (("대표 사진", I.get("cover")), ("시즌 픽 사진", I["pick"].get("img"))):
+        if not im:
+            continue
+        src = im.get("src", "")
+        need(bool(re.fullmatch(r"images/[\w.\-/]+", src)) and os.path.exists(os.path.join(ROOT, src)),
+             f"{where} 파일이 없습니다: {src} (images/ 폴더에 넣어 주세요)")
+        need((im.get("credit") or "").strip(), f"{where}에 출처(credit)가 없습니다. 예: 사진 Unsplash · 작가명")
+        if not im.get("alt"):
+            warns.append(f"{where}에 설명(alt)이 없습니다.")
+    viz = I["bignum"].get("viz")
+    if viz:
+        need(isinstance(viz.get("items"), list) and len(viz["items"]) >= 2
+             and all(isinstance(r, list) and len(r) == 2 and isinstance(r[1], (int, float)) for r in viz["items"]),
+             "숫자 하나 그래프(viz.items)는 [이름, 숫자] 2개 이상이어야 합니다.")
     need((I["bignum"].get("src") or "").strip(), "숫자 하나에 출처가 없습니다.")
 
     for f in I["forecast"]:
@@ -188,7 +202,7 @@ def build(key, draft=False):
     write_js(os.path.join(ROOT, "data", "issue.js"), "window.ISSUE_DATA = {json};", dict(I, draft=True) if draft else I)
     # 지난 호 목록
     arch = {"current": key, "issues": [{"vol": x["vol"], "label": x.get("label"), "date": x["date"],
-                                         "headline": x["headline"], "keywords": x.get("keywords", []),
+                                         "headline": x["headline"], "keywords": x.get("keywords", []), "cover": (x.get("cover") or {}).get("src"),
                                          "text": search_text(x)}
                                         for x in sorted(issues, key=lambda x: -int(x["vol"]))]}
     with open(os.path.join(ROOT, "data", "archive.json"), "w", encoding="utf-8", newline="\n") as f:

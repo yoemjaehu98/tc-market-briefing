@@ -150,6 +150,41 @@ main{padding-bottom:120px}
 .pick dt{font-size:13px;font-weight:800;color:var(--accent);margin-top:10px}
 .pick dd{font-size:15px;line-height:1.6}
 
+/* ---------- 사진 ---------- */
+.photo{margin:14px 0 0}
+.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);background:var(--accent-soft)}
+.photo figcaption{font-size:12px;color:var(--sub);margin-top:5px;line-height:1.5}
+.pick .photo{margin:0 0 12px}
+.pick .photo img{aspect-ratio:4/3}
+
+/* ---------- 인포그래픽 (원가 신호 색 쓰지 않음: 갈색 계열만) ---------- */
+.spark{height:34px;margin-top:8px}
+.spark svg{width:100%;height:100%;display:block;overflow:visible}
+.sig.open .spark{display:none}
+.decomp{display:grid;gap:16px}
+@media(min-width:900px){.decomp{grid-template-columns:1fr 1fr;column-gap:32px}.decomp .legend-note{grid-column:1/-1}}
+.decomp h3{font-size:15px;font-weight:800}
+.decomp h3 small{font-size:12px;color:var(--sub);font-weight:600;margin-left:6px}
+.dbar{display:grid;grid-template-columns:4.2em minmax(0,1fr) 4.6em;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.dbar .tr{position:relative;height:14px;background:var(--paper);border-radius:3px}
+.dbar .tr::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--rule)}
+.dbar .tr i{position:absolute;top:0;bottom:0;border-radius:3px}
+.dbar .v{text-align:right;font-weight:700}
+.dbar.tot{font-weight:800}
+.legend-note{font-size:13px;color:var(--sub);line-height:1.6}
+.cmp{margin:18px auto 0;max-width:420px;text-align:left}
+.cmp .row{display:grid;grid-template-columns:3.6em minmax(0,1fr) 5.6em;gap:8px;align-items:center;font-size:13px;margin-top:6px}
+.cmp .bar{height:22px;border-radius:3px;background:var(--accent-soft);position:relative}
+.cmp .bar i{position:absolute;inset:0 auto 0 0;border-radius:3px;background:#B98A63}
+.cmp .row:last-child .bar i{background:var(--accent)}
+.cmp .row b{text-align:right;font-size:13px}
+.score{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.score .big{font-size:28px;font-weight:850;color:var(--accent);letter-spacing:-.04em}
+.score .sq{display:flex;gap:5px}
+.score .sq i{width:16px;height:16px;border-radius:3px;border:2px solid var(--accent)}
+.score .sq i.hit{background:var(--accent)}
+.score .t{font-size:13px;color:var(--sub)}
+
 /* ---------- 표 ---------- */
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{font-size:13px;color:var(--sub);font-weight:700;text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}
@@ -189,6 +224,8 @@ td.r,th.r{text-align:right}
 /* ---------- 지난 호 ---------- */
 .search{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);color:var(--ink)}
 .issue{display:block;text-decoration:none;padding:16px 0;border-bottom:1px solid var(--line)}
+.issue.has-img{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:start}
+.issue .th{width:84px;height:84px;object-fit:cover;border-radius:var(--radius);background:var(--accent-soft)}
 .issue .v{font-size:13px;font-weight:700;color:var(--accent)}
 .issue h3{font-size:17px;font-weight:800;line-height:1.4;margin-top:2px}
 .issue .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -284,6 +321,7 @@ nav.tabs a.on{color:var(--accent)}
     <div>
       <h2 class="headline" id="headline"></h2>
       <ul class="three" id="three"></ul>
+      <figure class="photo" id="cover" hidden></figure>
     </div>
   </div>
 
@@ -292,6 +330,11 @@ nav.tabs a.on{color:var(--accent)}
       <div class="sh"><h2>원가 신호등</h2><span class="badge live" id="liveStamp"></span></div>
       <div class="signals" id="signals"></div>
       <div class="updated">금요일 종가 기준 · <button class="term" data-tip="가장 가까운 만기의 선물 가격입니다. 시세 기사에서 말하는 '국제 원두 가격'은 대개 이 값입니다.">근월물</button> · 카드를 누르면 차트와 변동 이유가 열립니다</div>
+    </div>
+
+    <div class="block full" id="decompBlock" hidden>
+      <div class="sh"><h2>원화 원가, 무엇이 움직였나</h2><span class="badge live">자동</span></div>
+      <div class="card decomp" id="decomp"></div>
     </div>
 
     <div class="block">
@@ -316,6 +359,7 @@ nav.tabs a.on{color:var(--accent)}
 
     <div class="block">
       <div class="sh"><h2>지난주 체크</h2><span class="badge">자동</span></div>
+      <div class="score" id="score"></div>
       <table class="stack" id="check"><thead><tr><th>지난주 예고</th><th>실제 결과</th><th>판정</th></tr></thead><tbody></tbody></table>
     </div>
 
@@ -451,6 +495,20 @@ const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? String(u) : "";
 
 /* ========================================================= 주간 콘텐츠 그리기 */
 let SHOWN = CUR;
+/* 사진: images/ 폴더 안의 파일만 */
+const okImg = src => /^images\/[\w.\-\/]+$/.test(String(src || ""));
+function photo(o){
+  if (!o || !okImg(o.src)) return "";
+  return `<img src="${esc(o.src)}" alt="${esc(o.alt || "")}" loading="lazy">` + (o.credit ? `<figcaption>${esc(o.credit)}</figcaption>` : "");
+}
+/* 숫자 하나: 비교 막대 (viz: {items:[[이름, 값], ...], unit, d}) */
+function cmpBars(v){
+  if (!v || !Array.isArray(v.items) || v.items.length < 2) return "";
+  const mx = Math.max(...v.items.map(r => +r[1] || 0)); if (!mx) return "";
+  return `<div class="cmp">` + v.items.map(([k, n]) => `<div class="row"><span>${esc(k)}</span>
+    <div class="bar"><i style="width:${(Math.max(0, +n) / mx * 100).toFixed(1)}%"></i></div><b class="num">${fmt(n, v.d || 0)}${esc(v.unit || "")}</b></div>`).join("") + `</div>`;
+}
+
 function renderIssue(I, past){
   SHOWN = I;
   $("#issueLine").innerHTML = `<span>${esc(volLabel(I))}</span><span class="sep">|</span><span>${esc(longDate(I.date))} 발행</span><span class="sep">|</span><span>읽는 시간 ${esc(I.readMin || 3)}분</span>`;
@@ -463,6 +521,7 @@ function renderIssue(I, past){
   $("#gauge").innerHTML = ["하락 압력","보합","상승 압력"].map((t,i) => `<div class="${i===I.verdict.level?"on":""}">${t}</div>`).join("");
   $("#vReason").textContent = I.verdict.reason;
   $("#headline").textContent = I.headline;
+  const cv = photo(I.cover); $("#cover").hidden = !cv; $("#cover").innerHTML = cv;
   $("#three").innerHTML = I.three.map(([k,t]) => `<li><span>${esc(k)}</span>${esc(t)}</li>`).join("");
 
   $("#talks").innerHTML = I.talks.map((t,i) => `<div class="card talk">
@@ -481,12 +540,17 @@ function renderIssue(I, past){
   $("#briefs").innerHTML = block("fc", "FC 브리핑 · 프랜차이즈") + block("cnt", "CNT 브리핑 · 개인 카페");
 
   const bn = I.bignum;
-  $("#bignum").innerHTML = `<div class="n num">${esc(bn.n)}</div><div class="c">${esc(bn.c)}</div><div class="d">${esc(bn.d)}</div><div class="note">출처 ${esc(bn.src)}</div>`;
+  $("#bignum").innerHTML = `<div class="n num">${esc(bn.n)}</div><div class="c">${esc(bn.c)}</div><div class="d">${esc(bn.d)}</div>${cmpBars(bn.viz)}<div class="note">출처 ${esc(bn.src)}</div>`;
   const pk = I.pick;
-  $("#pick").innerHTML = `<div class="note" style="margin:0">이번 주 트렌드 메뉴</div><h3>${esc(pk.menu)}</h3>
+  const pimg = photo(pk.img);
+  $("#pick").innerHTML = (pimg ? `<figure class="photo">${pimg}</figure>` : "") + `<div class="note" style="margin:0">이번 주 트렌드 메뉴</div><h3>${esc(pk.menu)}</h3>
     <dl><dt>왜 지금</dt><dd>${esc(pk.why)}</dd><dt>제안 방법</dt><dd>${esc(pk.link)}</dd>${pk.point ? `<dt>영업 포인트</dt><dd>${esc(pk.point)}</dd>` : ""}</dl>`;
 
   const check = I.check || [];
+  const graded = check.filter(r => r.result === "예고대로" || r.result === "빗나감"), hits = graded.filter(r => r.result === "예고대로").length;
+  $("#score").innerHTML = graded.length ? `<span class="big num">${hits}/${graded.length}</span>
+    <span class="sq">${graded.map(r => `<i class="${r.result === "예고대로" ? "hit" : ""}" title="${esc(r.result)}"></i>`).join("")}</span>
+    <span class="t">지난주 예고 적중</span>` : "";
   $("#check tbody").innerHTML = check.length
     ? check.map(r => `<tr><td data-l="지난주 예고">${esc(r.forecast)}</td><td data-l="실제 결과">${esc(r.actual)}</td><td data-l="판정" class="verdict-cell">${esc(r.result)}</td></tr>`).join("")
     : `<tr><td colspan="3" class="note">지난주 예고가 없어 이번 호부터 채점합니다.</td></tr>`;
@@ -533,9 +597,10 @@ function renderArchive(){
   const list = ARCHIVE.filter(a => !q || (a.headline + " " + (a.keywords || []).join(" ") + " " + volLabel(a) + " " + (a.text || "")).toLowerCase().includes(q));
   $("#archCount").textContent = `총 ${ARCHIVE.length}호`;
   $("#archive").innerHTML = list.length ? list.map(a => { const cur = CUR && a.vol === CUR.vol;
-    return `<a class="issue" href="#${cur ? "home" : volKey(a)}">
+    const th = okImg(a.cover) ? `<img class="th" src="${esc(a.cover)}" alt="" loading="lazy">` : "";
+    return `<a class="issue${th ? " has-img" : ""}" href="#${cur ? "home" : volKey(a)}"><div>
       <div class="v">${esc(volLabel(a))} · ${esc(a.date.replaceAll("-", "."))}${cur ? " · 이번 호" : ""}</div><h3>${esc(a.headline)}</h3>
-      <div class="kw">${(a.keywords || []).map(k => `<span>${esc(k)}</span>`).join("")}</div></a>`; }).join("")
+      <div class="kw">${(a.keywords || []).map(k => `<span>${esc(k)}</span>`).join("")}</div></div>${th}</a>`; }).join("")
     : `<div class="empty">${q ? `'${esc(q)}'에 해당하는 호가 없습니다.` : "아직 발행된 호가 없습니다."}</div>`;
 }
 $("#q").addEventListener("input", renderArchive);
@@ -681,6 +746,35 @@ function drawChart(fig){
 const ro = new ResizeObserver(es => es.forEach(e => drawChart(e.target)));
 function chart(fig, pts, d, color){ charts.set(fig, {pts, d, color: color || "var(--accent)"}); ro.observe(fig); drawChart(fig); }
 
+/* 미니 차트: 칸 너비에 맞춰 늘어나는 선 (값 표시 없음, 점선 = 기간 첫 값) */
+function spark(pts){
+  if (pts.length < 2) return "";
+  const v = pts.map(p => p.v), mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
+  const P = pts.map((p, i) => [(i / (pts.length - 1) * 100).toFixed(2), (30 - (p.v - mn) / r * 26 - 2).toFixed(2)]);
+  const last = P[P.length - 1];
+  return `<svg viewBox="0 0 100 30" preserveAspectRatio="none">
+    <line x1="0" x2="100" y1="${P[0][1]}" y2="${P[0][1]}" stroke="var(--line)" stroke-dasharray="2 3" vector-effect="non-scaling-stroke"/>
+    <polyline points="${P.map(q => q.join(",")).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+
+/* 원화 원가 분해: 원화 환산가 변동 = 선물 시세 변동 × 환율 변동 */
+function renderDecomp(){
+  const rows = IND.filter(x => x.krw && x.krw.length >= 2).map(x => {
+    const n = x.w.length, a = x.krw[n-2], b = x.krw[n-1];
+    if (a == null || b == null) return null;
+    const tot = pct(a, b), px = pct(x.w[n-2], x.w[n-1]), fx = ((1 + tot / 100) / (1 + px / 100) - 1) * 100;
+    return { x, tot, px, fx, n };
+  }).filter(Boolean);
+  if (!rows.length) return;
+  const mx = Math.max(1, ...rows.flatMap(r => [r.tot, r.px, r.fx].map(Math.abs)));
+  const bar = (label, p, color, cls) => { const w = Math.abs(p) / mx * 50;
+    return `<div class="dbar ${cls || ""}"><span>${label}</span><div class="tr"><i style="left:${(p >= 0 ? 50 : 50 - w).toFixed(1)}%;width:${w.toFixed(1)}%;background:${color}"></i></div><span class="v num">${sgn(p)}</span></div>`; };
+  $("#decomp").innerHTML = rows.map(r => `<div><h3>${esc(r.x.name)} 원화 원가<small>${esc(md(r.x.dates[r.n-2]))} → ${esc(md(r.x.dates[r.n-1]))} · 원/kg 기준</small></h3>
+      ${bar("선물 시세", r.px, "var(--accent)")}${bar("환율", r.fx, "#B98A63")}${bar("합계", r.tot, "var(--deep)", "tot")}</div>`).join("")
+    + `<p class="legend-note">수입 원두 원가는 국제 선물 시세와 환율이 함께 움직인 결과입니다. 막대가 오른쪽이면 원가를 올린 요인, 왼쪽이면 내린 요인입니다.${rows.some(r => r.x.roll) ? " 월물 교체 주는 참고용입니다." : ""}</p>`;
+  $("#decompBlock").hidden = false;
+}
+
 /* 신호등 카드 */
 $("#signals").innerHTML = IND.map(x => {
   const j = judge(x), n = x.w.length;
@@ -693,6 +787,7 @@ $("#signals").innerHTML = IND.map(x => {
     <div class="price num">${fmt(x.w[n-1], x.d)}</div>
     <div class="chg num">${esc(md(x.dates[n-1]))} 종가 · 전주 대비 ${sgn(j.p)}</div>
     ${notes(x)}
+    <div class="spark" aria-hidden="true">${spark(slice(x, cardWeeks(x)))}</div>
     <div class="krw">${sub}</div>
     <div class="open-hint">${cardWeeks(x)}주 차트 열기</div>
     <div class="more"><div class="fig"><svg></svg></div>
@@ -705,6 +800,8 @@ $$(".sig").forEach(el => {
   chart(el.querySelector(".fig"), slice(x, cardWeeks(x)), x.d);
   el.addEventListener("click", () => { el.classList.toggle("open"); el.setAttribute("aria-expanded", el.classList.contains("open")); });
 });
+
+renderDecomp();
 
 /* 시세 탭 */
 $("#mkList").innerHTML = IND.map(x => {
