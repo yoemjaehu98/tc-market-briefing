@@ -21,7 +21,10 @@
         "훼마"
       ],
       "daily": true,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "이알코퍼레이션"
+      ]
     },
     {
       "name": "신세계푸드",
@@ -41,7 +44,11 @@
         "르쎄떼 카페솔루션"
       ],
       "daily": true,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "신세계푸드",
+        "르쎄떼"
+      ]
     },
     {
       "name": "SPC삼립",
@@ -56,7 +63,10 @@
         "SPC삼립 원두"
       ],
       "daily": true,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "SPC삼립"
+      ]
     },
     {
       "name": "카페비책",
@@ -70,7 +80,10 @@
         "카페비책"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "카페비책"
+      ]
     },
     {
       "name": "쟈뎅",
@@ -85,7 +98,10 @@
         "쟈뎅 B2B"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "쟈뎅"
+      ]
     },
     {
       "name": "한국맥널티",
@@ -100,7 +116,10 @@
         "맥널티"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "한국맥널티"
+      ]
     },
     {
       "name": "퀘스트빈",
@@ -114,7 +133,10 @@
         "퀘스트빈"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "퀘스트빈"
+      ]
     },
     {
       "name": "모모스커피",
@@ -128,7 +150,10 @@
         "모모스커피"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "모모스커피"
+      ]
     },
     {
       "name": "오멜라스커피",
@@ -142,7 +167,10 @@
         "오멜라스커피"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "오멜라스커피"
+      ]
     },
     {
       "name": "원두데일리",
@@ -156,7 +184,10 @@
         "원두데일리"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "원두데일리"
+      ]
     },
     {
       "name": "흥국에프엔비",
@@ -176,7 +207,11 @@
         "흥국에프엔비 기계"
       ],
       "daily": true,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "흥국에프엔비",
+        "맘스"
+      ]
     },
     {
       "name": "휴럼",
@@ -194,7 +229,11 @@
         "아임요 시럽"
       ],
       "daily": true,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "휴럼",
+        "아임요"
+      ]
     },
     {
       "name": "세미 베버시티",
@@ -209,7 +248,10 @@
         "베버시티"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "세미 베버시티"
+      ]
     },
     {
       "name": "까로망",
@@ -225,7 +267,10 @@
         "까로망 시럽"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "까로망"
+      ]
     },
     {
       "name": "스위트컵",
@@ -239,7 +284,10 @@
         "스위트컵 파우더"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "스위트컵"
+      ]
     },
     {
       "name": "타코",
@@ -254,7 +302,10 @@
         "타코 파우더"
       ],
       "daily": false,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "타코"
+      ]
     },
     {
       "name": "포모나",
@@ -268,7 +319,10 @@
         "포모나 스무디"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "포모나"
+      ]
     },
     {
       "name": "청솔FNB",
@@ -284,7 +338,10 @@
         "청솔 원액"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "청솔FNB"
+      ]
     },
     {
       "name": "서울우유 등 유업체",
@@ -301,7 +358,10 @@
         "유업체 음료 베이스"
       ],
       "daily": false,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "서울우유 등 유업체"
+      ]
     },
     {
       "name": "1883",
@@ -317,7 +377,11 @@
         "메종 루틴"
       ],
       "daily": true,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "1883",
+        "동서식품 유통"
+      ]
     },
     {
       "name": "모닌",
@@ -331,7 +395,10 @@
         "모닌 시럽"
       ],
       "daily": true,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "모닌"
+      ]
     },
     {
       "name": "기라델리",
@@ -345,7 +412,10 @@
         "기라델리 소스"
       ],
       "daily": false,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "기라델리"
+      ]
     },
     {
       "name": "오뚜기",
@@ -359,7 +429,10 @@
         "오뚜기 시럽 슬러시"
       ],
       "daily": false,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "오뚜기"
+      ]
     },
     {
       "name": "서울팩토리",
@@ -373,7 +446,10 @@
         "서울팩토리 흑당"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "서울팩토리"
+      ]
     },
     {
       "name": "몽크슈",
@@ -387,7 +463,10 @@
         "몽크슈 시럽"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "몽크슈"
+      ]
     },
     {
       "name": "라마르조꼬 코리아",
@@ -402,7 +481,10 @@
         "라마르조꼬"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "라마르조꼬 코리아"
+      ]
     },
     {
       "name": "두리",
@@ -418,7 +500,11 @@
         "두리"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "두리",
+        "WMF 파트너"
+      ]
     },
     {
       "name": "코리아알레소",
@@ -432,7 +518,10 @@
         "코리아알레소"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "코리아알레소"
+      ]
     },
     {
       "name": "다인그룹",
@@ -446,7 +535,10 @@
         "다인그룹 카페"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "다인그룹"
+      ]
     },
     {
       "name": "네스프레소 프로페셔널",
@@ -460,7 +552,10 @@
         "네스프레소 프로페셔널 렌탈"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "네스프레소 프로페셔널"
+      ]
     },
     {
       "name": "한성쇼케이스",
@@ -474,7 +569,10 @@
         "한성쇼케이스"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "한성쇼케이스"
+      ]
     },
     {
       "name": "크럼",
@@ -491,7 +589,11 @@
         "크럼 쇼핑몰"
       ],
       "daily": true,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "크럼",
+        "SPC삼립"
+      ]
     },
     {
       "name": "메가커피몰",
@@ -507,7 +609,11 @@
         "비앤씨인터내셔널"
       ],
       "daily": true,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "메가커피몰",
+        "비앤씨인터내셔널"
+      ]
     },
     {
       "name": "빅커피",
@@ -523,7 +629,11 @@
         "세이지그린"
       ],
       "daily": true,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "빅커피",
+        "세이지그린"
+      ]
     },
     {
       "name": "마켓로스팅",
@@ -537,7 +647,10 @@
         "마켓로스팅"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "마켓로스팅"
+      ]
     },
     {
       "name": "식봄",
@@ -552,7 +665,11 @@
         "식봄 카페"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "식봄",
+        "마켓보로"
+      ]
     },
     {
       "name": "커피닷컴",
@@ -567,7 +684,11 @@
         "커피닷컴"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "커피닷컴",
+        "나이스코리아"
+      ]
     },
     {
       "name": "커피25",
@@ -581,7 +702,10 @@
         "커피25"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "커피25"
+      ]
     },
     {
       "name": "쿠팡",
@@ -597,7 +721,11 @@
         "쿠팡비즈 카페"
       ],
       "daily": false,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "쿠팡",
+        "카페 재료 테마관"
+      ]
     },
     {
       "name": "CJ프레시웨이",
@@ -611,7 +739,10 @@
         "CJ프레시웨이 카페"
       ],
       "daily": false,
-      "strict": true
+      "strict": true,
+      "corp": [
+        "CJ프레시웨이"
+      ]
     },
     {
       "name": "푸드레인",
@@ -625,7 +756,10 @@
         "푸드레인 카페"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "푸드레인"
+      ]
     },
     {
       "name": "베이킹유통",
@@ -639,7 +773,10 @@
         "베이킹유통"
       ],
       "daily": false,
-      "strict": false
+      "strict": false,
+      "corp": [
+        "베이킹유통"
+      ]
     }
   ]
 }

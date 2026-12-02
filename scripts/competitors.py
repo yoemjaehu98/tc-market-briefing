@@ -131,7 +131,8 @@ def build():
                 daily = sum(1 for x in f["rows"] if not x["group"] and x["status"] == "확인됨" and x["rank"] < r["rank"]) < DAILY_TOP
                 base = re.sub(r"\s*\(.*?\)", "", r["name"]).strip()
                 track.append({"name": SAME.get(base, base), "field": f["short"], "strict": base in STRICT,
-                              "aliases": aliases(r), "queries": r["keywords"], "daily": daily})
+                              "aliases": aliases(r), "queries": r["keywords"], "daily": daily,
+                              "corp": [base] + [x.strip() for x in re.findall(r"\((.*?)\)", r["name"])]})
         page["fields"].append({"name": f["name"], "short": f["short"], "items": items})
 
     # 같은 회사가 여러 분야에 있으면 로봇은 한 번만 (매일 추적이 하나라도 있으면 매일)
@@ -143,6 +144,7 @@ def build():
         m["aliases"] = sorted(set(m["aliases"]) | set(t["aliases"]), key=len, reverse=True)
         m["queries"] = list(dict.fromkeys(m["queries"] + t["queries"]))
         m["daily"] = m["daily"] or t["daily"]
+        m["corp"] = list(dict.fromkeys(m.get("corp", []) + t["corp"]))  # 공시 검색용 법인명 후보 (운영사 포함)
     robot = {"showNames": show, "track": list(merged.values()) if show else []}
 
     # 회사별 카드 (실명 모드): 여러 분야에 나오는 회사는 하나로 합치고, 인사이트를 붙임

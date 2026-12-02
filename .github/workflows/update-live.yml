@@ -1,7 +1,7 @@
 # 시세 자동 수집 로봇 예약표
 # - 매일 한국 시간 오전 8시 무렵 실행 (GitHub 사정으로 10~30분 늦어질 수 있음)
 # - Actions 탭에서 "Run workflow" 버튼으로 바로 실행할 수도 있음
-# - 인증키는 Settings > Secrets 의 ECOS_API_KEY 에서만 읽음
+# - 인증키는 Settings > Secrets (ECOS_API_KEY, NAVER_*, DART_API_KEY) 에서만 읽음
 name: 시세 자동 수집
 
 on:
@@ -37,6 +37,12 @@ jobs:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
         run: python scripts/news.py || echo "::warning::뉴스 후보 수집 실패 - 이전 목록 유지"
+
+      # 경쟁사 공시 (금융감독원 OpenDART). 실패해도 다른 데이터는 저장
+      - name: 경쟁사 공시 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python scripts/dart.py || echo "::warning::공시 수집 실패 - 이전 목록 유지"
 
       - name: 바뀐 데이터 저장
         run: |

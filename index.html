@@ -183,6 +183,11 @@ main{padding-bottom:120px}
 .rc li .m{font-size:12px;color:var(--sub);margin-top:2px}
 .rc .pt{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.5}
 .rc .more-btn{min-height:34px;font-size:13px;margin-top:6px}
+.rc .df{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px}
+.rc .df b{display:block;font-size:12px;color:var(--accent);margin-bottom:2px}
+.rc .df a{display:block;padding:3px 0;text-decoration:none;color:var(--ink)}
+.rc .df .k{display:inline-block;font-size:11px;font-weight:800;padding:0 5px;margin-right:6px;border:1px solid var(--line);border-radius:3px;color:var(--sub)}
+.rc .df .k.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .rquiet{font-size:13px;color:var(--sub);line-height:1.6;margin-top:12px}
 .rlist{list-style:none}
 .rlist li{display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}
@@ -713,13 +718,14 @@ else { $("#headline").textContent = "아직 발행된 호가 없습니다."; set
 /* ========================================================= 경쟁사별 최근 동향 (목록: competitors.js · 기사: 로봇 · 인사이트: insights.json) */
 const COMP = window.COMP_DATA || null;
 const RN = (window.LIVE_DATA && window.LIVE_DATA.rivalNews) || {};
+const DF = (window.LIVE_DATA && window.LIVE_DATA.dartFilings) || {};
 if (COMP && COMP.showNames && (COMP.companies || []).length) {
   let rf = "all";
   const shorts = (COMP.fields || []).map(f => f.short);
   const latest = c => ((RN[c.name] || [])[0] || {}).at || "";
-  const active = c => (RN[c.name] || []).length || c.insight;
+  const active = c => (RN[c.name] || []).length || c.insight || (DF[c.name] || []).some(f => f.kind === "주요");
   $("#rmap").hidden = false;
-  $("#rNote").textContent = "기사는 매일 오전 8시 자동 수집(분야별 상위 3개사 매일, 나머지 월요일)이며 확인 전 기사입니다. 인사이트는 원문을 확인해 작성합니다.";
+  $("#rNote").textContent = "기사는 매일 오전 8시 자동 수집(분야별 상위 3개사 매일, 나머지 월요일)이며 확인 전 기사입니다. 공시는 금융감독원 전자공시(DART) 최근 90일입니다. 인사이트는 원문을 확인해 작성합니다.";
   const at = window.LIVE_DATA && window.LIVE_DATA.rivalNewsAt;
   if (at) { const t = new Date(at), k = new Date(t.getTime() + 9 * 3600e3); if (!isNaN(t)) $("#rStamp").textContent = `${k.getUTCMonth()+1}/${k.getUTCDate()} ${k.toISOString().slice(11,16)} 수집`; }
   const drawR = () => {
@@ -736,6 +742,7 @@ if (COMP && COMP.showNames && (COMP.companies || []).length) {
         ${ns.length ? `<ul>${ns.map((x, i) => { const u = safeUrl(x.url);
           return `<li class="${i >= 3 ? "hide" : ""}">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}<div class="m">${esc(md(x.at.slice(0, 10)))} · ${esc(x.src)}</div></li>`; }).join("")}</ul>` : ""}
         ${ns.length > 3 ? `<button class="more-btn rmore">기사 ${ns.length - 3}건 더 <span class="chev">▾</span></button>` : ""}
+        ${(DF[c.name] || []).length ? `<div class="df"><b>공시</b>${DF[c.name].slice(0, 3).map(f => `<a href="${esc(safeUrl(f.url))}" target="_blank" rel="noopener"><span class="k ${f.kind === "주요" ? "on" : ""}">${esc(f.kind)}</span>${esc(md(f.at))} ${esc(f.t)}</a>`).join("")}</div>` : ""}
         <div class="pt">경쟁 포인트 · ${esc(c.points.join(" / "))}</div></div>`; }).join("") || `<p class="rnone">이 분야는 최근 30일 새 소식이 없습니다.</p>`;
     $("#rQuiet").textContent = off.length ? `최근 30일 새 소식 없음 (${off.length}곳): ${off.map(c => c.name).join(", ")}` : "";
   };
