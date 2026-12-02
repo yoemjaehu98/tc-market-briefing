@@ -1,5 +1,5 @@
 """
-TC 마켓 브리핑 - 뉴스 후보 수집 로봇 (네이버 검색 API · 뉴스)
+TC 마켓 브리핑 - 뉴스 후보 수집 로봇 (NAVER API HUB 검색 API · 뉴스)
 
 하는 일
   1) 커피 원가·업계 키워드로 최근 7일 뉴스를 검색합니다.
@@ -7,6 +7,7 @@ TC 마켓 브리핑 - 뉴스 후보 수집 로봇 (네이버 검색 API · 뉴�
   3) data/live.json 의 news 부분만 고쳐 씁니다. (주간 브리핑 초안을 쓸 때 고르는 '후보' 목록)
 
 인증 정보는 코드에 쓰지 않습니다. 환경변수 NAVER_CLIENT_ID, NAVER_CLIENT_SECRET 으로만 받습니다.
+(네이버 클라우드 콘솔 > NAVER API HUB > Application > 인증 정보 에서 발급)
 제목·요약·링크만 저장하고, 기사 본문은 가져오지 않습니다.
 """
 import datetime as dt
@@ -24,7 +25,7 @@ import coffee  # 파일 읽기·저장 공용
 KST = dt.timezone(dt.timedelta(hours=9))
 DAYS = 7
 KEEP = 40
-API = "https://openapi.naver.com/v1/search/news.json?query={q}&display=40&sort=date"
+API = "https://naverapihub.apigw.ntruss.com/search/v1/news?query={q}&display=50&start=1&sort=date&format=json"
 
 QUERIES = [
     "원두 가격", "커피 원두값", "아라비카 커피", "로부스타 커피", "커피 생두",
@@ -80,12 +81,12 @@ def norm(title):
 
 def search(q, cid, secret):
     req = urllib.request.Request(API.format(q=urllib.parse.quote(q)),
-                                 headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": secret})
+                                 headers={"X-NCP-APIGW-API-KEY-ID": cid, "X-NCP-APIGW-API-KEY": secret})
     try:
         with urllib.request.urlopen(req, timeout=20) as res:
             return json.load(res).get("items", [])
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"네이버 API 오류 {e.code} (인증 정보 또는 사용량 확인)") from None
+        raise RuntimeError(f"네이버 API 오류 {e.code} (401=인증 정보 확인, 429=하루 한도 초과)") from None
     except Exception as e:
         raise RuntimeError(f"네이버 API 접속 실패: {type(e).__name__}") from None
 
@@ -135,7 +136,7 @@ def main():
     data = coffee.load()
     data["news"] = news
     data["newsUpdatedAt"] = now.isoformat(timespec="minutes")
-    data["newsSource"] = "네이버 검색 API (뉴스)"
+    data["newsSource"] = "네이버 뉴스 검색"
     coffee.save(data)
     counts = {}
     for n in news:
