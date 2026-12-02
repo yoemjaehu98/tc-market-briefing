@@ -138,6 +138,44 @@ main{padding-bottom:120px}
 .brief .mean{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:10px;font-size:15px;font-weight:700;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
 .brief .mean span{color:var(--accent);white-space:nowrap}
 .brief .src{font-size:13px;color:var(--sub);margin-top:8px}
+
+/* ---------- 펼치기 (영업 토크·브리핑·기사) ---------- */
+.more-btn{display:flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;padding:0 14px;border:1px solid rgba(107,62,38,.35);border-radius:999px;background:var(--paper);font:inherit;font-size:14px;font-weight:700;color:var(--accent)}
+.chev{display:inline-block;transition:transform .2s}
+.open > .more-btn .chev,.open > .brief-hd .chev,.open > .nhd .chev{transform:rotate(180deg)}
+.xmore{display:none}
+.open > .xmore{display:block}
+@media(prefers-reduced-motion:no-preference){.open > .xmore{animation:fade .25s ease}}
+.fq{margin-top:12px;padding:12px 14px;background:var(--paper);border-radius:var(--radius)}
+.fq .q{font-size:14px;color:var(--sub);font-weight:600}
+.fq .a{font-size:15px;font-weight:700;line-height:1.6;margin-top:4px}
+.avoid{margin-top:10px;font-size:14px;line-height:1.6;padding:10px 14px;border:1px dashed rgba(107,62,38,.45);border-radius:var(--radius)}
+.avoid b{color:var(--accent);margin-right:6px}
+.brief-hd{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.brief-hd .hint{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--accent);margin-top:8px}
+.brief .xmore p{margin-top:10px}
+.brief .facts{margin:8px 0 0 18px;font-size:14px;line-height:1.7}
+.brief .use{margin-top:10px;font-size:14px;line-height:1.6;padding:10px 12px;background:var(--accent-soft);border-radius:var(--radius)}
+.brief .use b{display:block;color:var(--accent);font-size:13px;margin-bottom:2px}
+.to-news{display:flex;justify-content:center;margin-top:14px}
+
+/* ---------- 최신 기사 ---------- */
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:38px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font:inherit;font-size:14px;font-weight:700;color:var(--sub)}
+.chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips button small{font-weight:600;opacity:.75;margin-left:3px}
+.ntools{display:grid;gap:10px;margin:12px 0 4px}
+.ntools .seg{justify-self:start}
+.nday{font-size:14px;font-weight:800;margin-top:20px;padding-bottom:6px;border-bottom:2px solid var(--rule)}
+.nitem{border-bottom:1px solid var(--line)}
+.nhd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;width:100%;text-align:left;background:none;border:0;padding:12px 0;font:inherit;color:inherit;cursor:pointer}
+.nhd .t{font-size:16px;font-weight:700;line-height:1.45}
+.nhd .m{font-size:13px;color:var(--sub);margin-top:4px}
+.nhd .chev{color:var(--accent);margin-top:3px}
+.nitem .xmore{padding:0 0 14px}
+.nitem .xmore p{font-size:14px;color:var(--sub);line-height:1.65}
+.nitem .xmore a{display:inline-block;margin-top:8px;font-size:14px;font-weight:700}
 .team-block + .team-block{margin-top:18px}
 
 /* ---------- 숫자 하나 / 시즌 픽 ---------- */
@@ -216,9 +254,6 @@ td.r,th.r{text-align:right}
 .mk + .mk{margin-top:14px}
 .mk .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .mk .px{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.2;margin-top:2px}
-.news li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line)}
-.news a{font-size:16px;font-weight:700;text-decoration:none;line-height:1.45}
-.news .m{font-size:13px;color:var(--sub);margin-top:4px}
 .formula{font-size:14px;line-height:1.7;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
 
 /* ---------- 지난 호 ---------- */
@@ -239,7 +274,7 @@ footer b{color:var(--ink)}
 /* ---------- 하단 탭 / 점주용 버튼 ---------- */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs .in{display:flex;max-width:600px;margin:0 auto}
-nav.tabs a{flex:1;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--sub);font-size:12px;font-weight:700}
+nav.tabs a{flex:1;min-width:0;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--sub);font-size:12px;font-weight:700}
 nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs a.on{color:var(--accent)}
 .owner-fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:41;border:0;min-height:44px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;font-weight:700;box-shadow:0 6px 16px rgba(36,24,18,.25)}
@@ -291,6 +326,7 @@ nav.tabs a.on{color:var(--accent)}
       <nav class="topnav" aria-label="주 메뉴">
         <a href="#home" data-v="home">이번 주</a>
         <a href="#market" data-v="market">시세</a>
+        <a href="#news" data-v="news">최신 기사</a>
         <a href="#archive" data-v="archive">지난 호</a>
         <a href="#report" data-v="report">제보</a>
       </nav>
@@ -345,6 +381,7 @@ nav.tabs a.on{color:var(--accent)}
     <div class="block">
       <div class="sh"><h2>팀 브리핑</h2><span class="badge">WEEKLY</span></div>
       <div id="briefs"></div>
+      <div class="to-news"><a class="btn ghost" href="#news">최신 기사 모음 보기</a></div>
     </div>
 
     <div class="block">
@@ -394,11 +431,21 @@ nav.tabs a.on{color:var(--accent)}
         로부스타(원/kg) = RC($/톤) ÷ 1,000 × 원/달러
       </div>
     </div>
-    <div class="block">
-      <div class="sh"><h2>최신 뉴스 후보</h2><span class="badge live">매일 수집</span></div>
-      <ul class="news" id="news"></ul>
-      <p class="note" id="newsNote">자동 수집 후보입니다. 담당자 검토 후 주간 브리핑에 반영됩니다.</p>
+  </div>
+</section>
+
+<!-- ================= 최신 기사 ================= -->
+<section class="view" id="v-news">
+  <div class="block">
+    <div class="sh"><h2>최신 기사 모음</h2><span class="badge live" id="newsStamp"></span></div>
+    <p class="note" style="margin-top:0" id="newsNote">최근 7일 커피 업계 기사를 매일 오전 8시에 자동으로 모읍니다. 제목을 누르면 요약과 원문 링크가 열립니다.</p>
+    <div class="ntools">
+      <div class="chips" id="nTag" role="group" aria-label="기사 종류"></div>
+      <div class="seg" id="nTeam" role="group" aria-label="팀"><button data-t="all" class="on">전체</button><button data-t="fc">FC</button><button data-t="cnt">CNT</button></div>
+      <input class="search" id="nq" type="search" placeholder="기사 검색 (예: 이디야, 관세)" aria-label="기사 검색">
     </div>
+    <div id="newsList"></div>
+    <p class="note">자동 수집이라 브리핑과 달리 담당자 확인 전 기사입니다. 점주에게 전할 때는 원문을 먼저 확인해 주세요.</p>
   </div>
 </section>
 
@@ -442,6 +489,7 @@ nav.tabs a.on{color:var(--accent)}
 <nav class="tabs" aria-label="하단 메뉴"><div class="in">
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>이번 주</a>
   <a href="#market" data-v="market"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg>시세</a>
+  <a href="#news" data-v="news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg>기사</a>
   <a href="#archive" data-v="archive"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M6 4h12M9 11h6"/></svg>지난 호</a>
   <a href="#report" data-v="report"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>제보</a>
 </div></nav>
@@ -524,17 +572,25 @@ function renderIssue(I, past){
   const cv = photo(I.cover); $("#cover").hidden = !cv; $("#cover").innerHTML = cv;
   $("#three").innerHTML = I.three.map(([k,t]) => `<li><span>${esc(k)}</span>${esc(t)}</li>`).join("");
 
-  $("#talks").innerHTML = I.talks.map((t,i) => `<div class="card talk">
+  $("#talks").innerHTML = I.talks.map((t,i) => { const fu = (t.followup || []).filter(f => f && f.q && f.a);
+    return `<div class="card talk">
     <div class="hd"><span class="type">${esc(t.type)}</span><button class="copy" data-i="${i}">문구 복사</button></div>
     <div class="situ">${esc(t.situ)}</div>
     <div class="say">"${esc(t.say)}"</div>
     <dl><dt>근거 숫자</dt><dd>${esc(t.proof)}</dd>${t.prod ? `<dt>연결 제품</dt><dd>${esc(t.prod)}</dd>` : ""}</dl>
-  </div>`).join("");
+    ${fu.length || t.avoid ? `<button class="more-btn" aria-expanded="false">점주가 되물으면 <span class="chev">▾</span></button>
+    <div class="xmore">${fu.map(f => `<div class="fq"><div class="q">점주: "${esc(f.q)}"</div><div class="a">"${esc(f.a)}"</div></div>`).join("")}
+      ${t.avoid ? `<div class="avoid"><b>피할 말</b>${esc(t.avoid)}</div>` : ""}</div>` : ""}
+  </div>`; }).join("");
 
   const briefHtml = a => { const u = safeUrl(a.url);
-    return `<article class="brief"><div class="tg">${esc(a.tag)}</div><h3>${esc(a.title)}</h3><p>${esc(a.what)}</p>
-    <div class="mean"><span>우리에게 의미</span>${esc(a.mean)}</div>
-    <div class="src">출처 ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.src)}</a>` : esc(a.src)}</div></article>`; };
+    return `<article class="brief"><button class="brief-hd" aria-expanded="false"><div class="tg">${esc(a.tag)}</div><h3>${esc(a.title)}</h3>
+      <div class="mean"><span>우리에게 의미</span>${esc(a.mean)}</div>
+      <div class="hint">자세히 <span class="chev">▾</span></div></button>
+    <div class="xmore"><p>${esc(a.what)}</p>
+      ${(a.facts || []).length ? `<ul class="facts">${a.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      ${a.use ? `<div class="use"><b>영업에서 이렇게</b>${esc(a.use)}</div>` : ""}
+      <div class="src">출처 ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.src)} · 원문 보기</a>` : esc(a.src)}</div></div></article>`; };
   const block = (team, title) => (I.briefs[team] || []).length
     ? `<div class="team-block" data-team-block="${team}"><div class="team-h">${title}</div>${I.briefs[team].map(briefHtml).join("")}</div>` : "";
   $("#briefs").innerHTML = block("fc", "FC 브리핑 · 프랜차이즈") + block("cnt", "CNT 브리핑 · 개인 카페");
@@ -591,6 +647,47 @@ try { const s = localStorage.getItem("tc-team"); if (["all","fc","cnt"].includes
 if (CUR) renderIssue(CUR, false);
 else { $("#headline").textContent = "아직 발행된 호가 없습니다."; setTeam(currentTeam); }
 
+/* 펼치기 공통: 토크·브리핑·기사 */
+document.addEventListener("click", e => {
+  const b = e.target.closest(".more-btn, .brief-hd, .nhd"); if (!b) return;
+  const box = b.parentElement, on = box.classList.toggle("open");
+  b.setAttribute("aria-expanded", on);
+});
+
+/* ========================================================= 최신 기사 */
+const NEWS = (window.LIVE_DATA && window.LIVE_DATA.news) || [];
+const nState = { tag:"all", team:"all" };
+function newsWhen(a){ if (!a.at) return { day:"", time:a.time || "" }; const [d, t] = String(a.at).slice(0, 16).split("T"); return { day:d, time:t }; }
+function dayTitle(iso){ const p = iso.split("-").map(Number), d = new Date(p[0], p[1]-1, p[2]);
+  return `${p[1]}월 ${p[2]}일 (${"일월화수목금토"[d.getDay()]})`; }
+function renderNewsTags(){
+  const tags = ["💰 가격","🆕 출점","🔄 원두 교체","⚠️ 리스크","📈 트렌드"].map(t => [t, NEWS.filter(a => a.tag === t).length]).filter(r => r[1]);
+  $("#nTag").innerHTML = `<button data-g="all" class="${nState.tag==="all"?"on":""}">전체<small>${NEWS.length}</small></button>` +
+    tags.map(([t, n]) => `<button data-g="${esc(t)}" class="${nState.tag===t?"on":""}">${esc(t)}<small>${n}</small></button>`).join("");
+}
+function renderNews(){
+  const q = $("#nq").value.trim().toLowerCase();
+  const list = NEWS.filter(a => (nState.tag === "all" || a.tag === nState.tag)
+    && (nState.team === "all" || a.team === nState.team || a.team === "all")
+    && (!q || ((a.t || "") + " " + (a.d || "") + " " + (a.src || "")).toLowerCase().includes(q)));
+  let day = "", h = "";
+  list.forEach(a => { const w = newsWhen(a), u = safeUrl(a.url);
+    if (w.day && w.day !== day) { day = w.day; h += `<div class="nday">${esc(dayTitle(day))}</div>`; }
+    const team = a.team === "fc" ? " · FC" : a.team === "cnt" ? " · CNT" : "";
+    h += `<div class="nitem"><button class="nhd" aria-expanded="false"><div><div class="m" style="margin:0 0 3px">${esc(a.tag || "")}${team}</div>
+      <div class="t">${esc(a.t)}</div><div class="m">${esc(a.src || "")} · ${esc(w.time)}</div></div><span class="chev">▾</span></button>
+      <div class="xmore">${a.d ? `<p>${esc(a.d)}…</p>` : ""}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">원문 보기 (${esc(a.src || "언론사")})</a>` : ""}</div></div>`; });
+  $("#newsList").innerHTML = h || `<div class="empty">${NEWS.length ? "조건에 맞는 기사가 없습니다." : "아직 수집된 기사가 없습니다."}</div>`;
+}
+$("#nTag").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; nState.tag = b.dataset.g; renderNewsTags(); renderNews(); });
+$$("#nTeam button").forEach(b => b.addEventListener("click", () => { nState.team = b.dataset.t; $$("#nTeam button").forEach(x => x.classList.toggle("on", x === b)); renderNews(); }));
+$("#nq").addEventListener("input", renderNews);
+renderNewsTags(); renderNews();
+if (window.LIVE_DATA && window.LIVE_DATA.newsUpdatedAt) {
+  const t = new Date(window.LIVE_DATA.newsUpdatedAt), k = new Date(t.getTime() + 9 * 3600e3);
+  if (!isNaN(t)) $("#newsStamp").textContent = `${k.getUTCMonth()+1}/${k.getUTCDate()} ${k.toISOString().slice(11,16)} 수집`;
+}
+
 /* ========================================================= 지난 호 */
 function renderArchive(){
   const q = $("#q").value.trim().toLowerCase();
@@ -619,7 +716,7 @@ function loadIssue(key){
 }
 
 /* ========================================================= 탭 이동 (#home #market #archive #report #vol-NN) */
-const VIEWS = ["home","market","archive","report"];
+const VIEWS = ["home","market","news","archive","report"];
 function show(v){
   VIEWS.forEach(x => $("#v-" + x).classList.toggle("on", x === v));
   $$("[data-v]").forEach(a => { a.classList.toggle("on", a.dataset.v === v); a.toggleAttribute("aria-current", a.dataset.v === v); });
@@ -832,14 +929,6 @@ $("#krwTable tbody").innerHTML = IND.filter(x => x.krw).map(x => {
   const n = x.krw.length, a = x.krw[n-1], b = x.krw[n-2];
   return `<tr><td>${esc(x.name)} (원/kg)${x.sample ? " · 샘플" : ""}</td><td class="r num"><b>${a != null ? fmt(a,0) : "–"}</b></td><td class="r num">${b != null ? fmt(b,0) : "–"}</td><td class="r num">${a != null && b != null ? sgn(pct(b, a)) : "–"}</td></tr>`;
 }).join("");
-const newsTime = a => { if (!a.at) return a.time || ""; const [d, t] = String(a.at).slice(0, 16).split("T"); return md(d) + " " + t; };
-$("#news").innerHTML = (LIVE.news || []).slice(0, 12).map(a => { const u = safeUrl(a.url);
-  const team = a.team === "fc" ? " · FC" : a.team === "cnt" ? " · CNT" : "";
-  return `<li><div class="m" style="margin:0 0 3px">${esc(a.tag || "")}${team}</div>
-    ${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a.t)}</a>` : `<span style="font-size:16px;font-weight:700">${esc(a.t)}</span>`}
-    <div class="m">${esc(a.src || a.s || "")} · ${esc(newsTime(a))}</div></li>`; }).join("") || `<li class="note">아직 수집된 뉴스가 없습니다.</li>`;
-if (LIVE.newsUpdatedAt) $("#newsNote").textContent = `${LIVE.newsSource || "뉴스 검색"}으로 매일 모은 후보입니다 (${stamp(LIVE.newsUpdatedAt)}). 담당자 검토 후 주간 브리핑에 반영됩니다.`;
-
 /* 점주용 화면 */
 let oId = "kc", oPer = 4;
 $("#oInd").innerHTML = IND.map(x => `<button data-id="${x.id}" class="${x.id===oId?"on":""}">${esc(x.name)}</button>`).join("");

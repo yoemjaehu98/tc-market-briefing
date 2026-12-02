@@ -96,6 +96,11 @@ def check(I):
         for f in ("situ", "say", "proof"):
             need((t.get(f) or "").strip(), f"영업 토크 {t.get('type')}의 '{f}'가 비어 있습니다.")
         need(not PRICE.search(t.get("prod", "")), f"영업 토크 {t.get('type')}의 연결 제품에 가격·단가가 있습니다. 제품명만 적어 주세요.")
+        for f in t.get("followup", []):
+            need(isinstance(f, dict) and (f.get("q") or "").strip() and (f.get("a") or "").strip(),
+                 f"영업 토크 {t.get('type')}의 '점주가 되물으면'은 q(질문)·a(답)가 모두 필요합니다.")
+        if not t.get("followup"):
+            warns.append(f"영업 토크 {t.get('type')}에 '점주가 되물으면'(followup)이 없습니다.")
 
     n = 0
     for team in ("fc", "cnt"):
@@ -109,6 +114,8 @@ def check(I):
                 warns.append(f"{where}: '우리에게 의미'가 {len(a['mean'])}자입니다. 한 줄(45자 이내)을 권장합니다.")
             if not a.get("url"):
                 warns.append(f"{where}: 기사 링크(url)가 없습니다.")
+            if not a.get("use"):
+                warns.append(f"{where}: '영업에서 이렇게'(use)가 없습니다.")
     need(n >= 1, "팀 브리핑 기사가 하나도 없습니다.")
 
     need(not PRICE.search(I["pick"].get("link", "")), "시즌 픽 '제안 방법'에 가격·단가가 있습니다.")
