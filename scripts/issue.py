@@ -30,7 +30,18 @@ PLACEHOLDER = re.compile(r"확인 필요|TODO|XXX|\(샘플\)|샘플매체|입력
 PRICE = re.compile(r"\d[\d,]*\s*원|₩\s*\d|(?<!객)단가")
 
 
-HOLE = "[빈칸] "  # 초안 미리보기에서는 경고로만 처리
+HOLE = "[빈칸] "
+RIVAL_KINDS = ["신제품", "가격", "프로모션", "채널 확대", "기타"]
+
+
+def rival_names():
+    """competitors.md 가 있으면 실명 목록과 표시 방식을 읽음 (담당자 PC에서만)"""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import competitors
+        return competitors.names_only()
+    except Exception:
+        return [], True  # 초안 미리보기에서는 경고로만 처리
 
 
 class Problem(Exception):
@@ -119,6 +130,28 @@ def check(I):
     need(n >= 1, "팀 브리핑 기사가 하나도 없습니다.")
 
     need(not PRICE.search(I["pick"].get("link", "")), "시즌 픽 '제안 방법'에 가격·단가가 있습니다.")
+
+    # 경쟁사 동향 (선택): 공개 사실만, 단가 금지, 익명 모드면 실명 금지
+    names, show = rival_names()
+    for r in I.get("rivals", []):
+        where = f"경쟁사 동향 '{r.get('title', '')[:15]}'"
+        for f in ("who", "kind", "title", "what", "impact", "src"):
+            need((r.get(f) or "").strip(), f"{where}: '{f}'가 비어 있습니다.")
+        need(r.get("kind") in RIVAL_KINDS, f"{where}: 종류(kind)는 {', '.join(RIVAL_KINDS)} 중 하나여야 합니다.")
+        need(r.get("source", "기사") in ("기사", "현장 제보"), f"{where}: source는 '기사' 또는 '현장 제보'여야 합니다.")
+        blob_r = " ".join(str(r.get(f, "")) for f in ("who", "title", "what", "impact", "ask", "reply"))
+        need(not PRICE.search(blob_r), f"{where}: 가격·단가 표기가 있습니다. 공식 발표 인상률(%)까지만 씁니다.")
+        if not show:
+            hit = [n for n in names if n in blob_r + " " + str(r.get("src", "")) + " " + str(r.get("url", ""))]
+            need(not hit, f"{where}: 익명 모드인데 경쟁사 실명({', '.join(hit)})이 있습니다. 'A사(원두 납품)'처럼 바꿔 주세요.")
+            need(not r.get("url"), f"{where}: 익명 모드에서는 원문 링크(url)를 넣지 않습니다 (링크 주소로 회사가 드러남). 출처는 매체·날짜만.")
+        if r.get("source") != "현장 제보" and not r.get("url") and show:
+            warns.append(f"{where}: 기사 링크(url)가 없습니다.")
+    if not show and names:
+        rest = json.dumps({k: v for k, v in I.items() if k != "rivals"}, ensure_ascii=False)
+        hit = [n for n in names if len(n) >= 3 and n in rest]
+        if hit:
+            warns.append(f"익명 모드: 경쟁사 동향 밖에 경쟁사 실명({', '.join(hit)})이 있습니다. 일반 업계 기사라면 괜찮지만 한 번 확인해 주세요.")
     for where, im in (("대표 사진", I.get("cover")), ("시즌 픽 사진", I["pick"].get("img"))):
         if not im:
             continue
@@ -181,6 +214,7 @@ def search_text(x):
     parts = [t for _, t in x.get("three", [])]
     parts += [a.get("title", "") for team in ("fc", "cnt") for a in x.get("briefs", {}).get(team, [])]
     parts += [x.get("pick", {}).get("menu", ""), x.get("bignum", {}).get("c", "")]
+    parts += [r.get("who", "") + " " + r.get("title", "") for r in x.get("rivals", [])]
     return " ".join(p for p in parts if p)
 
 
