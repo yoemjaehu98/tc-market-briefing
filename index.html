@@ -8,7 +8,7 @@
 <style>
 /* VOICE  사내 전문지. 차분하고 단정하게, 결론과 숫자 먼저
    IDEA   대상다이브스 TC사업부가 매주 발행하는 업계 주간지 1면
-   PICTURE 원가 판단 + 원가 신호등 카드와 시세 차트
+   PICTURE 원가 판단 + 원가 지표 카드와 시세 차트
    COLOUR 종이색 바탕, 에스프레소 갈색 제호 띠, 신호 3색은 원가 신호에만
    TYPE   프리텐다드 단일 서체 / LAYOUT 모바일 한 단, PC(900px 이상) 두 단 */
 @font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations"),url("fonts/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
@@ -85,7 +85,7 @@ main{padding-bottom:120px}
 .three li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;line-height:1.45}
 .three li span{font-size:13px;font-weight:700;color:var(--accent);padding-top:2px}
 
-/* ---------- 원가 신호등 ---------- */
+/* ---------- 원가 지표 ---------- */
 .signals{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
 .signals::-webkit-scrollbar{display:none}
 .sig{flex:0 0 84%;scroll-snap-align:start;text-align:left;display:block;width:100%}
@@ -382,8 +382,7 @@ nav.tabs a.on{color:var(--accent)}
         <a href="#home" data-v="home">이번 주</a>
         <a href="#market" data-v="market">시세</a>
         <a href="#news" data-v="news">최신 기사</a>
-        <a href="#archive" data-v="archive">지난 호</a>
-        <a href="#report" data-v="report">제보</a>
+        <a href="#archive" data-v="archive">지난 호·제보</a>
       </nav>
       <button class="owner-top" data-owner>점주용 화면</button>
     </div>
@@ -417,7 +416,7 @@ nav.tabs a.on{color:var(--accent)}
 
   <div class="grid">
     <div class="block full">
-      <div class="sh"><h2>원가 신호등</h2><span class="badge live" id="liveStamp"></span></div>
+      <div class="sh"><h2>원가 지표</h2><span class="badge live" id="liveStamp"></span></div>
       <div class="signals" id="signals"></div>
       <div class="updated">금요일 종가 기준 · <button class="term" data-tip="가장 가까운 만기의 선물 가격입니다. 시세 기사에서 말하는 '국제 원두 가격'은 대개 이 값입니다.">근월물</button> · 카드를 누르면 차트와 변동 이유가 열립니다</div>
     </div>
@@ -481,7 +480,7 @@ nav.tabs a.on{color:var(--accent)}
 <!-- ================= 시세 ================= -->
 <section class="view" id="v-market">
   <div class="block">
-    <div class="sh"><h2>원가 신호등 상세</h2><span class="badge live" id="liveStamp2"></span></div>
+    <div class="sh"><h2>원가 지표 상세</h2><span class="badge live" id="liveStamp2"></span></div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
       <span class="note" style="margin:0">주간 변동률 기준 · 안정 ±3% 이내 · 주의 ±3~7% · 경계 ±7% 초과 또는 3주 연속 같은 방향</span>
       <div class="seg" id="mkSeg"><button data-p="4" class="on">4주</button><button data-p="12">12주</button></div>
@@ -522,11 +521,7 @@ nav.tabs a.on{color:var(--accent)}
     <input class="search" id="q" type="search" placeholder="키워드 검색 (예: 환율, 출점)" aria-label="지난 호 검색">
     <div id="archive"></div>
   </div>
-</section>
-
-<!-- ================= 제보 ================= -->
-<section class="view" id="v-report">
-  <div class="block narrow">
+  <div class="block narrow" id="reportBlock">
     <div class="sh"><h2>현장의 소리 제보</h2><span class="badge">FC · CNT</span></div>
     <div class="card voice">
       <div class="note" style="margin:0">이번 주 질문</div>
@@ -557,11 +552,10 @@ nav.tabs a.on{color:var(--accent)}
   <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>이번 주</a>
   <a href="#market" data-v="market"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg>시세</a>
   <a href="#news" data-v="news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v8a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 16h4"/></svg>기사</a>
-  <a href="#archive" data-v="archive"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M6 4h12M9 11h6"/></svg>지난 호</a>
-  <a href="#report" data-v="report"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg>제보</a>
+  <a href="#archive" data-v="archive"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M6 4h12M9 11h6"/></svg>지난 호·제보</a>
 </div></nav>
 
-<!-- 점주용 화면: 시세 추이만 크게 (신호등·영업 토크 등 내부 표현 숨김) -->
+<!-- 점주용 화면: 시세 추이만 크게 (원가 판정·영업 토크 등 내부 표현 숨김) -->
 <div id="owner" role="dialog" aria-modal="true" aria-label="점주용 시세 화면">
   <div class="wrap">
     <div class="oh"><h2>국제 커피 원두 시세</h2><button class="close" id="ownerClose">닫기</button></div>
@@ -631,7 +625,7 @@ function renderIssue(I, past){
   const pb = $("#pastBanner");
   pb.hidden = !past && !I.draft;
   if (I.draft) pb.innerHTML = "발행 전 초안 미리보기입니다. 담당자 확인 후 발행됩니다.";
-  if (past && CUR) pb.innerHTML = `지난 호(${esc(volLabel(I))} · ${esc(md(I.date))})를 보고 있습니다. 원가 신호등과 시세는 오늘 기준입니다. <a href="#home">이번 호로 돌아가기</a>`;
+  if (past && CUR) pb.innerHTML = `지난 호(${esc(volLabel(I))} · ${esc(md(I.date))})를 보고 있습니다. 원가 지표와 시세는 오늘 기준입니다. <a href="#home">이번 호로 돌아가기</a>`;
 
   $("#vWord").textContent = I.verdict.word;
   $("#gauge").innerHTML = ["하락 압력","보합","상승 압력"].map((t,i) => `<div class="${i===I.verdict.level?"on":""}">${t}</div>`).join("");
@@ -841,8 +835,8 @@ function loadIssue(key){
   });
 }
 
-/* ========================================================= 탭 이동 (#home #market #archive #report #vol-NN) */
-const VIEWS = ["home","market","news","archive","report"];
+/* ========================================================= 탭 이동 (#home #market #news #archive #vol-NN, #report = 지난 호 탭의 제보 부분) */
+const VIEWS = ["home","market","news","archive"];
 function show(v){
   VIEWS.forEach(x => $("#v-" + x).classList.toggle("on", x === v));
   $$("[data-v]").forEach(a => { a.classList.toggle("on", a.dataset.v === v); a.toggleAttribute("aria-current", a.dataset.v === v); });
@@ -857,6 +851,7 @@ function route(){
     return;
   }
   if (SHOWN !== CUR && CUR) renderIssue(CUR, false);
+  if (h === "report") { show("archive"); const r = $("#reportBlock"); if (r) r.scrollIntoView(); return; }  // 제보는 지난 호 탭 아래
   show(VIEWS.includes(h) ? h : "home");
 }
 window.addEventListener("hashchange", route);
@@ -998,7 +993,7 @@ function renderDecomp(){
   $("#decompBlock").hidden = false;
 }
 
-/* 신호등 카드 */
+/* 원가 지표 카드 */
 $("#signals").innerHTML = IND.map(x => {
   const j = judge(x), n = x.w.length;
   const sub = x.krw
