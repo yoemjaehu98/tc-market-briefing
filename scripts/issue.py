@@ -1,5 +1,5 @@
 """
-TC 마켓 브리핑 - 주간 호 검사·발행 준비
+CNT 데일리 마켓 트렌드 - 주간 호 검사·발행 준비
 
 원고: data/issues/vol-NN.json  (Claude가 초안 작성 → 담당자 검토 → 확정)
 
@@ -258,7 +258,7 @@ def build(key, draft=False):
         print(f"지난주 체크: {r['forecast']} → {r['actual']} · {r['result']}")
     d = dt.date.fromisoformat(I["date"])
     print("\n----- 그룹웨어 미리보기 메시지 -----")
-    print(f"[TC 마켓 브리핑 {label_of(I)} · {d.month}/{d.day}]")
+    print(f"[CNT 데일리 마켓 트렌드 {label_of(I)} · {d.month}/{d.day}]")
     print(I["headline"])
     print(f"\n이번 주 원가 판단: {I['verdict']['word']}")
     for k, t in I["three"]:

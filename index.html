@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>TC 마켓 브리핑</title>
+<title>CNT 데일리 마켓 트렌드</title>
 <style>
 /* VOICE  사내 전문지. 차분하고 단정하게, 결론과 숫자 먼저
    IDEA   대상다이브스 TC사업부가 매주 발행하는 업계 주간지 1면
@@ -32,13 +32,14 @@ a{color:inherit}
 /* ---------- 제호 ---------- */
 .strip{background:var(--deep);color:var(--on-deep);font-size:13px}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:12px}
-.strip b{font-weight:700;letter-spacing:0}
+.strip b{font-weight:700;letter-spacing:0;display:flex;align-items:center;gap:8px}
+.strip .slogo{height:26px;width:auto;display:block}
 .strip span{opacity:.75}
 .mast{background:var(--paper);border-bottom:1px solid var(--line)}
 .mast .wrap{padding-top:18px;padding-bottom:14px}
 .mast-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .mast h1{font-size:clamp(30px,7vw,46px);font-weight:850;letter-spacing:-.045em;line-height:1.05}
-.mast .logo{display:block;height:40px;width:auto;margin-bottom:8px}
+.mast .logo{display:block;height:34px;width:auto;margin-bottom:10px}
 footer .flogo{height:28px;width:auto;margin-bottom:6px;opacity:.9}
 .mast .tagline{font-size:13px;color:var(--sub);margin-top:6px}
 .issue-line{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px;padding:8px 0;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);font-size:13px;font-weight:600}
@@ -375,14 +376,14 @@ nav.tabs a.on{color:var(--accent)}
 </head>
 <body>
 
-<div class="strip"><div class="wrap"><b>대상다이브스 TC사업부</b><span>사내 열람용 · 외부 공유 금지</span></div></div>
+<div class="strip"><div class="wrap"><b><img class="slogo" src="images/logo-white.png" alt="대상다이브스" width="73" height="26">TC사업부</b><span>사내 열람용 · 외부 공유 금지</span></div></div>
 
 <header class="mast">
   <div class="wrap">
     <div class="mast-top">
       <div>
-        <img class="logo" src="images/logo.png" alt="대상다이브스" width="112" height="40">
-        <h1>TC 마켓 브리핑</h1>
+        <img class="logo" src="images/cnt-logo.png" alt="CNTmall" width="107" height="34">
+        <h1>CNT 데일리 마켓 트렌드</h1>
         <div class="tagline">커피 원가와 업계 동향 주간 리포트</div>
       </div>
       <nav class="topnav" aria-label="주 메뉴">
@@ -555,8 +556,8 @@ nav.tabs a.on{color:var(--accent)}
 </section>
 
 <footer>
-  <img class="flogo" src="images/logo.png" alt="대상다이브스" width="78" height="28"><br>
-  <b>TC 마켓 브리핑</b> · 발행 대상다이브스 TC사업부 · 편집·배포 <b>염재후</b> (TC사업부 마케팅)<br>
+  <img class="flogo" src="images/cnt-logo.png" alt="CNTmall" width="88" height="28"><br>
+  <b>CNT 데일리 마켓 트렌드</b> · 발행 대상다이브스 TC사업부 · 편집·배포 <b>염재후</b> (TC사업부 마케팅)<br>
   시세 ICE 선물(금요일 종가) · 환율 한국은행 ECOS · 모든 기사에 출처를 표기합니다.<br>
   사내 열람용입니다. 거래처명·내부 전략·단가는 싣지 않으며, 외부로 공유하지 말아 주세요.
 </footer>
