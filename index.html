@@ -32,14 +32,15 @@ a{color:inherit}
 /* ---------- 제호 ---------- */
 .strip{background:var(--deep);color:var(--on-deep);font-size:13px}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;min-height:36px;gap:12px}
-.strip b{font-weight:700;letter-spacing:0;display:flex;align-items:center;gap:8px}
-.strip .slogo{height:26px;width:auto;display:block}
+.strip b{font-weight:700;letter-spacing:0}
 .strip span{opacity:.75}
 .mast{background:var(--paper);border-bottom:1px solid var(--line)}
 .mast .wrap{padding-top:18px;padding-bottom:14px}
 .mast-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
 .mast h1{font-size:clamp(30px,7vw,46px);font-weight:850;letter-spacing:-.045em;line-height:1.05}
-.mast .logo{display:block;height:34px;width:auto;margin-bottom:10px}
+.mast .logos{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.mast .logos i{width:1px;height:26px;background:var(--line)}
+.mast .logo{display:block;height:34px;width:auto}
 footer .flogo{height:28px;width:auto;margin-bottom:6px;opacity:.9}
 .mast .tagline{font-size:13px;color:var(--sub);margin-top:6px}
 .issue-line{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:14px;padding:8px 0;border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);font-size:13px;font-weight:600}
@@ -376,13 +377,13 @@ nav.tabs a.on{color:var(--accent)}
 </head>
 <body>
 
-<div class="strip"><div class="wrap"><b><img class="slogo" src="images/logo-white.png" alt="대상다이브스" width="73" height="26">TC사업부</b><span>사내 열람용 · 외부 공유 금지</span></div></div>
+<div class="strip"><div class="wrap"><b>대상다이브스 TC사업부</b><span>사내 열람용 · 외부 공유 금지</span></div></div>
 
 <header class="mast">
   <div class="wrap">
     <div class="mast-top">
       <div>
-        <img class="logo" src="images/cnt-logo.png" alt="CNTmall" width="107" height="34">
+        <div class="logos"><img class="logo" src="images/cnt-logo.png" alt="CNTmall" width="107" height="34"><i></i><img class="logo" src="images/logo.png" alt="대상다이브스" width="95" height="34"></div>
         <h1>데일리 커피 마켓 트렌드</h1>
         <div class="tagline">커피 원가와 업계 동향 리포트</div>
       </div>
